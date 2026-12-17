@@ -61,3 +61,89 @@ jobs:
               assert '861' in p.inner_text('#run-output')
               b.close()
           PY
+  accessibility:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Audit representative pages and direct activity links
+        run: |
+          python3 -m venv /tmp/audit
+          /tmp/audit/bin/pip install playwright==1.56.0
+          /tmp/audit/bin/python -m playwright install chromium
+          npm install --prefix /tmp/audit --ignore-scripts axe-core@4.10.3
+          python3 -m http.server 8877 --bind 127.0.0.1 --directory .. >/tmp/web.log 2>&1 &
+          /tmp/audit/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,statistics,pathlib
+          base='http://127.0.0.1:8877/virtual-lab-hub/'
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          pages=['','dashboard/','search/','faculty/']
+          for l in labs:
+              d='labs/'+l['id']+'/'
+              pages.extend([d,d+l['items'][0]['path']])
+          report=[]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page()
+              for path in pages:
+                  p.goto(base+path,wait_until='domcontentloaded')
+                  p.wait_for_selector('#vh-top')
+                  p.add_script_tag(path='/tmp/audit/node_modules/axe-core/axe.min.js')
+                  m=p.evaluate('performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd')
+                  findings=p.evaluate('''async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.impact,v.id,v.nodes.map(n=>n.target)])''')
+                  report.append([path,m,findings]);print(path,[(e[1],len(e[2])) for e in findings],flush=True)
+              print('Median DOMContentLoaded ms',statistics.median(i[1] for i in report))
+              pathlib.Path('access.json').write_text(json.dumps(report,indent=2))
+              for old,dest in json.loads(pathlib.Path('config/legacy-routes.json').read_text()).items():
+                  response=p.goto(base+dest,wait_until='domcontentloaded')
+                  assert not response or response.ok, dest
+                  p.wait_for_selector('#vh-top',timeout=5000)
+                  if '#' in dest and not dest.endswith('index.html'):assert p.locator('#vh-save').count(),dest
+              print('All mapped destinations loaded')
+              b.close()
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: accessibility
+          path: access.json
+          retention-days: 7
+  package:
+    needs: [verify, java, accessibility]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Build Pages tree with JVM, attribution and corresponding source
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          python3 scripts/build.py
+          bash labs/java-programming/scripts/install-browser-runtime.sh
+          mkdir _site
+          cp -a index.html style.css logo.svg social.svg social.png 404.html assets labs dashboard search faculty LICENSE THIRD_PARTY_NOTICES.md _site/
+          touch _site/.nojekyll
+          du -sb _site
+          test $(du -sb _site | cut -f1) -lt 1000000000
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
