@@ -180,6 +180,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{
  function focusExamples(){
   for(const el of document.querySelectorAll('main pre:not([tabindex])')){
+   if(el.closest('[aria-hidden="true"], [hidden]'))continue;
    if(el.scrollWidth>el.clientWidth||el.scrollHeight>el.clientHeight||el.closest('.hero-code'))el.tabIndex=0;
   }
  }
