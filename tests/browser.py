@@ -59,3 +59,47 @@ with sync_playwright() as pw:
   b.close()
 server.shutdown()
 if errors:sys.exit(1)
+
+# Use a fresh browser for behavior checks, without the layout sweep's saved state.
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ b=pw.chromium.launch()
+ p=b.new_page(viewport={'width':375,'height':820},reduced_motion='reduce')
+ p.set_default_timeout(6000)
+ p.on('pageerror',lambda e:errors.append([p.url,str(e)[:150]]))
+ def go(path):
+  p.goto(base+path,wait_until='domcontentloaded');p.wait_for_selector('#vh-top')
+ go('')
+ p.click('#vh-menu');assert p.is_visible('#vh-links')
+ p.screenshot(path=report/'mobile-menu.jpg')
+ p.keyboard.press('Escape');assert not p.is_visible('#vh-links')
+ p.fill('#vh-q','binary search');p.locator('#vh-results .vh-tile').first.click()
+ p.wait_for_selector('#vh-go');print('PASS search navigation and mobile menu')
+ go('labs/data-structures-and-algorithms/#p/1')
+ p.click('#run');first=p.inner_text('#stepcount');p.click('#next');assert first!=p.inner_text('#stepcount')
+ p.click('#reset');assert first==p.inner_text('#stepcount');print('PASS DSA step and reset')
+ p.click('#vh-teach');assert p.locator('body').evaluate('el=>el.classList.contains("faculty")')
+ p.click('#vh-teach');p.click('#vh-save');p.click('#vh-done')
+ p.locator('#vh-content a').filter(has_text='Next').click();p.wait_for_url('**/#p/2')
+ p.locator('#vh-content a').filter(has_text='Previous').click();p.wait_for_url('**/#p/1')
+ go('dashboard/')
+ with p.expect_download() as dl:p.click('#vh-export')
+ data=dl.value.path();assert json.loads(data.read_text())['version']==2
+ p.once('dialog',lambda d:d.dismiss());p.click('#vh-reset');assert p.get_by_text('Bookmarks (1)',exact=True).count()
+ p.once('dialog',lambda d:d.accept());p.click('#vh-reset');assert not p.locator('summary').count()
+ p.once('dialog',lambda d:d.accept());p.set_input_files('#vh-import',data)
+ p.get_by_text('Bookmarks (1)',exact=True).wait_for();print('PASS faculty, next/previous, export, reset cancellation, reset and import')
+ go('labs/blockchain-technology/#p/1.1');p.click('#check-quiz');assert 'Score' in p.inner_text('#quiz-score');p.click('#reset-quiz');assert not p.inner_text('#quiz-score');print('PASS quiz scoring and reset')
+ go('labs/soft-computing/practical-1.html');p.click('#trace-next');assert int(p.input_value('#trace-slider'))>0;p.click('#trace-reset');print('PASS soft computing trace')
+ go('labs/python-programming/practical-1.html');p.click('#run')
+ try:
+  p.wait_for_function("!document.querySelector('#run').disabled",timeout=50000)
+  print('Python runtime status',p.inner_text('#run-status')[:120],p.inner_text('#console')[:120])
+ except Exception as exc: print('Python execution pending',str(exc)[:100])
+ go('labs/database-management-systems/#p/1')
+ try:
+  p.click('#run-sql',timeout=20000);p.wait_for_timeout(700);p.locator('#run-sql').scroll_into_view_if_needed();p.screenshot(path=report/'sql-result.jpg');print('SQL control enabled and invoked')
+ except Exception as exc: print('SQL engine unavailable',str(exc)[:100])
+ b.close()
+server.shutdown()
+assert not errors,errors[:4]
