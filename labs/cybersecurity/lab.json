@@ -1,0 +1,89 @@
+{
+  "title": "Cyber Security",
+  "mark": "CS",
+  "description": "Security principles, cryptography and safe cybersecurity learning.",
+  "category": "Applied Technology",
+  "id": "cybersecurity",
+  "items": [
+    {
+      "id": "1",
+      "title": "Cyber Security, Intruders and Threat Analysis",
+      "path": "practical-1.html",
+      "extra": false,
+      "description": "To study about cyber security and analysis intruders and threats.",
+      "keywords": "    "
+    },
+    {
+      "id": "2",
+      "title": "Advanced Linux Commands for Cyber Security",
+      "path": "practical-2.html",
+      "extra": false,
+      "description": "To study Linux advance commands for cyber security.",
+      "keywords": "    "
+    },
+    {
+      "id": "3",
+      "title": "Phishing Methods and Toolkit Concepts",
+      "path": "practical-3.html",
+      "extra": false,
+      "description": "Implementation of methods using Phishing Toolkits",
+      "keywords": "    "
+    },
+    {
+      "id": "4",
+      "title": "Penetration Testing Techniques: Controlled Assessment",
+      "path": "practical-4.html",
+      "extra": false,
+      "description": "Implementation of methods penetration techniques.",
+      "keywords": "    "
+    },
+    {
+      "id": "5",
+      "title": "Controls to Enforce Security Services",
+      "path": "practical-5.html",
+      "extra": false,
+      "description": "Implementation of methods to Controls to enforce security services",
+      "keywords": "    "
+    },
+    {
+      "id": "6",
+      "title": "OS Hardening Using IP Tables",
+      "path": "practical-6.html",
+      "extra": false,
+      "description": "Hardening OS by IP Tables Implementations.",
+      "keywords": "    "
+    },
+    {
+      "id": "7",
+      "title": "Secure Server Configuration",
+      "path": "practical-7.html",
+      "extra": false,
+      "description": "Server Configuration for security.",
+      "keywords": "    "
+    },
+    {
+      "id": "8",
+      "title": "Advanced Intrusion and Threat Investigation",
+      "path": "practical-8.html",
+      "extra": false,
+      "description": "To study about cyber security and analysis intruders and threats.",
+      "keywords": "    "
+    },
+    {
+      "id": "9",
+      "title": "Analysis of Insecure Network Connections",
+      "path": "practical-9.html",
+      "extra": false,
+      "description": "To analysis Insecure Network connections by different tools.",
+      "keywords": "    "
+    },
+    {
+      "id": "10",
+      "title": "Identifying Security Breaches in Social Media",
+      "path": "practical-10.html",
+      "extra": false,
+      "description": "Identifying security breach in Social Medial network.",
+      "keywords": "    "
+    }
+  ]
+}

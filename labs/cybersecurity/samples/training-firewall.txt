@@ -1,0 +1,16 @@
+CYBERLAB — FICTIONAL FIREWALL POLICY
+Teaching model only; not a deployable production configuration.
+Inbound rules in first-match order:
+1. Any source, TCP, destination port 443: ACCEPT
+2. Internal source, TCP, destination port 22: ACCEPT
+Default: DROP
+
+Training test cases:
+External TCP 443 -> ACCEPT (rule 1)
+External TCP 22  -> DROP (default)
+Internal TCP 22  -> ACCEPT (rule 2)
+External TCP 80  -> DROP (default)
+Internal UDP 53  -> DROP (default)
+
+Use the browser firewall workbench to change rule order and inspect decisions.
+Never apply training rules directly to a live operating system.

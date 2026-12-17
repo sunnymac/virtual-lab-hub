@@ -1,0 +1,14 @@
+CYBER SECURITY VIRTUAL LAB — FICTIONAL INCIDENT REPORT
+Case reference:
+Date and time zone:
+Authorized scope:
+Affected asset (fictional):
+Observation:
+Evidence source and integrity check:
+Timeline:
+Potential impact:
+Alternative explanations / uncertainty:
+Proposed containment or mitigation:
+Verification plan:
+Authorized escalation:
+Analyst (training role):

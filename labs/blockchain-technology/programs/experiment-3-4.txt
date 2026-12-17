@@ -1,0 +1,4 @@
+# Historical pre-Merge console commands (not modern mainnet commands):
+# miner.start(1)
+# miner.stop()
+# Current local development alternative: geth --dev console

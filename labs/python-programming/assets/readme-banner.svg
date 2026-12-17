@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Python Programming Virtual Lab banner">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b4e"/><stop offset="1" stop-color="#173e5c"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#a9cce6" opacity=".16"/></pattern></defs>
+<rect width="1200" height="340" rx="22" fill="url(#bg)"/><rect x="850" width="350" height="340" fill="url(#dots)"/>
+<circle cx="1075" cy="155" r="110" fill="#3275a7" opacity=".3"/><circle cx="1075" cy="155" r="88" fill="#3275a7" opacity=".85"/><circle cx="1075" cy="155" r="98" fill="none" stroke="#cde4f0" stroke-opacity=".55"/>
+<text x="1075" y="155" dy=".34em" text-anchor="middle" font-family="Arial, sans-serif" font-size="59" font-weight="700" fill="white">Py</text>
+<path d="M52 48h58" stroke="#75dfce" stroke-width="6" stroke-linecap="round"/><text x="52" y="85" font-family="Arial, sans-serif" font-size="20" letter-spacing="2.4" font-weight="700" fill="#8de4d9">VIRTUAL LAB HUB  /  PROGRAMMING</text>
+<text x="52" y="150" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="white">Python Programming</text>
+<text x="52" y="207" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="white">Virtual Lab</text>
+<text x="54" y="246" font-family="Arial, sans-serif" font-size="23" fill="#c9daec">Python · Programming logic · Problem solving</text>
+<path d="M52 267H1148" stroke="#9fb8d0" stroke-opacity=".32"/>
+<text x="54" y="305" font-family="Arial, sans-serif" font-size="21" fill="#e5eef7">Learn · Experiment · Visualize · Practice</text>
+<text x="1146" y="305" text-anchor="end" font-family="Arial, sans-serif" font-size="20" fill="#e5eef7">Sanjay Makwana</text>
+</svg>

@@ -1,0 +1,193 @@
+{
+  "title": "Android Programming",
+  "mark": "AD",
+  "description": "Android application development, interfaces and mobile programming.",
+  "category": "Applied Technology",
+  "id": "android-programming",
+  "items": [
+    {
+      "id": "1",
+      "title": "Hello World using string resources",
+      "path": "practical-1.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "2",
+      "title": "Android Activity Lifecycle",
+      "path": "practical-2.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "3",
+      "title": "Button Click Events (three methods)",
+      "path": "practical-3.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "4",
+      "title": "Arithmetic Operations",
+      "path": "practical-4.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "5",
+      "title": "Custom Toast & Dialog Box",
+      "path": "practical-5.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "6",
+      "title": "Explicit Intent",
+      "path": "practical-6.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "7",
+      "title": "Implicit Intent",
+      "path": "practical-7.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "8",
+      "title": "UI Controls",
+      "path": "practical-8.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "9",
+      "title": "SQLite Database",
+      "path": "practical-9.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "10",
+      "title": "SMS Sending",
+      "path": "practical-10.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "11",
+      "title": "Plotting a Location on Google Maps",
+      "path": "practical-11.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "12",
+      "title": "GPS Tracking",
+      "path": "practical-12.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "13",
+      "title": "Student ListView with Database Helper",
+      "path": "practical-13.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "14",
+      "title": "Custom ListView with Images and Text",
+      "path": "practical-14.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "15",
+      "title": "AsyncTask and modern background tasks",
+      "path": "practical-15.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "16",
+      "title": "SharedPreferences",
+      "path": "practical-16.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "17",
+      "title": "Session Management using SharedPreferences",
+      "path": "practical-17.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "18",
+      "title": "Student CRUD using Fragment and Database Helper",
+      "path": "practical-18.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "19",
+      "title": "Playing Audio",
+      "path": "practical-19.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "20",
+      "title": "Playing Video",
+      "path": "practical-20.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "21",
+      "title": "WebView",
+      "path": "practical-21.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "22",
+      "title": "URLConnection and Web Services",
+      "path": "practical-22.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    },
+    {
+      "id": "23",
+      "title": "Notifications",
+      "path": "practical-23.html",
+      "extra": false,
+      "description": "Android application development, interfaces and mobile programming.",
+      "keywords": "    "
+    }
+  ]
+}

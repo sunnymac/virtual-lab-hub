@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cpp-programming",
+    "enabled": true
+  },
+  {
+    "id": "cybersecurity",
+    "enabled": true
+  },
+  {
+    "id": "fundamentals-of-programming",
+    "enabled": true
+  },
+  {
+    "id": "java-programming",
+    "enabled": true
+  },
+  {
+    "id": "android-programming",
+    "enabled": true
+  },
+  {
+    "id": "blockchain-technology",
+    "enabled": true
+  },
+  {
+    "id": "data-structures-and-algorithms",
+    "enabled": true
+  },
+  {
+    "id": "database-management-systems",
+    "enabled": true
+  },
+  {
+    "id": "departmental-workshop",
+    "enabled": true
+  },
+  {
+    "id": "internet-of-things",
+    "enabled": true
+  },
+  {
+    "id": "python-programming",
+    "enabled": true
+  },
+  {
+    "id": "soft-computing",
+    "enabled": true
+  }
+]

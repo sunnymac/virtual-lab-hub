@@ -1,0 +1,137 @@
+{
+  "title": "Internet of Things",
+  "mark": "IoT",
+  "description": "Sensors, connected devices and IoT system fundamentals.",
+  "category": "Applied Technology",
+  "id": "internet-of-things",
+  "items": [
+    {
+      "id": "p1",
+      "title": "Introduction to Arduino Board, IDE and Cables",
+      "path": "#p1",
+      "extra": false,
+      "description": "Explore board pins, USB connection, sketch structure and the serial monitor.",
+      "keywords": "    "
+    },
+    {
+      "id": "p2",
+      "title": "Blinking Built-in and External LED",
+      "path": "#p2",
+      "extra": false,
+      "description": "Construct a real pin-to-pin circuit and explore polarity, current limiting and timing.",
+      "keywords": "    "
+    },
+    {
+      "id": "p3",
+      "title": "RFID Sensor",
+      "path": "#p3",
+      "extra": false,
+      "description": "Scan virtual RFID cards and control a simple access decision.",
+      "keywords": "    "
+    },
+    {
+      "id": "p4",
+      "title": "Flex Sensor",
+      "path": "#p4",
+      "extra": false,
+      "description": "Bend a sensor, measure analog values and vary LED brightness.",
+      "keywords": "    "
+    },
+    {
+      "id": "p5",
+      "title": "IR Sensor",
+      "path": "#p5",
+      "extra": false,
+      "description": "Move a virtual object and observe reflective obstacle detection.",
+      "keywords": "    "
+    },
+    {
+      "id": "p6",
+      "title": "Piezo Vibration Sensor",
+      "path": "#p6",
+      "extra": false,
+      "description": "Tap or shake the virtual sensor and trigger a threshold alarm.",
+      "keywords": "    "
+    },
+    {
+      "id": "p7",
+      "title": "Accelerometer",
+      "path": "#p7",
+      "extra": false,
+      "description": "Tilt a three-axis device and explore the gravity vector.",
+      "keywords": "    "
+    },
+    {
+      "id": "p8",
+      "title": "Temperature and Humidity Sensor",
+      "path": "#p8",
+      "extra": false,
+      "description": "Change environmental conditions and record DHT11 readings.",
+      "keywords": "    "
+    },
+    {
+      "id": "p9",
+      "title": "Flame Sensor",
+      "path": "#p9",
+      "extra": false,
+      "description": "Simulate flame presence, sensitivity and an alert output.",
+      "keywords": "    "
+    },
+    {
+      "id": "p10",
+      "title": "Buzzer",
+      "path": "#p10",
+      "extra": false,
+      "description": "Generate audible tones, compare active and passive buzzers and create patterns.",
+      "keywords": "    "
+    },
+    {
+      "id": "m1",
+      "title": "Smart Home Automation",
+      "path": "#m1",
+      "extra": true,
+      "description": "Automatically operate a light and fan from ambient conditions.",
+      "keywords": "    "
+    },
+    {
+      "id": "m2",
+      "title": "RFID Smart Door Lock",
+      "path": "#m2",
+      "extra": true,
+      "description": "Combine an RFID decision with a simulated servo actuator.",
+      "keywords": "    "
+    },
+    {
+      "id": "m3",
+      "title": "Weather Monitoring Station",
+      "path": "#m3",
+      "extra": true,
+      "description": "Track temperature and humidity with a live plot and threshold indicator.",
+      "keywords": "    "
+    },
+    {
+      "id": "m4",
+      "title": "Fire Warning Demonstration",
+      "path": "#m4",
+      "extra": true,
+      "description": "Combine a simulated flame detector with a visual and audible warning.",
+      "keywords": "    "
+    },
+    {
+      "id": "m5",
+      "title": "Smart Parking System",
+      "path": "#m5",
+      "extra": true,
+      "description": "Model a parking-space occupancy indicator and barrier.",
+      "keywords": "    "
+    },
+    {
+      "id": "m6",
+      "title": "IoT Cloud Dashboard (MQTT Model)",
+      "path": "#m6",
+      "extra": true,
+      "description": "Publish sensor data to a local simulated broker and dashboard.",
+      "keywords": "    "
+    }
+  ]
+}

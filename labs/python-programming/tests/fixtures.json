@@ -1,0 +1,252 @@
+[
+  {
+    "file": "practical-01.py",
+    "stdin": "72 35 81 64 48",
+    "output": "Average: 60.0\nHighest: 81\nPassed: 4"
+  },
+  {
+    "file": "practical-01-example-2.py",
+    "stdin": "Python makes Python code readable",
+    "output": "Words: 5\nUnique: 4"
+  },
+  {
+    "file": "practical-01-example-3.py",
+    "stdin": "",
+    "output": "60\n60"
+  },
+  {
+    "file": "practical-02.py",
+    "stdin": "  Hello Python  ",
+    "output": "Original: '  Hello Python  '\nLength: 16\nUpper:   HELLO PYTHON  \nLower:   hello python  \nTitle:   Hello Python  \nStrip: 'Hello Python'\nSlice: ' He'\nFind Python: 8\nCount o: 2\nReplace:   Hello Java  \nWords: ['Hello', 'Python']\nJoin: Hello-Python"
+  },
+  {
+    "file": "practical-02-example-2.py",
+    "stdin": "Python",
+    "output": "Reverse: nohtyP\nAlphabetic: True\nNumeric: False\nStarts with P: True"
+  },
+  {
+    "file": "practical-02-example-3.py",
+    "stdin": "I LOVE PYTHON",
+    "output": "True"
+  },
+  {
+    "file": "practical-03.py",
+    "stdin": "30 10 20 20",
+    "output": "Original: [30, 10, 20, 20]\nLength and sum: 4 80\nAppend: [30, 10, 20, 20, 50]\nExtend: [30, 10, 20, 20, 50, 60, 70]\nInsert: [5, 30, 10, 20, 20, 50, 60, 70]\nPopped: 70 Remaining: [30, 10, 20, 20, 50, 60]\nSorted: [10, 20, 20, 30, 50, 60]\nReversed: [60, 50, 30, 20, 20, 10]\nCount 20: 2\nCleared: [] Copy: [60, 50, 30, 20, 20, 10]"
+  },
+  {
+    "file": "practical-03-example-2.py",
+    "stdin": "",
+    "output": "10 40 [20, 30]\n[10, 99, 30, 40]"
+  },
+  {
+    "file": "practical-03-example-3.py",
+    "stdin": "",
+    "output": "[1, 2, 3] [1, 2]"
+  },
+  {
+    "file": "practical-04.py",
+    "stdin": "[1, [2, 3], [4, 5, 6]]",
+    "output": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "file": "practical-04-example-2.py",
+    "stdin": "",
+    "output": "[1, 2, 3, 4, 5, 6]"
+  },
+  {
+    "file": "practical-05.py",
+    "stdin": "1 2 2 3 1 4 4",
+    "output": "Unique: [1, 2, 3, 4]"
+  },
+  {
+    "file": "practical-05-example-2.py",
+    "stdin": "1 2 2 3 1 4 4",
+    "output": "[1, 2, 3, 4]"
+  },
+  {
+    "file": "practical-06.py",
+    "stdin": "['abc', 'xyz', 'aba', '1221']",
+    "output": "Count: 2"
+  },
+  {
+    "file": "practical-06-example-2.py",
+    "stdin": "['abc','xyz','aba','1221']",
+    "output": "['aba', '1221']\n2"
+  },
+  {
+    "file": "practical-07.py",
+    "stdin": "1 2 3 2 1",
+    "output": "Palindrome: True"
+  },
+  {
+    "file": "practical-07-example-2.py",
+    "stdin": "1 2 2 1",
+    "output": "Reversed: [1, 2, 2, 1]\nPalindrome: True"
+  },
+  {
+    "file": "practical-08.py",
+    "stdin": "1 20",
+    "output": "Primes: [2, 3, 5, 7, 11, 13, 17, 19]"
+  },
+  {
+    "file": "practical-08-example-2.py",
+    "stdin": "49",
+    "output": "2 1\n3 1\n4 1\n5 4\n6 1\n7 0\nNot prime"
+  },
+  {
+    "file": "practical-09.py",
+    "stdin": "1 5",
+    "output": "Sum: 15"
+  },
+  {
+    "file": "practical-09-example-2.py",
+    "stdin": "1 5",
+    "output": "0 + 1 = 1\n1 + 2 = 3\n3 + 3 = 6\n6 + 4 = 10\n10 + 5 = 15\nTotal: 15"
+  },
+  {
+    "file": "practical-10.py",
+    "stdin": "100 500",
+    "output": "Armstrong: [153, 370, 371, 407]"
+  },
+  {
+    "file": "practical-10-example-2.py",
+    "stdin": "153",
+    "output": "[1, 125, 27]\nTrue"
+  },
+  {
+    "file": "practical-11.py",
+    "stdin": "10 20 10 30 40\n10 40 99",
+    "output": "10 : [0, 2]\n40 : [4]\n99 : []"
+  },
+  {
+    "file": "practical-11-example-2.py",
+    "stdin": "",
+    "output": "(10, 30, 40)"
+  },
+  {
+    "file": "practical-11-example-3.py",
+    "stdin": "",
+    "output": "True 2 0"
+  },
+  {
+    "file": "practical-12.py",
+    "stdin": "15",
+    "output": "{1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81, 10: 100, 11: 121, 12: 144, 13: 169, 14: 196, 15: 225}"
+  },
+  {
+    "file": "practical-12-example-2.py",
+    "stdin": "",
+    "output": "{1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81, 10: 100, 11: 121, 12: 144, 13: 169, 14: 196, 15: 225}\n144"
+  },
+  {
+    "file": "practical-13.py",
+    "stdin": "{'name': 'Asha', 'age': 20, 'city': 'Kadi'}\nage",
+    "output": "Removed: 20\nUpdated: {'name': 'Asha', 'city': 'Kadi'}"
+  },
+  {
+    "file": "practical-13-example-2.py",
+    "stdin": "",
+    "output": "Not found\n{'b': 2}"
+  },
+  {
+    "file": "practical-14.py",
+    "stdin": "[{}, {}, {\"a\": 0}]",
+    "output": "Empty checks: [True, True, False]\nAll empty: False"
+  },
+  {
+    "file": "practical-14-example-2.py",
+    "stdin": "[{}, {}]",
+    "output": "True"
+  },
+  {
+    "file": "practical-15.py",
+    "stdin": "Hello Python!\\nThis is a file.\\nHappy learning!",
+    "output": "read(): 'Hello Python!\\nThis is a file.\\nHappy learning!'\nreadline(): 'Hello Python!\\n'\nNext line: 'This is a file.\\n'\nreadlines(): ['Hello Python!\\n', 'This is a file.\\n', 'Happy learning!']"
+  },
+  {
+    "file": "practical-15-example-2.py",
+    "stdin": "",
+    "output": "'Hello'\n' worl'\n'd!'"
+  },
+  {
+    "file": "practical-16.py",
+    "stdin": "45 50",
+    "output": "Valid: True\nPassed before: True\nPassed after: False"
+  },
+  {
+    "file": "practical-16-example-2.py",
+    "stdin": "",
+    "output": "Asha"
+  },
+  {
+    "file": "practical-17.py",
+    "stdin": "70 80",
+    "output": "Asha KSV 75\nRavi KSV 85\nAsha VSITR 75\nRavi VSITR 85"
+  },
+  {
+    "file": "practical-17-example-2.py",
+    "stdin": "",
+    "output": "VSITR KSV KSV"
+  },
+  {
+    "file": "practical-18.py",
+    "stdin": "3 4 1 2 2",
+    "output": "Add: Vector(4, 6)\nSubtract: Vector(2, 2)\nMultiply: Vector(6, 8)"
+  },
+  {
+    "file": "practical-18-example-2.py",
+    "stdin": "",
+    "output": "True\nFalse"
+  },
+  {
+    "file": "practical-19.py",
+    "stdin": "value",
+    "output": "Handled ValueError\nFinished"
+  },
+  {
+    "file": "practical-19-example-2.py",
+    "stdin": "oops",
+    "output": "ValueError"
+  },
+  {
+    "file": "practical-20.py",
+    "stdin": "45 12 38 7 25 18\n7",
+    "output": "Index: 3"
+  },
+  {
+    "file": "practical-20-example-2.py",
+    "stdin": "45 12 38 7 25 18\n25",
+    "output": "Sorted: [7, 12, 18, 25, 38, 45]\nIndex: 3"
+  },
+  {
+    "file": "practical-20-example-3.py",
+    "stdin": "45 12 38 7 25 18",
+    "output": "[7, 12, 18, 25, 38, 45]"
+  },
+  {
+    "file": "practical-20-example-4.py",
+    "stdin": "45 12 38 7 25 18",
+    "output": "[7, 12, 18, 25, 38, 45]"
+  },
+  {
+    "file": "practical-20-example-5.py",
+    "stdin": "45 12 38 7 25 18",
+    "output": "[7, 12, 18, 25, 38, 45]"
+  },
+  {
+    "file": "practical-20-example-6.py",
+    "stdin": "45 12 38 7 25 18",
+    "output": "[7, 12, 18, 25, 38, 45]"
+  },
+  {
+    "file": "practical-20-example-7.py",
+    "stdin": "45 12 38 7 25 18",
+    "output": "[7, 12, 18, 25, 38, 45]"
+  },
+  {
+    "file": "practical-20-example-8.py",
+    "stdin": "1 6 11 2 7\n6",
+    "output": "Buckets: [[], [(1, 1), (6, 36), (11, 121)], [(2, 4), (7, 49)], [], []]\nLookup: 36\nDeleted: True\nBuckets: [[], [(1, 1), (11, 121)], [(2, 4), (7, 49)], [], []]"
+  }
+]

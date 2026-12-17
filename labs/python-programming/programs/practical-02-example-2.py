@@ -1,0 +1,5 @@
+s = input()
+print('Reverse:', s[::-1])
+print('Alphabetic:', s.isalpha())
+print('Numeric:', s.isdigit())
+print('Starts with P:', s.startswith('P'))

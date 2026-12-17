@@ -1,0 +1,297 @@
+{
+  "title": "Object-Oriented Programming with Java",
+  "mark": "Jv",
+  "description": "Classes, interfaces, exceptions and Java program tracing.",
+  "category": "Programming",
+  "id": "java-programming",
+  "items": [
+    {
+      "id": "1",
+      "title": "Hello Java",
+      "path": "#experiment/1",
+      "extra": false,
+      "description": "Print the prescribed greeting on the console.",
+      "keywords": "The JDK contains javac, which translates source code into bytecode. The JVM loads the compiled Main.class and runs main. System.out is the standard output stream; println    "
+    },
+    {
+      "id": "2",
+      "title": "Meters to feet",
+      "path": "#experiment/2",
+      "extra": false,
+      "description": "Read meters and convert to feet.",
+      "keywords": "Scanner reads input tokens. A double stores fractional values. One meter is approximately 3.280839895 feet. Multiplication produces a new value without changing the origi    "
+    },
+    {
+      "id": "3",
+      "title": "Console calculator",
+      "path": "#experiment/3",
+      "extra": false,
+      "description": "Perform addition, subtraction, modulo, power and square root with validation.",
+      "keywords": "A switch selects exactly one operation based on a token. Math.pow raises a number to a power and Math.sqrt returns a square root. Remainder uses %. Zero divisors and nega    "
+    },
+    {
+      "id": "4",
+      "title": "Four-bit binary and operators",
+      "path": "#experiment/4",
+      "extra": false,
+      "description": "Build a 4-bit table from 0 to 15 and apply operators to two integers.",
+      "keywords": "Each bit has a place value of 8, 4, 2 or 1. A right shift moves a selected bit to position zero; & 1 extracts it. AND, OR and XOR operate on corresponding bits. Java int     "
+    },
+    {
+      "id": "5",
+      "title": "Vowel or consonant",
+      "path": "#experiment/5",
+      "extra": false,
+      "description": "Read one English letter and classify it.",
+      "keywords": "Character.toLowerCase normalizes case. A letter must be in a–z before testing whether it occurs in aeiou. An if/else chain chooses a single branch.    "
+    },
+    {
+      "id": "6",
+      "title": "Command-line arguments",
+      "path": "#experiment/6",
+      "extra": false,
+      "description": "Print the argument count and each argument on a new line.",
+      "keywords": "The JVM passes command-line arguments into the String[] args parameter, not System.in. args.length is the count and indexing starts at zero. Quoted shell arguments can co    "
+    },
+    {
+      "id": "7",
+      "title": "Zero-sum subarray",
+      "path": "#experiment/7",
+      "extra": false,
+      "description": "Find whether a contiguous subarray sums to zero.",
+      "keywords": "A subarray uses adjacent elements, unlike a subsequence. For each starting index, accumulate a running sum until a zero is found. This simple nested-loop approach takes O    "
+    },
+    {
+      "id": "8",
+      "title": "Area class and object",
+      "path": "#experiment/8",
+      "extra": false,
+      "description": "Calculate circle area using Area and areaCircle.",
+      "keywords": "A class is a blueprint and an object is an instance created with new. A reference variable points to that instance. areaCircle is an instance method; it receives a radius    "
+    },
+    {
+      "id": "9",
+      "title": "Person constructor",
+      "path": "#experiment/9",
+      "extra": false,
+      "description": "Create a Person with name and age using a parameterized constructor.",
+      "keywords": "A constructor has the class name and no return type. new allocates the object and invokes its constructor. Every Person has its own name and age fields; references are no    "
+    },
+    {
+      "id": "10",
+      "title": "Book and this keyword",
+      "path": "#experiment/10",
+      "extra": false,
+      "description": "Initialize book title and price using this.",
+      "keywords": "When a parameter has the same name as a field, the parameter shadows the field. this.title explicitly means the current object’s title. Java passes arguments by value, in    "
+    },
+    {
+      "id": "11",
+      "title": "Compare student objects",
+      "path": "#experiment/11",
+      "extra": false,
+      "description": "Return the Student object having higher marks.",
+      "keywords": "A method can return an object reference. compare receives two copied references and returns one of them, not a new Student. In a tie this example returns the first object    "
+    },
+    {
+      "id": "12",
+      "title": "Recursive Fibonacci",
+      "path": "#experiment/12",
+      "extra": false,
+      "description": "Print the Fibonacci series using recursion.",
+      "keywords": "A recursive method calls itself. The base cases F(0)=0 and F(1)=1 stop recursion. Each other result is F(n−1)+F(n−2). Repeated calls make this naive implementation slow;     "
+    },
+    {
+      "id": "13",
+      "title": "Paragraph analysis",
+      "path": "#experiment/13",
+      "extra": false,
+      "description": "Count sentences, words, character frequencies and search words.",
+      "keywords": "String is immutable. split separates text into tokens using a regular expression. This example treats punctuation . ! ? as sentence boundaries and alphanumeric/underscore    "
+    },
+    {
+      "id": "14",
+      "title": "Sort words and save file",
+      "path": "#experiment/14",
+      "extra": false,
+      "description": "Sort words by descending length, then alphabetically, and write output to a text file.",
+      "keywords": "A Comparator defines ordering independently from the objects. reversed reverses length order; thenComparing breaks equal-length ties alphabetically. Files.writeString wri    "
+    },
+    {
+      "id": "15",
+      "title": "Static car counter",
+      "path": "#experiment/15",
+      "extra": false,
+      "description": "Count created cars and display their models using static members.",
+      "keywords": "A static field belongs to the class, not each object. All Car instances share count, while model is independent. Incrementing count in the constructor counts construction    "
+    },
+    {
+      "id": "16",
+      "title": "Library inner class",
+      "path": "#experiment/16",
+      "extra": false,
+      "description": "Demonstrate a non-static inner class in a library system.",
+      "keywords": "A non-static inner class has a reference to an enclosing instance. It can use the enclosing instance’s fields even when private. Create it with library.new Book(...).    "
+    },
+    {
+      "id": "17",
+      "title": "Patient inheritance",
+      "path": "#experiment/17",
+      "extra": false,
+      "description": "Create a derived patient-parameter class with CT score, D-dimer and platelet count.",
+      "keywords": "extends creates an is-a relationship. super invokes the base constructor before the derived constructor initializes its own fields. This is a programming example only; fi    "
+    },
+    {
+      "id": "18",
+      "title": "Restaurant billing polymorphism",
+      "path": "#experiment/18",
+      "extra": false,
+      "description": "Demonstrate method overloading and overriding through restaurant bills.",
+      "keywords": "Overloading means the same name with different parameter lists; the compiler selects the signature. Overriding replaces an inherited instance method with a compatible sig    "
+    },
+    {
+      "id": "19",
+      "title": "Polygon interface",
+      "path": "#experiment/19",
+      "extra": false,
+      "description": "Implement area and perimeter methods in Square and Rectangle.",
+      "keywords": "An interface describes a contract. Classes implementing it provide public implementations of abstract methods. A Polygon reference can refer to either shape. Java permits    "
+    },
+    {
+      "id": "20",
+      "title": "E-commerce packages",
+      "path": "#experiment/20",
+      "extra": false,
+      "description": "Organize Customer, Product and Order classes in a user-defined package.",
+      "keywords": "A package is a namespace for related classes. The package declaration matches the directory structure. public classes and methods can be accessed from another package via    "
+    },
+    {
+      "id": "21",
+      "title": "Browser history stack",
+      "path": "#experiment/21",
+      "extra": false,
+      "description": "Use Stack to visit pages and navigate backward.",
+      "keywords": "Stack follows last-in, first-out order. push adds to the top, pop removes the top, and peek reads without removing. A guard prevents popping the last page in this simplif    "
+    },
+    {
+      "id": "22",
+      "title": "Fruit stock ArrayList",
+      "path": "#experiment/22",
+      "extra": false,
+      "description": "Manage fruit stock entries using ArrayList.",
+      "keywords": "ArrayList is a resizable indexed list. add appends, set replaces, remove deletes and shifts later elements. It permits duplicates. This example stores stock entries, not     "
+    },
+    {
+      "id": "23",
+      "title": "Queue operations",
+      "path": "#experiment/23",
+      "extra": false,
+      "description": "Print a queue and demonstrate FIFO service.",
+      "keywords": "Queue is an interface. ArrayDeque implements it efficiently. offer adds at the rear, poll removes the head (or returns null), and peek observes the head. FIFO means first    "
+    },
+    {
+      "id": "24",
+      "title": "LinkedList music playlist",
+      "path": "#experiment/24",
+      "extra": false,
+      "description": "Create and modify a music playlist using LinkedList.",
+      "keywords": "LinkedList implements List and Deque. In the conceptual diagram each node has previous and next links. addFirst and addLast insert at ends; removeFirst removes the head.     "
+    },
+    {
+      "id": "25",
+      "title": "TreeSet city directory",
+      "path": "#experiment/25",
+      "extra": false,
+      "description": "Store unique city names in alphabetical order.",
+      "keywords": "TreeSet is a sorted Set. With Strings it uses natural, case-sensitive ordering by default. Adding an existing value returns false and does not add a duplicate. The implem    "
+    },
+    {
+      "id": "26",
+      "title": "MathFunctions custom exceptions",
+      "path": "#experiment/26",
+      "extra": false,
+      "description": "Calculate mean and division with custom invalid-number and zero-divisor exceptions.",
+      "keywords": "A checked exception extends Exception and must be caught or declared. throw creates an exceptional exit; throws declares possible exceptions. This example rejects nonfini    "
+    },
+    {
+      "id": "27",
+      "title": "BankAccount custom exceptions",
+      "path": "#experiment/27",
+      "extra": false,
+      "description": "Deposit, withdraw and check balance with negative amount, insufficient funds and low balance exceptions.",
+      "keywords": "Encapsulation keeps balance private. Validate before changing it, so failed operations leave the balance unchanged. This educational account uses whole rupees and require    "
+    },
+    {
+      "id": "28",
+      "title": "Validate and save user records",
+      "path": "#experiment/28",
+      "extra": false,
+      "description": "Read user details, validate them, save to file and display records.",
+      "keywords": "BufferedReader reads text lines; BufferedWriter writes them. try-with-resources closes streams even when an exception occurs. The example validates a nonempty name and ag    "
+    },
+    {
+      "id": "29",
+      "title": "File backup utility",
+      "path": "#experiment/29",
+      "extra": false,
+      "description": "Copy a file to a separate backup using byte streams.",
+      "keywords": "FileInputStream and FileOutputStream work with bytes, so the same approach can copy text or binary files. read(buffer) returns the number of bytes read or −1 at EOF. Writ    "
+    },
+    {
+      "id": "30",
+      "title": "Odd and even synchronized threads",
+      "path": "#experiment/30",
+      "extra": false,
+      "description": "Use two threads to print odd and even numbers in sequence.",
+      "keywords": "Threads share the same Counter. synchronized protects next; wait releases the monitor until notified. Always recheck the condition in a while loop. notifyAll wakes waitin    "
+    },
+    {
+      "id": "31",
+      "title": "Thread priority and CPU tasks",
+      "path": "#experiment/31",
+      "extra": false,
+      "description": "Set thread priorities and compare CPU-intensive tasks.",
+      "keywords": "Priority values range from 1 to 10. They are scheduling hints, not guarantees; operating systems may ignore them. Both workers perform the same deterministic calculation.    "
+    },
+    {
+      "id": "32",
+      "title": "Concurrent request server",
+      "path": "#experiment/32",
+      "extra": false,
+      "description": "Simulate a main-thread server spawning child threads to handle requests concurrently.",
+      "keywords": "The main thread accepts simulated requests and starts one worker per request. Workers execute independently; join is used for clean shutdown. The order of completion is n    "
+    },
+    {
+      "id": "33",
+      "title": "Serialization and deserialization",
+      "path": "#experiment/33",
+      "extra": true,
+      "description": "Save and restore a Java object using object streams.",
+      "keywords": "Serializable marks a class whose instance state can be written by ObjectOutputStream. ObjectInputStream reconstructs it. A serialVersionUID helps version compatibility. O    "
+    },
+    {
+      "id": "34",
+      "title": "Abstract classes and dynamic dispatch",
+      "path": "#experiment/34",
+      "extra": true,
+      "description": "Use abstract Shape and concrete subclasses.",
+      "keywords": "An abstract class can define state and abstract methods but cannot be instantiated directly. A subclass implements its abstract methods. Runtime dispatch selects the impl    "
+    },
+    {
+      "id": "35",
+      "title": "Map and wrapper classes",
+      "path": "#experiment/35",
+      "extra": true,
+      "description": "Store key-value marks and explore autoboxing.",
+      "keywords": "Map associates keys with values. TreeMap sorts by key. Generics require reference types, so Integer wraps int; autoboxing converts between them when needed. put replaces     "
+    },
+    {
+      "id": "36",
+      "title": "Reference aliasing and garbage collection",
+      "path": "#experiment/36",
+      "extra": true,
+      "description": "Observe two references to a single object.",
+      "keywords": "Java is always pass-by-value. An object reference is itself a value; copying it can create an alias. When no reachable references remain, an object may be eligible for ga    "
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/* Maze BFS shortest path or DFS exploration. Input rows cols mode (0=BFS,1=DFS), then grid. */
+#include <stdio.h>
+#include <string.h>
+#define N 10
+int main(void){char g[N][N+1];int h,w,mode,start=-1,target=-1,seen[N*N]={0},parent[N*N],q[N*N],f=0,r=0,found=0,dr[]={0,1,0,-1},dc[]={1,0,-1,0};if(scanf("%d%d%d",&h,&w,&mode)!=3||h<1||h>N||w<1||w>N||mode<0||mode>1)return 1;for(int i=0;i<h;i++){if(scanf("%10s",g[i])!=1||strlen(g[i])!=(size_t)w)return 1;for(int j=0;j<w;j++){char c=g[i][j];if(!strchr("ST#.",c))return 1;if(c=='S'){if(start!=-1)return 1;start=i*w+j;}if(c=='T'){if(target!=-1)return 1;target=i*w+j;}}}if(start<0||target<0)return 1;q[r++]=start;seen[start]=1;parent[start]=-1;while(f<r){int u=mode?q[--r]:q[f++];if(u==target){found=1;break;}for(int k=0;k<4;k++){int i=u/w+dr[k],j=u%w+dc[k],v=i*w+j;if(i>=0&&i<h&&j>=0&&j<w&&g[i][j]!='#'&&!seen[v]){seen[v]=1;parent[v]=u;q[r++]=v;}}}if(!found){puts("No path");return 0;}int path[N*N],n=0;for(int u=target;u!=-1;u=parent[u])path[n++]=u;printf("Moves: %d\n",n-1);for(int i=n-1;i>=0;i--)printf("(%d,%d) ",path[i]/w+1,path[i]%w+1);puts("");return 0;}

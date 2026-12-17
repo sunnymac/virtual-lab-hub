@@ -1,0 +1,73 @@
+{
+  "title": "Departmental Workshop",
+  "mark": "DW",
+  "description": "Python exercises, flowcharts and guided program traces.",
+  "category": "Programming",
+  "id": "departmental-workshop",
+  "items": [
+    {
+      "id": "1",
+      "title": "Student Grade Calculator",
+      "path": "#p/1",
+      "extra": false,
+      "description": "Accept marks of five subjects, calculate the percentage and assign a grade using conditional logic.",
+      "keywords": "    "
+    },
+    {
+      "id": "2",
+      "title": "Odd and Even Roll Numbers",
+      "path": "#p/2",
+      "extra": false,
+      "description": "Classify student roll numbers into separate odd and even lists using loops and conditions.",
+      "keywords": "    "
+    },
+    {
+      "id": "3",
+      "title": "Store Inventory Manager",
+      "path": "#p/3",
+      "extra": false,
+      "description": "Manage a list of products, using tuples for fixed product code and name. Support adding, removing and searching products.",
+      "keywords": "    "
+    },
+    {
+      "id": "4",
+      "title": "Alphabetical Attendance List",
+      "path": "#p/4",
+      "extra": false,
+      "description": "Maintain an alphabetically sorted list of student names for attendance using sorted() and user input.",
+      "keywords": "    "
+    },
+    {
+      "id": "5",
+      "title": "Library Book Records with Files",
+      "path": "#p/5",
+      "extra": false,
+      "description": "Add, search and display book records stored in a text file using Python file handling.",
+      "keywords": "    "
+    },
+    {
+      "id": "6",
+      "title": "Temperature Conversion Tool",
+      "path": "#p/6",
+      "extra": false,
+      "description": "Write reusable functions to convert Celsius, Fahrenheit and Kelvin based on user input.",
+      "keywords": "    "
+    },
+    {
+      "id": "7",
+      "title": "Dictionary Contact Book",
+      "path": "#p/7",
+      "extra": false,
+      "description": "Use a dictionary to store, add, search and delete names and phone numbers.",
+      "keywords": "    "
+    },
+    {
+      "id": "8",
+      "title": "Password Strength Checker",
+      "path": "#p/8",
+      "extra": false,
+      "description": "Check a sample password using length, uppercase, lowercase, digits and special characters.",
+      "keywords": "    "
+    }
+  ]
+}

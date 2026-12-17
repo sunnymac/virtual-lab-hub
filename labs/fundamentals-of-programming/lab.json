@@ -1,0 +1,465 @@
+{
+  "title": "Fundamentals of Programming",
+  "mark": "C",
+  "description": "C programming, control flow, functions, arrays and problem solving.",
+  "category": "Programming",
+  "id": "fundamentals-of-programming",
+  "items": [
+    {
+      "id": "1",
+      "title": "Print your address",
+      "path": "#practical-1",
+      "extra": false,
+      "description": "Write and run a first C program.",
+      "keywords": "    "
+    },
+    {
+      "id": "2",
+      "title": "Average of five variables",
+      "path": "practical-02.html",
+      "extra": false,
+      "description": "Write a program to perform average of five variables.",
+      "keywords": "    "
+    },
+    {
+      "id": "3",
+      "title": "Area of circle, rectangle and square",
+      "path": "practical-03.html",
+      "extra": false,
+      "description": "Write a program to print area of circle, rectangle and square.",
+      "keywords": "    "
+    },
+    {
+      "id": "4",
+      "title": "Convert years into minutes",
+      "path": "practical-04.html",
+      "extra": false,
+      "description": "Write a program to convert years into minutes.",
+      "keywords": "    "
+    },
+    {
+      "id": "5",
+      "title": "Arithmetic operations",
+      "path": "practical-05.html",
+      "extra": false,
+      "description": "Write a program to perform all the arithmetic operations together in a single program.",
+      "keywords": "    "
+    },
+    {
+      "id": "6",
+      "title": "Print an entered character",
+      "path": "practical-06.html",
+      "extra": false,
+      "description": "Write a program to print a character entered by user.",
+      "keywords": "    "
+    },
+    {
+      "id": "7",
+      "title": "Lowercase to uppercase",
+      "path": "practical-07.html",
+      "extra": false,
+      "description": "Write a program to convert small letter case to upper letter case.",
+      "keywords": "    "
+    },
+    {
+      "id": "8",
+      "title": "Swap with a third variable",
+      "path": "practical-08.html",
+      "extra": false,
+      "description": "Write a program to swap the values of two variables using third variable.",
+      "keywords": "    "
+    },
+    {
+      "id": "9",
+      "title": "Swap without a third variable",
+      "path": "practical-09.html",
+      "extra": false,
+      "description": "Write a program to swap the values of two variables without using third variable.",
+      "keywords": "    "
+    },
+    {
+      "id": "10",
+      "title": "Maximum and minimum using conditional operator",
+      "path": "practical-10.html",
+      "extra": false,
+      "description": "Write a program to find maximum and minimum numbers from two numbers by using Conditional operator.",
+      "keywords": "    "
+    },
+    {
+      "id": "11",
+      "title": "Demonstrate bitwise operators",
+      "path": "practical-11.html",
+      "extra": false,
+      "description": "Write a program to demonstrate bitwise operator.",
+      "keywords": "    "
+    },
+    {
+      "id": "12",
+      "title": "Odd or even using if-else",
+      "path": "practical-12.html",
+      "extra": false,
+      "description": "Write a program to check whether the entered number is odd or even by using if else statement.",
+      "keywords": "    "
+    },
+    {
+      "id": "13",
+      "title": "Classify a character",
+      "path": "practical-13.html",
+      "extra": false,
+      "description": "Write a program to check whether entered character is alphabet, digit or special symbol.",
+      "keywords": "    "
+    },
+    {
+      "id": "14",
+      "title": "Leap year",
+      "path": "practical-14.html",
+      "extra": false,
+      "description": "Write a program to find whether entered year is leap year or not.",
+      "keywords": "    "
+    },
+    {
+      "id": "15",
+      "title": "Days in a month using switch",
+      "path": "practical-15.html",
+      "extra": false,
+      "description": "Write a program to check how many days are there in entered month by using switch case.",
+      "keywords": "    "
+    },
+    {
+      "id": "16",
+      "title": "Vowel or consonant using switch",
+      "path": "practical-16.html",
+      "extra": false,
+      "description": "Write a program to check whether entered character is vowel or consonant by using switch statement.",
+      "keywords": "    "
+    },
+    {
+      "id": "17",
+      "title": "Maximum among three numbers",
+      "path": "practical-17.html",
+      "extra": false,
+      "description": "Write a program to get maximum number among three.",
+      "keywords": "    "
+    },
+    {
+      "id": "18",
+      "title": "Grade from marks",
+      "path": "practical-18.html",
+      "extra": false,
+      "description": "Write a program to calculate grade of given marks.",
+      "keywords": "    "
+    },
+    {
+      "id": "19",
+      "title": "Print first ten integers using goto",
+      "path": "practical-19.html",
+      "extra": false,
+      "description": "Write a program to print first 10 integers by using go to statement.",
+      "keywords": "    "
+    },
+    {
+      "id": "20",
+      "title": "Sum of first n numbers using goto",
+      "path": "practical-20.html",
+      "extra": false,
+      "description": "Write a program to print addition of first n numbers by using go to statement.",
+      "keywords": "    "
+    },
+    {
+      "id": "21",
+      "title": "Reverse a number",
+      "path": "practical-21.html",
+      "extra": false,
+      "description": "Write a program to find reverse of given numbers. (Example 132-231)",
+      "keywords": "    "
+    },
+    {
+      "id": "22",
+      "title": "Armstrong number",
+      "path": "practical-22.html",
+      "extra": false,
+      "description": "Write a program to check whether entered number is Armstrong or not.",
+      "keywords": "    "
+    },
+    {
+      "id": "23",
+      "title": "Palindrome number",
+      "path": "practical-23.html",
+      "extra": false,
+      "description": "Write a program to check whether entered number is palindrome or not.",
+      "keywords": "    "
+    },
+    {
+      "id": "24",
+      "title": "Factorial",
+      "path": "practical-24.html",
+      "extra": false,
+      "description": "Write a program to print factorial of a given number.",
+      "keywords": "    "
+    },
+    {
+      "id": "25",
+      "title": "Prime number",
+      "path": "practical-25.html",
+      "extra": false,
+      "description": "Write a program to check whether entered number is prime or not.",
+      "keywords": "    "
+    },
+    {
+      "id": "26",
+      "title": "Print different patterns using for loop",
+      "path": "practical-26.html",
+      "extra": false,
+      "description": "Write a program to print Different pattern using For Loop.",
+      "keywords": "    "
+    },
+    {
+      "id": "27",
+      "title": "Print 1 to 5 using array",
+      "path": "practical-27.html",
+      "extra": false,
+      "description": "Write a program to print 1 to 5 numbers using array.",
+      "keywords": "    "
+    },
+    {
+      "id": "28",
+      "title": "Print array in reverse",
+      "path": "practical-28.html",
+      "extra": false,
+      "description": "Write a program to print 1 to 5 reverse numbers using array.",
+      "keywords": "    "
+    },
+    {
+      "id": "29",
+      "title": "Sum and average of five array elements",
+      "path": "practical-29.html",
+      "extra": false,
+      "description": "Write a program to find sum and average of five numbers.",
+      "keywords": "    "
+    },
+    {
+      "id": "30",
+      "title": "Maximum and minimum in an array",
+      "path": "practical-30.html",
+      "extra": false,
+      "description": "Write a program to find maximum and minimum number from given array.",
+      "keywords": "    "
+    },
+    {
+      "id": "31",
+      "title": "Count positive, negative and zero values",
+      "path": "practical-31.html",
+      "extra": false,
+      "description": "Write a program to find number of positive, negative and zero from given array.",
+      "keywords": "    "
+    },
+    {
+      "id": "32",
+      "title": "Count odd and even values",
+      "path": "practical-32.html",
+      "extra": false,
+      "description": "Write a program to find number of odd and even from given array.",
+      "keywords": "    "
+    },
+    {
+      "id": "33",
+      "title": "Sort n numbers using array",
+      "path": "practical-33.html",
+      "extra": false,
+      "description": "Write a program to sort given n number using array.",
+      "keywords": "    "
+    },
+    {
+      "id": "34",
+      "title": "Read matrix and display transpose",
+      "path": "practical-34.html",
+      "extra": false,
+      "description": "Write a program to read matrix, display original and transpose of matrix.",
+      "keywords": "    "
+    },
+    {
+      "id": "35",
+      "title": "Copy one string to another",
+      "path": "practical-35.html",
+      "extra": false,
+      "description": "Write a program to copy one string to another string.",
+      "keywords": "    "
+    },
+    {
+      "id": "36",
+      "title": "Concatenate two strings",
+      "path": "practical-36.html",
+      "extra": false,
+      "description": "Write a program to concatenate two strings.",
+      "keywords": "    "
+    },
+    {
+      "id": "37",
+      "title": "String length using library function",
+      "path": "practical-37.html",
+      "extra": false,
+      "description": "Write a program to find length of given string.",
+      "keywords": "    "
+    },
+    {
+      "id": "38",
+      "title": "String length without library function",
+      "path": "practical-38.html",
+      "extra": false,
+      "description": "Write a program to find length of given string without using string function.",
+      "keywords": "    "
+    },
+    {
+      "id": "39",
+      "title": "String copy without library function",
+      "path": "practical-39.html",
+      "extra": false,
+      "description": "Write a program to copy one string to another string without using string function.",
+      "keywords": "    "
+    },
+    {
+      "id": "40",
+      "title": "Compare two strings",
+      "path": "practical-40.html",
+      "extra": false,
+      "description": "Write a program to compare two strings.",
+      "keywords": "    "
+    },
+    {
+      "id": "41",
+      "title": "Reverse a string",
+      "path": "practical-41.html",
+      "extra": false,
+      "description": "Write a program to reverse a given string.",
+      "keywords": "    "
+    },
+    {
+      "id": "42",
+      "title": "String palindrome",
+      "path": "practical-42.html",
+      "extra": false,
+      "description": "Write a program to find given string is palindrome or not.",
+      "keywords": "    "
+    },
+    {
+      "id": "43",
+      "title": "Convert a string to uppercase",
+      "path": "practical-43.html",
+      "extra": false,
+      "description": "Write a program to convert a given string into upper case string.",
+      "keywords": "    "
+    },
+    {
+      "id": "44",
+      "title": "Odd or even using user-defined function",
+      "path": "practical-44.html",
+      "extra": false,
+      "description": "Write a user defined function (UDF) to print whether entered number is odd or even.",
+      "keywords": "    "
+    },
+    {
+      "id": "45",
+      "title": "Sum of first n numbers using UDF",
+      "path": "practical-45.html",
+      "extra": false,
+      "description": "Write a program to add first n numbers using user defined function (UDF).",
+      "keywords": "    "
+    },
+    {
+      "id": "46",
+      "title": "Average of first n numbers using UDF",
+      "path": "practical-46.html",
+      "extra": false,
+      "description": "Write a program to find out average of first n numbers using user defined function (UDF).",
+      "keywords": "    "
+    },
+    {
+      "id": "47",
+      "title": "Declare and access student structure",
+      "path": "practical-47.html",
+      "extra": false,
+      "description": "Write a program to declare structure student having member’s grade, name and roll number and access them in various ways.",
+      "keywords": "    "
+    },
+    {
+      "id": "48",
+      "title": "Highest marks using nested structures",
+      "path": "practical-48.html",
+      "extra": false,
+      "description": "Write a program using structure to get name, roll number, and marks of a student’s of a class and find out who got highest marks. Use concept of structure within structure.",
+      "keywords": "    "
+    },
+    {
+      "id": "49",
+      "title": "Employee structure with functions",
+      "path": "practical-49.html",
+      "extra": false,
+      "description": "Write a program to create an employee structure having member’s name, salary, Get data in employee structure through one function and display data using another function. Use concept of",
+      "keywords": "    "
+    },
+    {
+      "id": "50",
+      "title": "Declare and use pointer variables",
+      "path": "practical-50.html",
+      "extra": false,
+      "description": "Write a program to declare and use pointer variables.",
+      "keywords": "    "
+    },
+    {
+      "id": "51",
+      "title": "Swap by value and through pointers",
+      "path": "practical-51.html",
+      "extra": false,
+      "description": "Write a program to swap two values with help of call by value and call by reference.",
+      "keywords": "    "
+    },
+    {
+      "id": "52",
+      "title": "Find string length using pointer",
+      "path": "practical-52.html",
+      "extra": false,
+      "description": "Write a program to find length of string using pointer and without using string functions.",
+      "keywords": "    "
+    },
+    {
+      "id": "53",
+      "title": "Write and read characters from file",
+      "path": "practical-53.html",
+      "extra": false,
+      "description": "Write a program to write the characters into file from standard input and then read the characters.",
+      "keywords": "    "
+    },
+    {
+      "id": "54",
+      "title": "Write and read integers from file",
+      "path": "practical-54.html",
+      "extra": false,
+      "description": "Write a program to write the integers into file from standard input and then read the integers.",
+      "keywords": "    "
+    },
+    {
+      "id": "55",
+      "title": "Store n student records",
+      "path": "practical-55.html",
+      "extra": false,
+      "description": "Write a program that creates the structure of student and Scan the data of n students and store.",
+      "keywords": "    "
+    },
+    {
+      "id": "56",
+      "title": "Copy contents of one file into another",
+      "path": "practical-56.html",
+      "extra": false,
+      "description": "Write a program that copies the contents of one file into another.",
+      "keywords": "    "
+    },
+    {
+      "id": "57",
+      "title": "Append contents of one file to another",
+      "path": "practical-57.html",
+      "extra": false,
+      "description": "Write a program that appends the content of file at the end of the other.",
+      "keywords": "    "
+    }
+  ]
+}

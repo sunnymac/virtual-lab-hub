@@ -1,0 +1,73 @@
+{
+  "title": "Soft Computing",
+  "mark": "AI",
+  "description": "Fuzzy logic, neural networks and computational intelligence.",
+  "category": "Intelligent Systems",
+  "id": "soft-computing",
+  "items": [
+    {
+      "id": "1",
+      "title": "Perceptron",
+      "path": "practical-1.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "2",
+      "title": "ADALINE using delta learning rule",
+      "path": "practical-2.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "3",
+      "title": "Autocorrelator using bipolar patterns",
+      "path": "practical-3.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "4",
+      "title": "Heterocorrelator using multiple training encoding",
+      "path": "practical-4.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "5",
+      "title": "Fuzzy set operations and fuzzy relations",
+      "path": "practical-5.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "6",
+      "title": "Greg Viot’s fuzzy cruise controller",
+      "path": "practical-6.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "7",
+      "title": "Air conditioner controller",
+      "path": "practical-7.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    },
+    {
+      "id": "8",
+      "title": "Travelling Salesman Problem using genetic algorithm",
+      "path": "practical-8.html",
+      "extra": false,
+      "description": "Fuzzy logic, neural networks and computational intelligence.",
+      "keywords": "    "
+    }
+  ]
+}

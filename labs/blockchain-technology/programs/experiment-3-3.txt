@@ -1,0 +1,4 @@
+# Mock wallet in this lab: create account, select account, switch network.
+# Actual Geth accounts: consult geth account --help for your version.
+# For MetaMask use a separate test-only wallet; never paste a recovery phrase here.
+# For local Ethereum development use Remix VM or a supported local node.

@@ -1,0 +1,2 @@
+# Angular frontend experiment
+This is a separate Angular standalone-component source example, not the framework used by the static virtual lab. Install Node.js compatible with Angular 19, then run `npm install` and `npm start` from this folder. Open the local URL printed by Angular CLI. `[(ngModel)]` binds the input to the component state; the click handler appends a block; `@for` renders the chain. The engine is a copy of the lab's SHA-256 module. Requires internet for dependency installation. The Angular build was not executed in the packaging environment.
