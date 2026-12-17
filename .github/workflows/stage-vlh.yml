@@ -192,3 +192,56 @@ jobs:
               assert not errors
               b.close()
           PY
+  bookmarks:
+    if: github.ref == 'refs/heads/feature/monorepo-v2' && github.event_name == 'push'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Verify published legacy bookmarks
+        run: |
+          python3 -m venv /tmp/live
+          /tmp/live/bin/pip install playwright==1.56.0
+          /tmp/live/bin/python -m playwright install chromium
+          /tmp/live/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,pathlib,time
+          base='https://sunnymac.github.io/virtual-lab-hub/'
+          routes=json.loads(pathlib.Path('config/legacy-routes.json').read_text())
+          results=[]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page(viewport={'width':375,'height':810})
+              p.add_init_script('Object.defineProperty(navigator,"doNotTrack",{value:"1"})')
+              for src,path in routes.items():
+                  assert src.startswith('https://sunnymac.github.io/')
+                  expected=base+path.replace('/practical-01.html','/index.html#practical-1')
+                  for attempt in range(2):
+                      try:
+                          p.goto(src,wait_until='commit',timeout=30000)
+                          p.wait_for_url(expected,wait_until='domcontentloaded',timeout=20000)
+                          p.wait_for_selector('#vh-top',timeout=15000)
+                          assert p.url==expected
+                          results.append([src,p.url,True])
+                          break
+                      except Exception as exc:
+                          if attempt==0:
+                              print("Retry",src,p.url,flush=True)
+                              continue
+                          results.append([src,p.url,False,str(exc)[:120]])
+                  if sum(not r[2] for r in results)>=10:break
+              b.close()
+          pathlib.Path('bookmarks.json').write_text(json.dumps(results,indent=2))
+          errors=[r for r in results if not r[2]]
+          print(len(results),'checked',len(errors),'errors',errors[:5])
+          assert len(results)==len(routes) and not errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bookmark-results
+          path: bookmarks.json
