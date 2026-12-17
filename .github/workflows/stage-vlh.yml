@@ -26,3 +26,38 @@ jobs:
           name: browser-evidence
           path: evidence/
           retention-days: 7
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Assemble pinned Java runtime with source and notices
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          bash labs/java-programming/scripts/install-browser-runtime.sh
+          du -sb --exclude=.git .
+          du -sh .git
+          test $(du -sb --exclude=.git . | cut -f1) -lt 1000000000
+      - name: Compile a changed Java program from the editor
+        run: |
+          python3 -m venv /tmp/java-check
+          /tmp/java-check/bin/pip install playwright==1.56.0
+          /tmp/java-check/bin/python -m playwright install chromium
+          python3 -m http.server 8877 --bind 127.0.0.1 --directory .. >/tmp/web.log 2>&1 &
+          /tmp/java-check/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page()
+              p.on('pageerror',lambda e:print(str(e)[:300]))
+              p.goto('http://127.0.0.1:8877/virtual-lab-hub/labs/java-programming/#experiment/1')
+              p.fill('#edit','public class Main { public static void main(String[] args){System.out.println(123*7);} }')
+              p.click('#run-code')
+              p.wait_for_function("!document.getElementById('run-code').disabled",timeout=135000)
+              print(p.inner_text('#studio-status'),p.inner_text('#run-output')[:350])
+              assert '861' in p.inner_text('#run-output')
+              b.close()
+          PY
