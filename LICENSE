@@ -1,0 +1,5 @@
+Virtual Lab Hub 2.0 — License scope
+
+Each subject with a LICENSE file retains its own license, copyright and attribution. See labs/<subject>/LICENSE. Those grants apply to the material covered by the respective notices. External dependencies remain under their own terms.
+
+The original hub and Python snapshot contain no standalone open-source license. No blanket license is granted here for those files or new platform code. Obtain the rights holder’s permission for uses beyond existing grants. A platform-wide open-source license decision is pending.
