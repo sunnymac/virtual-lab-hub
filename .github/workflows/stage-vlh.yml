@@ -1,0 +1,47 @@
+name: Stage verified lab sources
+on:
+  push:
+    branches: [feature/monorepo-v2]
+    paths: ['.github/workflows/stage-vlh.yml']
+permissions: {}
+jobs:
+  stage:
+    if: github.repository == 'sunnymac/virtual-lab-hub' && github.event.before == 'b5ef8cb6e163cd0c6d8b1e0781476f804181b0e891c06f0b667e3a0f1b4dc5f3'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Add only new directories to the development branch
+        run: |
+          set -eu
+          test "$GITHUB_REF" = refs/heads/feature/monorepo-v2
+          echo 'dc7261926015b9020419c3adc83609b182d5cc46a90a54d93c98d2cf9ab3ee30  vlh-import.zip' | sha256sum -c -
+          for folder in labs assets templates docs scripts tests config faculty dashboard search; do test ! -e "$folder"; done
+          unzip -qn vlh-import.zip
+          git add labs assets templates docs scripts tests config faculty dashboard search
+          git diff --cached --quiet --diff-filter=DMRTUXB
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import twelve subject trees, shared platform, tests and guides'
+          git push origin HEAD:refs/heads/feature/monorepo-v2
+  verify:
+    needs: stage
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: feature/monorepo-v2
+          persist-credentials: false
+      - run: python3 scripts/build.py && python3 tests/validate.py
+      - run: pip install playwright==1.56.0 && python3 -m playwright install --with-deps chromium
+      - run: python3 tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: evidence/
+          retention-days: 7
