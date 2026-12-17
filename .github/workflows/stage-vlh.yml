@@ -1,45 +1,26 @@
-name: Stage verified lab sources
+name: Virtual Lab quality checks
 on:
   push:
-    branches: [feature/monorepo-v2]
-    paths: ['.github/workflows/stage-vlh.yml']
-permissions: {}
+    branches: [main, feature/monorepo-v2]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  stage:
-    if: github.repository == 'sunnymac/virtual-lab-hub' && github.event.before == 'd7cb6701ee9f59169c3edea760946248460b0fa42847360c8faf06115a0c827c'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6.0.3
-      - name: Add only new directories to the development branch
-        run: |
-          set -eu
-          test "$GITHUB_REF" = refs/heads/feature/monorepo-v2
-          echo 'dc7261926015b9020419c3adc83609b182d5cc46a90a54d93c98d2cf9ab3ee30  vlh-import.zip' | sha256sum -c -
-          for folder in labs assets templates docs scripts tests config faculty dashboard search; do test ! -e "$folder"; done
-          unzip -qn vlh-import.zip
-          git add labs assets templates docs scripts tests config faculty dashboard search
-          git diff --cached --quiet --diff-filter=DMRTUXB
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Import twelve subject trees, shared platform, tests and guides'
-          git push origin HEAD:refs/heads/feature/monorepo-v2
   verify:
-    needs: stage
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6.0.3
         with:
-          ref: feature/monorepo-v2
           persist-credentials: false
-      - run: python3 scripts/build.py && python3 tests/validate.py
-      - run: pip install playwright==1.56.0 && python3 -m playwright install --with-deps chromium
-      - run: python3 tests/browser.py
-      - uses: actions/upload-artifact@v4
+      - run: python3 scripts/build.py && git diff --exit-code && python3 tests/validate.py
+      - run: |
+          python3 -m venv /tmp/vlh-test
+          /tmp/vlh-test/bin/pip install playwright==1.56.0
+          /tmp/vlh-test/bin/python -m playwright install chromium
+      - run: /tmp/vlh-test/bin/python tests/browser.py
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: browser-evidence
