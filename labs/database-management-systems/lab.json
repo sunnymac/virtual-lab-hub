@@ -1,0 +1,129 @@
+{
+  "title": "Database Management Systems",
+  "mark": "DB",
+  "description": "Relational databases, SQL, queries and database design.",
+  "category": "Computer Science",
+  "id": "database-management-systems",
+  "items": [
+    {
+      "id": "1",
+      "title": "Creating and manipulating database objects (Table) – DDL",
+      "path": "#p/1",
+      "extra": false,
+      "description": "A college wants a table for its courses. Before storing a single course, decide which columns are needed and what kind of values each column can hold.",
+      "keywords": " ddl   "
+    },
+    {
+      "id": "2",
+      "title": "Including and enforcing constraints on the table – DDL",
+      "path": "#p/2",
+      "extra": false,
+      "description": "The admissions office must not accept duplicate roll numbers, blank names, invalid marks or a department that does not exist.",
+      "keywords": " constraints   "
+    },
+    {
+      "id": "3",
+      "title": "Manipulating data with database objects – DML",
+      "path": "#p/3",
+      "extra": false,
+      "description": "A college updates the student register after admissions, rechecking and cancellations. Every change must affect the intended rows only.",
+      "keywords": " dml   "
+    },
+    {
+      "id": "4",
+      "title": "Retrieving, restricting and sorting data – DRL",
+      "path": "#p/4",
+      "extra": false,
+      "description": "A faculty member needs students who scored at least 75, students from Kadi, and a list arranged from highest to lowest marks.",
+      "keywords": " filter   "
+    },
+    {
+      "id": "5",
+      "title": "SQL single row functions",
+      "path": "#p/5",
+      "extra": false,
+      "description": "The college wants uppercase names, rounded percentages and consistent date formatting without modifying stored data.",
+      "keywords": " functions   "
+    },
+    {
+      "id": "6",
+      "title": "SQL multiple row functions (Aggregate Function)",
+      "path": "#p/6",
+      "extra": false,
+      "description": "The department head needs the number of students, average marks and the highest mark per department.",
+      "keywords": " group   "
+    },
+    {
+      "id": "7",
+      "title": "Displaying data from multiple tables (Join)",
+      "path": "#p/7",
+      "extra": false,
+      "description": "Student records contain a department ID, but the report must show the department name. Combining tables is more reliable than storing the department name repeatedly.",
+      "keywords": " join   "
+    },
+    {
+      "id": "8",
+      "title": "Using Commit and Rollback to show transaction ACID property",
+      "path": "#p/8",
+      "extra": false,
+      "description": "A bank transfers 200 from Asha’s account to Ravi’s. Both balance updates must succeed together, or neither should persist.",
+      "keywords": " transfer   "
+    },
+    {
+      "id": "9",
+      "title": "Securing data using views and controlling user access (DCL)",
+      "path": "#p/9",
+      "extra": false,
+      "description": "A report reader needs student names and departments but not marks or city. The database owner should expose only the required fields and grant the reader access to the view.",
+      "keywords": " permission   "
+    },
+    {
+      "id": "10",
+      "title": "Database SET operations",
+      "path": "#p/10",
+      "extra": false,
+      "description": "A college wants to compare students scoring 75 or more with scholarship recipients to find either group, both groups or only one group.",
+      "keywords": " sets   "
+    },
+    {
+      "id": "11",
+      "title": "PL/SQL block syntax and DML operation through PL/SQL block",
+      "path": "#p/11",
+      "extra": false,
+      "description": "A faculty member wants to add bonus marks to a student and print the updated value using a procedural block.",
+      "keywords": " block   "
+    },
+    {
+      "id": "12",
+      "title": "Control structures in PL/SQL",
+      "path": "#p/12",
+      "extra": false,
+      "description": "A faculty member wants to assign a grade based on marks and print a sequence of values for practice.",
+      "keywords": " control   "
+    },
+    {
+      "id": "13",
+      "title": "Working with cursor",
+      "path": "#p/13",
+      "extra": false,
+      "description": "The faculty wants to process a list of students one at a time, displaying names and marks for students above a chosen threshold.",
+      "keywords": " cursor   "
+    },
+    {
+      "id": "14",
+      "title": "Creating procedures and functions in PL/SQL",
+      "path": "#p/14",
+      "extra": false,
+      "description": "The college wants reusable routines to update marks and calculate grades, rather than rewriting the same logic every time.",
+      "keywords": " routine   "
+    },
+    {
+      "id": "15",
+      "title": "Creating database triggers",
+      "path": "#p/15",
+      "extra": false,
+      "description": "The college wants to record every actual change to a student’s marks automatically, without relying on the user to remember to insert an audit row.",
+      "keywords": " trigger   "
+    }
+  ]
+}

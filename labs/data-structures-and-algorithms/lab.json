@@ -1,0 +1,129 @@
+{
+  "title": "Data Structures and Algorithms",
+  "mark": "DS",
+  "description": "Data structures, algorithmic thinking, searching and sorting.",
+  "category": "Computer Science",
+  "id": "data-structures-and-algorithms",
+  "items": [
+    {
+      "id": "1",
+      "title": "Find the highest marks",
+      "path": "#p/1",
+      "extra": false,
+      "description": "A teacher has marks of 10 students. Pass the marks to findTopper() and return the highest mark.",
+      "keywords": "An array stores a sequence of values of the same type. Its first index is 0, not 1. A function can receive the array and its size; C passes a pointer to its first element max   "
+    },
+    {
+      "id": "2",
+      "title": "Employee annual bonus",
+      "path": "#p/2",
+      "extra": false,
+      "description": "HR stores employee ID, name and salary together. Calculate a 10% annual bonus using a function accepting a structure.",
+      "keywords": "A structure groups related values of different types into one record. Unlike an array, the members need not have the same type. Passing a structure by value copies the re bonus   "
+    },
+    {
+      "id": "3",
+      "title": "Library book price filter",
+      "path": "#p/3",
+      "extra": false,
+      "description": "Store five books with title, author and price. Display only books costing more than Rs. 500.",
+      "keywords": "An array of structures holds several records of the same structure type. books[i].price means the price field of the book at index i. Filtering is not sorting: inspect ea books   "
+    },
+    {
+      "id": "4",
+      "title": "Hospital patient records",
+      "path": "#p/4",
+      "extra": false,
+      "description": "Input, display and update a patient record using a structure pointer; print a temperature alert.",
+      "keywords": "A pointer stores an address. &p is the address of patient p. Inside a function, ptr->temperature is shorthand for (*ptr).temperature. Changing that member modifies the or patient   "
+    },
+    {
+      "id": "5",
+      "title": "Student registration linked list",
+      "path": "#p/5",
+      "extra": false,
+      "description": "Manage unique roll numbers dynamically: add at beginning, middle or end, cancel admission, display all and search by roll number.",
+      "keywords": "A linked list consists of nodes, each storing a value and an address of the next node. head points to the first node; NULL ends a singly linked list. Unlike an array, nod list   "
+    },
+    {
+      "id": "6",
+      "title": "Café cup counter: stack",
+      "path": "#p/6",
+      "extra": false,
+      "description": "A counter holds at most five cups. Add, serve, inspect or replace a cup at a position from the top, and show all cups.",
+      "keywords": "A stack follows Last In, First Out (LIFO). top is the index of the last inserted element; −1 means empty. Push increases top, pop decreases it. Overflow means the stack i stack   "
+    },
+    {
+      "id": "7",
+      "title": "Infix to postfix conversion",
+      "path": "#p/7",
+      "extra": false,
+      "description": "Convert (A+B)*(C+D/E)-(F+G*H) into postfix using a stack.",
+      "keywords": "Infix places the operator between operands; postfix places it after operands. A stack holds operators temporarily. Multiplication and division have higher priority than a infix   "
+    },
+    {
+      "id": "8",
+      "title": "Tower of Hanoi",
+      "path": "#p/8",
+      "extra": false,
+      "description": "Move all disks from source to destination using an auxiliary rod; display every move with recursion.",
+      "keywords": "Recursion means a function calls itself on a smaller problem. Only one disk moves at a time, and a larger disk must never sit on a smaller disk. To move n disks, move n−1 hanoi   "
+    },
+    {
+      "id": "9",
+      "title": "Ice cream truck queue",
+      "path": "#p/9",
+      "extra": false,
+      "description": "At most five kids wait in line. Join the end, serve first, inspect next and show waiting kids.",
+      "keywords": "A queue follows First In, First Out (FIFO). front indicates the next item to remove and rear indicates where new items go. A circular array reuses slots after removal by  queue   "
+    },
+    {
+      "id": "10",
+      "title": "Library linear search",
+      "path": "#p/10",
+      "extra": false,
+      "description": "Find a unique book ID by inspecting the shelf from first to last and report its position or absence.",
+      "keywords": "Linear search checks items one at a time. It works even if IDs are not sorted. Stop immediately when the target matches; if all items are examined without a match, report linear   "
+    },
+    {
+      "id": "11",
+      "title": "Guest list binary search",
+      "path": "#p/11",
+      "extra": false,
+      "description": "An alphabetically sorted guest list is checked by name without inspecting all guests individually.",
+      "keywords": "Binary search compares the middle item and discards the half that cannot contain the target. The list MUST already be sorted with the same comparison rule. C strcmp retur binaryNames   "
+    },
+    {
+      "id": "12",
+      "title": "Hospital patient ID tree",
+      "path": "#p/12",
+      "extra": false,
+      "description": "Insert and search patient IDs in a hierarchical system where smaller IDs go left and larger IDs go right.",
+      "keywords": "A binary search tree (BST) has at most two children per node. Every value in a left subtree is smaller than its node, and every value in the right subtree is larger. A ro bst   "
+    },
+    {
+      "id": "13",
+      "title": "Employee hierarchy traversal",
+      "path": "#p/13",
+      "extra": false,
+      "description": "Represent a company hierarchy as a tree; visit managers before subordinates, between left/right subordinates in a binary hierarchy, and after subordinates.",
+      "keywords": "Preorder is root then children. Inorder is left subtree, root, right subtree and is defined here for binary trees. Postorder is children then root. A general manager can  traversal   "
+    },
+    {
+      "id": "14",
+      "title": "Robot maze depth-first search",
+      "path": "#p/14",
+      "extra": false,
+      "description": "Represent a maze as a graph. Explore a path as far as possible before backtracking; display the order of visited locations.",
+      "keywords": "A graph has vertices (locations) and edges (paths). DFS follows one unvisited neighbor recursively until no further neighbor is available, then backtracks. A visited arra dfs   "
+    },
+    {
+      "id": "15",
+      "title": "Sorting performance case study",
+      "path": "#p/15",
+      "extra": false,
+      "description": "Apply bubble, selection, insertion, merge and quick sort in ascending order on A1–A5. Compare execution time and interpret the effect of size and initial order.",
+      "keywords": "Sorting rearranges elements into order. Bubble swaps adjacent out-of-order pairs; selection chooses the smallest remaining value; insertion shifts elements to insert a ke benchmark   "
+    }
+  ]
+}

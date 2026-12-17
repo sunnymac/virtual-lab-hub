@@ -1,0 +1,1 @@
+package shop; public class Order { private final Customer c; private final Product p; private final int qty; public Order(Customer c,Product p,int q){this.c=c;this.p=p;qty=q;} public String summary(){return c.name+": "+p.name+" x"+qty+" = "+p.price*qty;} }

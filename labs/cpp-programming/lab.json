@@ -1,0 +1,305 @@
+{
+  "title": "C++ Programming",
+  "mark": "C++",
+  "description": "C++ fundamentals, classes, objects and object-oriented programming.",
+  "category": "Programming",
+  "id": "cpp-programming",
+  "items": [
+    {
+      "id": "1",
+      "title": "Hello, World!",
+      "path": "#experiment/1",
+      "extra": false,
+      "description": "Write a simple Hello, World! program and demonstrate C++ program structure.",
+      "keywords": "['A C++ source file is plain text. A compiler translates it into an executable program.', 'The iostream header declares input and output streams. std::cout sends characte hello   "
+    },
+    {
+      "id": "2",
+      "title": "Data types, casting and operators",
+      "path": "#experiment/2",
+      "extra": false,
+      "description": "Demonstrate data types, typecasting and operators.",
+      "keywords": "['int stores whole numbers; double stores fractional values; char stores a character; bool represents true or false.', 'Arithmetic operators include +, -, *, / and %. Int operators   "
+    },
+    {
+      "id": "3",
+      "title": "Prime number checking",
+      "path": "#experiment/3",
+      "extra": false,
+      "description": "Check whether a number is prime using control structures.",
+      "keywords": "['A prime is an integer greater than one with exactly two positive divisors: 1 and itself.', 'A for loop repeats a block; if chooses a branch; break stops the loop.', 'If prime   "
+    },
+    {
+      "id": "4",
+      "title": "Call by value and reference",
+      "path": "#experiment/4",
+      "extra": false,
+      "description": "Implement call-by-value and call-by-reference.",
+      "keywords": "['A function is a named block of reusable code. A value parameter receives a copy.', 'A reference parameter such as int& refers to an existing variable. Changes affect th reference   "
+    },
+    {
+      "id": "5",
+      "title": "Function overloading",
+      "path": "#experiment/5",
+      "extra": false,
+      "description": "Demonstrate function overloading with different parameter lists.",
+      "keywords": "['Several functions may share a name if their parameter lists differ.', 'The compiler selects a viable overload using argument types and conversion rules. Exact matches a overload   "
+    },
+    {
+      "id": "6",
+      "title": "Inline functions",
+      "path": "#experiment/6",
+      "extra": false,
+      "description": "Implement an inline function.",
+      "keywords": "['inline permits suitable identical definitions across translation units under the one-definition rule.', 'A compiler may substitute a function body at a call site to avo square   "
+    },
+    {
+      "id": "7",
+      "title": "Friend functions",
+      "path": "#experiment/7",
+      "extra": false,
+      "description": "Demonstrate friend functions accessing private members.",
+      "keywords": "['A class groups data and functions. private members cannot normally be accessed from unrelated functions.', 'A friend declaration grants a specific function or class per access   "
+    },
+    {
+      "id": "8",
+      "title": "Virtual functions and dynamic binding",
+      "path": "#experiment/8",
+      "extra": false,
+      "description": "Implement a virtual function and demonstrate dynamic binding.",
+      "keywords": "['A base class defines a shared interface. A derived class may supply a different implementation.', 'A virtual member called through a base reference or pointer can selec dispatch   "
+    },
+    {
+      "id": "9",
+      "title": "Default arguments",
+      "path": "#experiment/9",
+      "extra": false,
+      "description": "Implement functions with default arguments.",
+      "keywords": "['A default argument supplies a value when the caller omits a trailing argument.', 'Defaults are visible at the call site. Required parameters normally precede defaulted  defaults   "
+    },
+    {
+      "id": "10",
+      "title": "Namespaces and scope resolution",
+      "path": "#experiment/10",
+      "extra": false,
+      "description": "Demonstrate namespaces and the scope resolution operator.",
+      "keywords": "['A namespace groups related names and prevents naming collisions.', 'The :: operator qualifies a name with its namespace or class. A leading :: selects global scope.', ' namespace   "
+    },
+    {
+      "id": "11",
+      "title": "Student class and objects",
+      "path": "#experiment/11",
+      "extra": false,
+      "description": "Create a student class with name, roll number, marks and member functions.",
+      "keywords": "['A class is a type describing data and behavior. An object is an instance of that type.', 'private protects representation; public exposes an interface; protected also a objects   "
+    },
+    {
+      "id": "12",
+      "title": "Static members",
+      "path": "#experiment/12",
+      "extra": false,
+      "description": "Demonstrate static data members and static member functions.",
+      "keywords": "['Ordinary data members belong to individual objects. A static data member belongs to the class and is shared.', 'A static member function has no this pointer and can be  static   "
+    },
+    {
+      "id": "13",
+      "title": "Constructor types",
+      "path": "#experiment/13",
+      "extra": false,
+      "description": "Demonstrate default, parameterized and copy constructors.",
+      "keywords": "['A constructor initializes an object and has the class name, with no return type.', 'A default constructor can be called without arguments; a parameterized constructor r construct   "
+    },
+    {
+      "id": "14",
+      "title": "Destructor and lifetime",
+      "path": "#experiment/14",
+      "extra": false,
+      "description": "Show destructor execution in object destruction.",
+      "keywords": "['A destructor is named ~Class and runs when the object lifetime ends.', 'Automatic local objects are destroyed in reverse order of completed construction when their scop lifetime   "
+    },
+    {
+      "id": "15",
+      "title": "Binary operator overloading",
+      "path": "#experiment/15",
+      "extra": false,
+      "description": "Overload + to add two complex numbers.",
+      "keywords": "['Operator overloading gives an existing operator a meaning for a user-defined type.', 'A binary member operator has an implicit left operand and one explicit right opera complex   "
+    },
+    {
+      "id": "16",
+      "title": "Unary operator overloading",
+      "path": "#experiment/16",
+      "extra": false,
+      "description": "Overload unary ++ and -- using member functions.",
+      "keywords": "['A unary operator works on one operand. A prefix member operator++ takes no explicit parameter.', 'Return *this by reference for conventional prefix behavior. Postfix ta counter   "
+    },
+    {
+      "id": "17",
+      "title": "Class-to-class conversion",
+      "path": "#experiment/17",
+      "extra": false,
+      "description": "Implement class-to-class conversion using constructors.",
+      "keywords": "['A conversion constructor accepts an object of another type and initializes the target type.', 'explicit prevents unintended implicit conversions; direct initialization  convert   "
+    },
+    {
+      "id": "18",
+      "title": "Basic type and class conversion",
+      "path": "#experiment/18",
+      "extra": false,
+      "description": "Convert basic type to class type and vice versa.",
+      "keywords": "['A single-argument constructor can create a class object from a primitive value.', 'A conversion function such as explicit operator int() const converts an object to a p basicconvert   "
+    },
+    {
+      "id": "19",
+      "title": "Single and multilevel inheritance",
+      "path": "#experiment/19",
+      "extra": false,
+      "description": "Implement single and multilevel inheritance with a real-world example.",
+      "keywords": "['Inheritance lets a derived class reuse an accessible base interface.', 'Single inheritance has one direct base. Multilevel inheritance forms a chain.', 'Public inherita inherit   "
+    },
+    {
+      "id": "20",
+      "title": "Multiple inheritance",
+      "path": "#experiment/20",
+      "extra": false,
+      "description": "Demonstrate multiple inheritance using two base classes.",
+      "keywords": "['Multiple inheritance allows a class to have more than one direct base.', 'A derived object contains base subobjects and can use their accessible methods.', 'If two base multiple   "
+    },
+    {
+      "id": "21",
+      "title": "Method overriding",
+      "path": "#experiment/21",
+      "extra": false,
+      "description": "Demonstrate base and derived class functions.",
+      "keywords": "['A derived virtual method overrides a matching virtual base method.', 'A derived method with the same name as a nonvirtual base method hides it rather than enabling runt override   "
+    },
+    {
+      "id": "22",
+      "title": "Virtual base classes",
+      "path": "#experiment/22",
+      "extra": false,
+      "description": "Implement virtual base classes in C++.",
+      "keywords": "['Diamond inheritance occurs when two intermediate bases inherit from the same ancestor.', 'Without virtual inheritance, the most-derived object has two separate ancestor diamond   "
+    },
+    {
+      "id": "23",
+      "title": "Late binding",
+      "path": "#experiment/23",
+      "extra": false,
+      "description": "Demonstrate late binding using a virtual function.",
+      "keywords": "['Binding connects a call to the function implementation.', 'For ordinary nonvirtual calls, the static type determines selection. For a virtual call through a reference o dispatch   "
+    },
+    {
+      "id": "24",
+      "title": "Pure virtual functions",
+      "path": "#experiment/24",
+      "extra": false,
+      "description": "Implement a pure virtual function to create an abstract class.",
+      "keywords": "['A pure virtual function is declared with = 0.', 'A class with an unimplemented pure virtual function is abstract and cannot be directly instantiated.', 'Concrete derive abstract   "
+    },
+    {
+      "id": "25",
+      "title": "Runtime polymorphism",
+      "path": "#experiment/25",
+      "extra": false,
+      "description": "Implement runtime polymorphism using virtual functions.",
+      "keywords": "['Polymorphism means one interface can support different implementations.', 'Runtime polymorphism uses virtual functions and base references or pointers.', 'A collection  payment   "
+    },
+    {
+      "id": "26",
+      "title": "Compile-time polymorphism",
+      "path": "#experiment/26",
+      "extra": false,
+      "description": "Demonstrate compile-time polymorphism using function overloading.",
+      "keywords": "['Compile-time polymorphism resolves the operation during compilation.', 'Function overloading chooses a signature based on the arguments. Operator overloading is another area   "
+    },
+    {
+      "id": "27",
+      "title": "Text file reading and writing",
+      "path": "#experiment/27",
+      "extra": false,
+      "description": "Write and read data using a file.",
+      "keywords": "['ofstream writes data; ifstream reads data; fstream can do both.', 'Check a stream before using it. Closing the output stream before reading ensures buffered data is flu file   "
+    },
+    {
+      "id": "28",
+      "title": "File modes",
+      "path": "#experiment/28",
+      "extra": false,
+      "description": "Implement read, write, append and binary file modes.",
+      "keywords": "['ios::out writes; ios::in reads; ios::app positions each write at the end.', 'Opening an ofstream in its default output mode normally truncates an existing file. ios::bi file   "
+    },
+    {
+      "id": "29",
+      "title": "Binary record files",
+      "path": "#experiment/29",
+      "extra": false,
+      "description": "Demonstrate binary file reading and writing of objects.",
+      "keywords": "['Binary output stores bytes instead of formatting values as text.', 'For a simple fixed-size trivially copyable record, write and read its object representation within t binary   "
+    },
+    {
+      "id": "30",
+      "title": "Random access with seekg and seekp",
+      "path": "#experiment/30",
+      "extra": false,
+      "description": "Implement random-access file operations.",
+      "keywords": "['seekg moves the get (read) position; seekp moves the put (write) position.', 'For fixed-size records, zero-based index i begins at i*sizeof(Record).', 'Use binary mode  random   "
+    },
+    {
+      "id": "31",
+      "title": "Function templates",
+      "path": "#experiment/31",
+      "extra": false,
+      "description": "Implement a function template for the maximum of two numbers.",
+      "keywords": "['A function template is a pattern for generating functions for different types.', 'The compiler deduces T from arguments when possible. Operations used by the function m maximum   "
+    },
+    {
+      "id": "32",
+      "title": "Class template stack",
+      "path": "#experiment/32",
+      "extra": false,
+      "description": "Create a stack class template and implement push and pop.",
+      "keywords": "['A class template defines a family of types. Stack<int> and Stack<double> are different instantiations.', 'A stack is LIFO: last in, first out. push adds a top element;  stack   "
+    },
+    {
+      "id": "33",
+      "title": "Try, throw and catch",
+      "path": "#experiment/33",
+      "extra": true,
+      "description": "Handle invalid division using exceptions.",
+      "keywords": "['An exception reports an exceptional condition by transferring control to a matching handler.', 'Place risky code in try, signal with throw, and handle using catch. Stac exception   "
+    },
+    {
+      "id": "34",
+      "title": "Multiple catch and rethrow",
+      "path": "#experiment/34",
+      "extra": true,
+      "description": "Demonstrate multiple handlers, rethrow and user-defined exceptions.",
+      "keywords": "['Catch clauses are considered in order. Place specific derived exception handlers before general base handlers.', 'throw; inside a handler rethrows the current exception age   "
+    },
+    {
+      "id": "35",
+      "title": "Pointers and references",
+      "path": "#experiment/35",
+      "extra": true,
+      "description": "Explore pointer addresses, dereferencing and references.",
+      "keywords": "['A pointer stores an address; &x obtains the address of x; *p accesses the pointed-to object.', 'A reference aliases an existing object and cannot be reseated.', 'A poin pointer   "
+    },
+    {
+      "id": "36",
+      "title": "Dynamic memory and RAII",
+      "path": "#experiment/36",
+      "extra": true,
+      "description": "Allocate and release resources safely.",
+      "keywords": "['new allocates an object and delete releases it. Match new[] with delete[].', 'RAII ties resource lifetime to object lifetime. std::unique_ptr owns one object and releas memory   "
+    },
+    {
+      "id": "37",
+      "title": "Vectors and strings",
+      "path": "#experiment/37",
+      "extra": true,
+      "description": "Use standard containers and strings.",
+      "keywords": "['std::vector is a resizable sequence with indexed access and push_back/pop_back operations.', 'std::string manages character sequences and supports concatenation and siz vector   "
+    }
+  ]
+}

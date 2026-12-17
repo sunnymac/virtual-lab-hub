@@ -1,0 +1,5 @@
+# Actual local Geth (requires an installed Geth version)
+geth version
+geth --dev console
+# In the console: eth.blockNumber, eth.accounts, net.version
+# Exit with exit. Use isolated test data only.

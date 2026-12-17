@@ -1,0 +1,169 @@
+{
+  "title": "Python Programming",
+  "mark": "Py",
+  "description": "Python syntax, collections, functions and programming exercises.",
+  "category": "Programming",
+  "id": "python-programming",
+  "items": [
+    {
+      "id": "1",
+      "title": "Python as a programming language",
+      "path": "practical-1.html",
+      "extra": false,
+      "description": "Study situations in which Python is preferable to other programming languages.",
+      "keywords": "   Python is a general-purpose language. Its readable syntax, interactive execution and extensive ecosystem make it useful for prototypes, automation, education and data pro "
+    },
+    {
+      "id": "2",
+      "title": "String functions",
+      "path": "practical-2.html",
+      "extra": false,
+      "description": "Demonstrate common string functions and methods.",
+      "keywords": "   A string is an immutable sequence of Unicode characters. String methods return new strings rather than changing the original. Indexing starts at zero, and negative indice "
+    },
+    {
+      "id": "3",
+      "title": "List functions and methods",
+      "path": "practical-3.html",
+      "extra": false,
+      "description": "Explore Python list operations, built-in functions and methods.",
+      "keywords": "   A list stores an ordered, mutable collection. Elements may have different types; indices start at zero. Mutating methods change the list itself, while functions such as s "
+    },
+    {
+      "id": "4",
+      "title": "Flatten a nested list",
+      "path": "practical-4.html",
+      "extra": false,
+      "description": "Convert a nested list into a one-dimensional list.",
+      "keywords": "   Flattening removes list nesting while preserving item order. A nested list contains other lists as elements. A recursive function can process arbitrary nesting depths. "
+    },
+    {
+      "id": "5",
+      "title": "Remove duplicate list values",
+      "path": "practical-5.html",
+      "extra": false,
+      "description": "Eliminate repeated values from a list while retaining first occurrence order.",
+      "keywords": "   A duplicate is a value equal to an earlier item. The result should include each distinct value once. An ordinary set removes duplicates but does not promise the original  "
+    },
+    {
+      "id": "6",
+      "title": "Count strings with matching ends",
+      "path": "practical-6.html",
+      "extra": false,
+      "description": "Count strings of length at least two whose first and last characters are equal.",
+      "keywords": "   This combines a length check, indexing and Boolean logic. A word such as aba qualifies; a single character does not, even though its first and last characters coincide. "
+    },
+    {
+      "id": "7",
+      "title": "Check a palindrome list",
+      "path": "practical-7.html",
+      "extra": false,
+      "description": "Determine whether a list reads identically forward and backward.",
+      "keywords": "   A palindrome list has mirrored elements, such as [1, 2, 1]. A reversed copy can be compared with the original, or pairs can be compared directly. "
+    },
+    {
+      "id": "8",
+      "title": "Prime numbers with filter()",
+      "path": "practical-8.html",
+      "extra": false,
+      "description": "Identify prime numbers in an inclusive integer range using filter().",
+      "keywords": "   A prime is an integer greater than one with exactly two positive divisors: one and itself. filter() keeps elements for which a predicate returns a truthy value. "
+    },
+    {
+      "id": "9",
+      "title": "Range summation with reduce()",
+      "path": "practical-9.html",
+      "extra": false,
+      "description": "Calculate the sum of an inclusive integer range using functools.reduce().",
+      "keywords": "   reduce repeatedly combines an accumulator with the next item, producing one final value. For addition, initialize the accumulator to zero. "
+    },
+    {
+      "id": "10",
+      "title": "Armstrong numbers with map()",
+      "path": "practical-10.html",
+      "extra": false,
+      "description": "Find Armstrong numbers in an inclusive range using map().",
+      "keywords": "   A non-negative integer is an Armstrong number when it equals the sum of its digits, each raised to the number of digits. For example, 153 = 1³ + 5³ + 3³. "
+    },
+    {
+      "id": "11",
+      "title": "Find multiple tuple items",
+      "path": "practical-11.html",
+      "extra": false,
+      "description": "Search for multiple items in a tuple and report their matching indices.",
+      "keywords": "   Tuples are ordered immutable sequences. The syllabus wording is open to interpretation; here we cover retrieving several elements, searching multiple targets and reportin "
+    },
+    {
+      "id": "12",
+      "title": "Dictionary of numbers and squares",
+      "path": "practical-12.html",
+      "extra": false,
+      "description": "Create a dictionary with integer keys 1 through 15 inclusive and their squares as values.",
+      "keywords": "   A dictionary maps unique hashable keys to values. A comprehension can create all key-value pairs from a range without repeatedly writing assignments. "
+    },
+    {
+      "id": "13",
+      "title": "Remove a dictionary key",
+      "path": "practical-13.html",
+      "extra": false,
+      "description": "Remove a specified key from a dictionary safely.",
+      "keywords": "   Dictionary deletion is based on keys, not positions. pop() removes a key and returns its value; a default prevents a missing key from raising KeyError. "
+    },
+    {
+      "id": "14",
+      "title": "Check whether all dictionaries are empty",
+      "path": "practical-14.html",
+      "extra": false,
+      "description": "Determine whether every dictionary in a list is empty.",
+      "keywords": "   An empty dictionary has zero key-value pairs. In Boolean context it is false. all() returns True when every supplied condition is true, including an empty iterable. "
+    },
+    {
+      "id": "15",
+      "title": "Text file reading methods",
+      "path": "practical-15.html",
+      "extra": false,
+      "description": "Read a text file using read(), readline() and readlines().",
+      "keywords": "   A file object represents a stream with a current position. Each read advances the position. Reopen the file or call seek(0) before comparing methods on the same content. "
+    },
+    {
+      "id": "16",
+      "title": "Instance, class and static methods",
+      "path": "practical-16.html",
+      "extra": false,
+      "description": "Demonstrate instance methods, class methods and static methods.",
+      "keywords": "   A class is a blueprint for objects. Methods are functions defined in a class. Python distinguishes instance-bound methods, class-bound methods and methods that receive no "
+    },
+    {
+      "id": "17",
+      "title": "Class, instance and local variables",
+      "path": "practical-17.html",
+      "extra": false,
+      "description": "Illustrate the differences between class, instance and local variables.",
+      "keywords": "   Variable location determines its scope and lifetime. Class attributes are shared via the class, instance attributes belong to objects, and local names belong to a functio "
+    },
+    {
+      "id": "18",
+      "title": "Operator overloading",
+      "path": "practical-18.html",
+      "extra": false,
+      "description": "Overload three operators for custom objects.",
+      "keywords": "   Operator overloading defines the meaning of built-in operators for user-defined classes. Python dispatches operators to special methods such as __add__, __sub__ and __mul "
+    },
+    {
+      "id": "19",
+      "title": "Handle multiple exceptions",
+      "path": "practical-19.html",
+      "extra": false,
+      "description": "Handle I/O errors, NameError and ValueError with multiple exception handlers.",
+      "keywords": "   Exceptions interrupt normal execution when an operation cannot complete. try encloses risky statements; except handles matching errors. Only the first matching handler ex "
+    },
+    {
+      "id": "20",
+      "title": "Searching, sorting and hash tables",
+      "path": "practical-20.html",
+      "extra": false,
+      "description": "Develop Python programs for searching, sorting and hash tables.",
+      "keywords": "   Searching locates an item; sorting arranges data into order; a hash table maps keys to buckets using a hash function. These operations have different assumptions and perf "
+    }
+  ]
+}

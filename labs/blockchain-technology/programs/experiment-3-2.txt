@@ -1,0 +1,4 @@
+# Modern private network: use execution + consensus clients.
+# See official Geth private networks via Kurtosis guide.
+# For one local dev node (not a multi-node network):
+geth --dev console

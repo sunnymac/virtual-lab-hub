@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../assets/platform.css">
+<link rel="icon" href="../../assets/icons/SLUG.svg"><script defer src="../../assets/catalog.js"></script><script defer src="../../assets/platform.js"></script></head>
+<body><main class="wrap"><h1>TITLE</h1><p>Double an integer and compare the result with your prediction.</p>
+<section class="card"><h2>Experiment</h2><label>Integer <input id="value" type="number" min="-1000" max="1000" value="2" required></label>
+<button id="run">Calculate</button><button id="reset">Reset</button><output id="result" aria-live="polite"></output></section>
+<details><summary>Check your understanding</summary>What happens when the input is zero?<details><summary>Show answer</summary>Twice zero is zero.</details></details>
+<details><summary>Example code</summary><label>JavaScript example <textarea spellcheck="false" readonly>function twice(n) { return 2 * n }</textarea></label></details>
+<script>
+const field=document.getElementById('value'),result=document.getElementById('result');
+document.getElementById('run').onclick=()=>{result.value=field.reportValidity()?String(2*field.valueAsNumber):'Choose a valid integer'};
+document.getElementById('reset').onclick=()=>{field.value=2;result.value=''};
+</script></main></body></html>

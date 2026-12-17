@@ -1,0 +1,369 @@
+{
+  "title": "Blockchain Technology",
+  "mark": "BC",
+  "description": "Distributed ledgers, hashing and blockchain concepts.",
+  "category": "Applied Technology",
+  "id": "blockchain-technology",
+  "items": [
+    {
+      "id": "1.1",
+      "title": "Understanding a Block",
+      "path": "#p/1.1",
+      "extra": false,
+      "description": "A college stores a certificate record in a block.",
+      "keywords": "A block combines data, a previous hash and a nonce. SHA-256 produces a 64-hex-character digest. A tiny edit changes the digest; mining searches for a digest meeting a tar  block  "
+    },
+    {
+      "id": "1.2",
+      "title": "Understanding Blockchain",
+      "path": "#p/1.2",
+      "extra": false,
+      "description": "A sequence of certificate records should expose unauthorized edits.",
+      "keywords": "Each block records its predecessor hash. Validation checks the stored hash, target and link. Remining alone does not persuade independent peers to accept modified history  chain  "
+    },
+    {
+      "id": "1.3",
+      "title": "Distributed Blockchain",
+      "path": "#p/1.3",
+      "extra": false,
+      "description": "Three departments keep independent copies of a shared ledger.",
+      "keywords": "Peers can disagree due to delay or competing histories. The model accepts a valid chain with more accumulated work; equal work retains the local chain. Actual protocols h  peers  "
+    },
+    {
+      "id": "1.4",
+      "title": "Understanding Tokens",
+      "path": "#p/1.4",
+      "extra": false,
+      "description": "A campus issues demonstration tokens for cafeteria purchases.",
+      "keywords": "A token balance is a state recorded by the ledger, not a physical coin. Issuance changes total supply; transfers conserve it. This is not an ERC-20 implementation.  tokens  "
+    },
+    {
+      "id": "1.5",
+      "title": "Coin-based Transactions",
+      "path": "#p/1.5",
+      "extra": false,
+      "description": "Alice pays Bob for a book using classroom coins.",
+      "keywords": "A transaction identifies sender, receiver and amount. The available balance excludes pending spends. This model is account-based, not Bitcoin's UTXO format.  coins  "
+    },
+    {
+      "id": "2.1",
+      "title": "Creating a Blockchain with JavaScript",
+      "path": "#p/2.1",
+      "extra": false,
+      "description": "Build a tamper-evident log in code rather than using a ready-made service.",
+      "keywords": "Objects hold fields and arrays hold blocks. A deterministic serialization is hashed; adding a block copies the previous digest. The provided source uses a small education  chain  "
+    },
+    {
+      "id": "2.2",
+      "title": "Implementing Proof of Work",
+      "path": "#p/2.2",
+      "extra": false,
+      "description": "A miner must solve a small computational puzzle before publishing a block.",
+      "keywords": "The simplified target is a count of leading hex zeros. Each attempt changes nonce and recomputes the digest. Expected trials are 16 raised to difficulty; actual trials va  block  "
+    },
+    {
+      "id": "2.3",
+      "title": "Miner Rewards and Transactions",
+      "path": "#p/2.3",
+      "extra": false,
+      "description": "A miner collects queued classroom payments and earns a reward.",
+      "keywords": "Pending transfers reserve funds; a mined block commits them. The model issues a fixed reward of 10 educational coins, increasing supply. No real cryptocurrency is involve  mining  "
+    },
+    {
+      "id": "2.4",
+      "title": "Signing Transactions",
+      "path": "#p/2.4",
+      "extra": false,
+      "description": "A recipient wants to check that a message was signed by the expected key holder.",
+      "keywords": "A private key signs; the public key verifies. This uses ECDSA P-256 with SHA-256, not Bitcoin or Ethereum's secp256k1 or transaction encoding. The key is temporary and ne  sign  "
+    },
+    {
+      "id": "2.5",
+      "title": "Angular Frontend",
+      "path": "#p/2.5",
+      "extra": false,
+      "description": "A dashboard displays blocks and allows a user to create a record.",
+      "keywords": "Angular components bind state to the view. The downloadable standalone component uses a service-like chain object; this website uses ordinary JavaScript to provide the sa  dashboard  "
+    },
+    {
+      "id": "3.1",
+      "title": "Introduction to Geth",
+      "path": "#p/3.1",
+      "extra": false,
+      "description": "A developer queries an Ethereum execution client.",
+      "keywords": "Geth is an execution client. A console or JSON-RPC can expose local node information. This terminal only recognizes documented teaching commands; it is not a real process  terminal  "
+    },
+    {
+      "id": "3.2",
+      "title": "Creation of Private Blockchain",
+      "path": "#p/3.2",
+      "extra": false,
+      "description": "A classroom needs an isolated development environment.",
+      "keywords": "A genesis defines initial chain state and settings. Chain ID separates transaction signing domains. The builder exports an illustrative configuration, not a complete mode  genesis  "
+    },
+    {
+      "id": "3.3",
+      "title": "Creation of Account (Geth)",
+      "path": "#p/3.3",
+      "extra": false,
+      "description": "A developer needs accounts for local testing.",
+      "keywords": "An Ethereum address normally derives from a secp256k1 public key and Keccak-256. Here addresses are random mock identifiers only; no actual keys or recovery phrases are c  wallet  "
+    },
+    {
+      "id": "3.4",
+      "title": "Mining using Geth",
+      "path": "#p/3.4",
+      "extra": false,
+      "description": "An older Ethereum lab demonstrates mining commands.",
+      "keywords": "Pre-Merge Ethereum used proof of work. Mainnet switched to proof of stake in September 2022. The simulated miner.start and miner.stop illustrate historical behavior, not   historical  "
+    },
+    {
+      "id": "4.1",
+      "title": "Introduction to MetaMask",
+      "path": "#p/4.1",
+      "extra": false,
+      "description": "A student needs to understand how a wallet presents accounts and networks.",
+      "keywords": "A wallet manages signing keys and lets a user approve transactions. This lab uses mock accounts only and never connects to a browser wallet. A real wallet stores sensitiv  wallet  "
+    },
+    {
+      "id": "4.2",
+      "title": "Creation of Account using MetaMask",
+      "path": "#p/4.2",
+      "extra": false,
+      "description": "A student practices creating another wallet account without exposing credentials.",
+      "keywords": "A real wallet derives accounts from key material. This interface creates random classroom labels instead and does not display any seed phrase or private key.  wallet  "
+    },
+    {
+      "id": "4.3",
+      "title": "Introduction to Remix Ethereum",
+      "path": "#p/4.3",
+      "extra": false,
+      "description": "A student opens an IDE to edit, compile and deploy a contract.",
+      "keywords": "Remix contains a file editor, Solidity compiler and deployment panel. This lab models that workflow, with a separate link to actual Remix VM for real compilation and exec  contract  "
+    },
+    {
+      "id": "4.4",
+      "title": "Solidity Structure, Compilation and Deployment",
+      "path": "#p/4.4",
+      "extra": false,
+      "description": "A student writes the first contract and needs to understand the path from source to state.",
+      "keywords": "A pragma constrains compiler versions; contract state and functions define behavior. Actual compilation produces bytecode and ABI. This built-in simulator does not compil  contract  "
+    },
+    {
+      "id": "4.5",
+      "title": "Hello World Smart Contract",
+      "path": "#p/4.5",
+      "extra": false,
+      "description": "A greeting message should be stored and retrieved on a test chain.",
+      "keywords": "A string state variable persists between transactions. A view function reads state without changing it. A setter changes state when executed in a transaction.  hello  "
+    },
+    {
+      "id": "4.6",
+      "title": "Setter and Getter Functions",
+      "path": "#p/4.6",
+      "extra": false,
+      "description": "A contract stores a numerical classroom counter.",
+      "keywords": "A uint256 can hold non-negative integers up to 2^256-1. A setter validates input and writes storage; a view getter returns current state.  setter  "
+    },
+    {
+      "id": "4.7",
+      "title": "Integer Array and Length",
+      "path": "#p/4.7",
+      "extra": false,
+      "description": "A contract stores a growing collection of integer readings.",
+      "keywords": "A dynamic uint256 array grows with push. The length is the number of elements, not the last index. Read-only access does not modify it.  array  "
+    },
+    {
+      "id": "4.8",
+      "title": "Array Elements and Positions",
+      "path": "#p/4.8",
+      "extra": false,
+      "description": "A contract returns individual readings by position.",
+      "keywords": "Solidity arrays are zero-indexed. A valid index is between zero and length minus one. Out-of-bounds access reverts in actual Solidity.  array  "
+    },
+    {
+      "id": "5.1",
+      "title": "Creation of Account using Ganache",
+      "path": "#p/5.1",
+      "extra": false,
+      "description": "A developer needs prefunded accounts for local contract tests.",
+      "keywords": "Ganache historically supplied local test accounts. It is a legacy tool; Hardhat Network is a modern alternative. These balances and addresses are simulated and have no mo  wallet  "
+    },
+    {
+      "id": "5.2",
+      "title": "Ganache Compilation and Deployment",
+      "path": "#p/5.2",
+      "extra": false,
+      "description": "A student deploys to a local development chain rather than a public network.",
+      "keywords": "The compiler and local node have different jobs: compile produces artifacts, deployment sends a transaction. The model uses no actual RPC endpoint. For a real run use Rem  contract  "
+    },
+    {
+      "id": "5.3",
+      "title": "Hello World using Ganache",
+      "path": "#p/5.3",
+      "extra": false,
+      "description": "The same greeting contract is tested against a local development network.",
+      "keywords": "Local development networks allow repeatable tests without real funds. The simulator resets contract state on redeploy and distinguishes read calls from writes.  hello  "
+    },
+    {
+      "id": "X1",
+      "title": "SHA-256 Hash Generator",
+      "path": "#p/X1",
+      "extra": true,
+      "description": "Two similar certificates produce different digital fingerprints.",
+      "keywords": "SHA-256 always outputs 256 bits. The avalanche effect means a tiny input change tends to alter many output bits. It is not encryption.  hash  "
+    },
+    {
+      "id": "X2",
+      "title": "RSA Cryptography",
+      "path": "#p/X2",
+      "extra": true,
+      "description": "A message is encrypted for a recipient.",
+      "keywords": "Textbook RSA uses public exponent e and private exponent d with modulus n. Here p=61, q=53, e=17, d=2753, n=3233. It is deliberately insecure without padding and must nev  rsa  "
+    },
+    {
+      "id": "X3",
+      "title": "Digital Signature",
+      "path": "#p/X3",
+      "extra": true,
+      "description": "A signed document must be verified.",
+      "keywords": "A signature binds message bytes to a key; it does not hide content. P-256 is used here, not secp256k1.  sign  "
+    },
+    {
+      "id": "X4",
+      "title": "Merkle Tree",
+      "path": "#p/X4",
+      "extra": true,
+      "description": "A verifier checks inclusion of a record.",
+      "keywords": "Leaves are hashes; parent hashes concatenate child hex strings in this educational encoding. An odd final leaf is duplicated. A proof supplies sibling hashes and directio  merkle  "
+    },
+    {
+      "id": "X5",
+      "title": "Bitcoin Script",
+      "path": "#p/X5",
+      "extra": true,
+      "description": "A simple stack checks an arithmetic condition.",
+      "keywords": "Bitcoin Script is stack-based. This model supports integers, OP_DUP, OP_ADD, OP_EQUAL and OP_EQUALVERIFY only; it is not a Bitcoin interpreter.  script  "
+    },
+    {
+      "id": "X6",
+      "title": "Double Spending",
+      "path": "#p/X6",
+      "extra": true,
+      "description": "Alice attempts two payments from the same funds.",
+      "keywords": "A ledger must prevent confirmed or pending overspending. A real Bitcoin network uses UTXOs and consensus rather than this balance model.  coins  "
+    },
+    {
+      "id": "X7",
+      "title": "Proof of Stake",
+      "path": "#p/X7",
+      "extra": true,
+      "description": "Validators have different classroom stakes.",
+      "keywords": "The model draws proportionally to stake; actual PoS includes attestations, penalties and protocol-specific rules.  stake  "
+    },
+    {
+      "id": "X8",
+      "title": "Proof of Burn",
+      "path": "#p/X8",
+      "extra": true,
+      "description": "A participant deliberately destroys demo tokens.",
+      "keywords": "Burning removes tokens from usable supply. Some proposed consensus schemes use burns as evidence of commitment; this is not a full consensus algorithm.  burn  "
+    },
+    {
+      "id": "X9",
+      "title": "Proof of Elapsed Time",
+      "path": "#p/X9",
+      "extra": true,
+      "description": "Nodes receive waiting times and the first eligible node wins.",
+      "keywords": "Real PoET depends on a trusted execution environment or equivalent attestation. This model only demonstrates random waiting.  elapsed  "
+    },
+    {
+      "id": "X10",
+      "title": "Mining Pool",
+      "path": "#p/X10",
+      "extra": true,
+      "description": "Miners combine computational contributions.",
+      "keywords": "A simplified proportional distribution divides reward according to accepted shares. Real pools use various payout methods and fees.  pool  "
+    },
+    {
+      "id": "X11",
+      "title": "RAFT Consensus",
+      "path": "#p/X11",
+      "extra": true,
+      "description": "A small cluster elects a leader and replicates a log.",
+      "keywords": "A majority is required in the teaching model. Real Raft has terms, election timeouts, log matching and safety rules not fully implemented here.  raft  "
+    },
+    {
+      "id": "X12",
+      "title": "PAXOS",
+      "path": "#p/X12",
+      "extra": true,
+      "description": "A proposer requests agreement from acceptors.",
+      "keywords": "Prepare promises use increasing ballot numbers; acceptors retain prior accepted values. This single-decree model adopts the highest accepted value from promises.  paxos  "
+    },
+    {
+      "id": "X13",
+      "title": "Byzantine Generals Problem",
+      "path": "#p/X13",
+      "extra": true,
+      "description": "Participants receive conflicting instructions from a faulty sender.",
+      "keywords": "Byzantine faults can include equivocation. This illustration shows conflicting reports; it does not solve Byzantine agreement.  byzantine  "
+    },
+    {
+      "id": "X14",
+      "title": "PBFT",
+      "path": "#p/X14",
+      "extra": true,
+      "description": "Replicas need agreement despite a bounded number of faulty nodes.",
+      "keywords": "With n=3f+1, a quorum of 2f+1 matching votes is used in the simplified phases. Real PBFT includes authenticated messages, views and recovery.  pbft  "
+    },
+    {
+      "id": "X15",
+      "title": "Three-Phase Commit",
+      "path": "#p/X15",
+      "extra": true,
+      "description": "Several databases coordinate one transaction.",
+      "keywords": "The can-commit, pre-commit and do-commit phases illustrate coordinated decisions. Nonblocking properties require assumptions such as bounded delay and no partition.  commit  "
+    },
+    {
+      "id": "X16",
+      "title": "Supply Chain",
+      "path": "#p/X16",
+      "extra": true,
+      "description": "A product moves from factory to warehouse to shop.",
+      "keywords": "A hash-linked log helps detect changed records, but does not prove physical events are true. Permission and data quality remain important.  supply  "
+    },
+    {
+      "id": "X17",
+      "title": "Crowdfunding",
+      "path": "#p/X17",
+      "extra": true,
+      "description": "Supporters contribute to a fictional campaign.",
+      "keywords": "A contract can enforce a funding target and deadline. This model collects pledges, then either releases the total or refunds all contributors at simulated closure.  fund  "
+    },
+    {
+      "id": "X18",
+      "title": "KYC Verification",
+      "path": "#p/X18",
+      "extra": true,
+      "description": "A verifier records a fictional verification status.",
+      "keywords": "Access control restricts who can set and read status. Real KYC must protect personal information and comply with applicable rules. Only fictional aliases are used.  kyc  "
+    },
+    {
+      "id": "X19",
+      "title": "Trade Finance",
+      "path": "#p/X19",
+      "extra": true,
+      "description": "An importer, bank and exporter approve a fictional trade.",
+      "keywords": "The ledger records approvals and release only after all required roles approve. This is a workflow model, not a legal or banking platform.  trade  "
+    },
+    {
+      "id": "X20",
+      "title": "Ethereum Gas Calculator",
+      "path": "#p/X20",
+      "extra": true,
+      "description": "A student estimates an example transaction fee.",
+      "keywords": "Fee equals gas used times effective gas price. One gwei is 10^9 wei and one ether is 10^18 wei. Actual fees vary; this is an arithmetic tool, not a price quote.  gas  "
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+name: Virtual Lab quality checks
+on:
+  push:
+    branches: [main, feature/monorepo-v2]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - run: python3 scripts/build.py && git diff --exit-code && python3 tests/validate.py
+      - run: |
+          python3 -m venv /tmp/vlh-test
+          /tmp/vlh-test/bin/pip install playwright==1.56.0
+          /tmp/vlh-test/bin/python -m playwright install chromium
+      - run: /tmp/vlh-test/bin/python tests/browser.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: browser-evidence
+          path: evidence/
+          retention-days: 7
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Assemble pinned Java runtime with source and notices
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          bash labs/java-programming/scripts/install-browser-runtime.sh
+          du -sb --exclude=.git .
+          du -sh .git
+          test $(du -sb --exclude=.git . | cut -f1) -lt 1000000000
+      - name: Compile a changed Java program from the editor
+        run: |
+          python3 -m venv /tmp/java-check
+          /tmp/java-check/bin/pip install playwright==1.56.0
+          /tmp/java-check/bin/python -m playwright install chromium
+          python3 -m http.server 8877 --bind 127.0.0.1 --directory .. >/tmp/web.log 2>&1 &
+          /tmp/java-check/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page()
+              p.on('pageerror',lambda e:print(str(e)[:300]))
+              p.goto('http://127.0.0.1:8877/virtual-lab-hub/labs/java-programming/#experiment/1')
+              p.fill('#edit','public class Main { public static void main(String[] args){System.out.println(123*7);} }')
+              p.click('#run-code')
+              p.wait_for_function("!document.getElementById('run-code').disabled",timeout=135000)
+              print(p.inner_text('#studio-status'),p.inner_text('#run-output')[:350])
+              assert '861' in p.inner_text('#run-output')
+              b.close()
+          PY
+  accessibility:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Audit representative pages and direct activity links
+        run: |
+          python3 -m venv /tmp/audit
+          /tmp/audit/bin/pip install playwright==1.56.0
+          /tmp/audit/bin/python -m playwright install chromium
+          npm install --prefix /tmp/audit --ignore-scripts axe-core@4.10.3
+          python3 -m http.server 8877 --bind 127.0.0.1 --directory .. >/tmp/web.log 2>&1 &
+          /tmp/audit/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,statistics,pathlib
+          base='http://127.0.0.1:8877/virtual-lab-hub/'
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          pages=['','dashboard/','search/','faculty/']
+          for l in labs:
+              d='labs/'+l['id']+'/'
+              pages.extend([d,d+l['items'][0]['path']])
+          report=[]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page()
+              for path in pages:
+                  p.goto(base+path,wait_until='domcontentloaded')
+                  p.wait_for_selector('#vh-top')
+                  p.add_script_tag(path='/tmp/audit/node_modules/axe-core/axe.min.js')
+                  m=p.evaluate('performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd')
+                  findings=p.evaluate('''async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.impact,v.id,v.nodes.map(n=>n.target)])''')
+                  report.append([path,m,findings]);print(path,[(e[1],len(e[2])) for e in findings],flush=True)
+              print('Median DOMContentLoaded ms',statistics.median(i[1] for i in report))
+              pathlib.Path('access.json').write_text(json.dumps(report,indent=2))
+              for old,dest in json.loads(pathlib.Path('config/legacy-routes.json').read_text()).items():
+                  response=p.goto(base+dest,wait_until='domcontentloaded')
+                  assert not response or response.ok, dest
+                  p.wait_for_selector('#vh-top',timeout=5000)
+                  if '#' in dest and not dest.endswith('index.html'):assert p.locator('#vh-save').count(),dest
+              print('All mapped destinations loaded')
+              assert not [(path,v) for path,ms,vs in report for v in vs if v[0] in ('critical','serious')], 'Inspect access.json'
+              b.close()
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: accessibility
+          path: access.json
+          retention-days: 7
+  package:
+    needs: [verify, java, accessibility]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Build Pages tree with JVM, attribution and corresponding source
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          python3 scripts/build.py
+          bash labs/java-programming/scripts/install-browser-runtime.sh
+          mkdir _site
+          cp -a index.html style.css logo.svg social.svg social.png 404.html assets labs dashboard search faculty LICENSE THIRD_PARTY_NOTICES.md _site/
+          touch _site/.nojekyll
+          du -sb _site
+          test $(du -sb _site | cut -f1) -lt 1000000000
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  live:
+    needs: deploy
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check live HTML and route behavior on Pages
+        run: |
+          python3 -m venv /tmp/live
+          /tmp/live/bin/pip install playwright==1.56.0
+          /tmp/live/bin/python -m playwright install chromium
+          /tmp/live/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,pathlib,time
+          base='https://sunnymac.github.io/virtual-lab-hub/'
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          paths=['','dashboard/','search/','faculty/']
+          for l in labs:
+              d='labs/'+l['id']+'/'
+              paths.extend([d,d+l['items'][0]['path']])
+          paths=list(dict.fromkeys(paths+list(json.loads(pathlib.Path('config/legacy-routes.json').read_text()).values())))
+          errors=[]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page(viewport={'width':375,'height':810})
+              p.add_init_script('Object.defineProperty(navigator,"doNotTrack",{value:"1"})')
+              p.on('pageerror',lambda e:errors.append([p.url,str(e)[:120]]))
+              p.on('response',lambda r:errors.append([r.url,r.status]) if r.status>=400 and r.url.startswith(base) else None)
+              for i,path in enumerate(paths):
+                  resp=p.goto(base+path,wait_until='domcontentloaded')
+                  p.wait_for_selector('#vh-top',timeout=10000)
+                  if resp and not resp.ok:errors.append([path,resp.status])
+                  if not p.title() or not p.locator('link[rel=icon]').count():errors.append([path,'metadata'])
+                  if p.evaluate('document.documentElement.scrollWidth>innerWidth+1'):errors.append([path,'overflow'])
+                  if '#' in path and not p.locator('#vh-save').count():errors.append([path,'routing'])
+                  if i<28:print(path,p.title(),flush=True)
+              print(len(paths),'live paths',len(errors),'errors',errors[:20])
+              assert not errors
+              b.close()
+          PY

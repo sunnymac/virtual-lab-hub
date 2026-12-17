@@ -1,0 +1,21 @@
+-- Run once in a fresh Oracle schema before the practical scripts.
+CREATE TABLE department(dept_id NUMBER PRIMARY KEY, dept_name VARCHAR2(30) NOT NULL UNIQUE);
+CREATE TABLE student(student_id NUMBER PRIMARY KEY, name VARCHAR2(40) NOT NULL, dept_id NUMBER REFERENCES department(dept_id), marks NUMBER NOT NULL CHECK(marks BETWEEN 0 AND 100), city VARCHAR2(40));
+INSERT INTO department VALUES (10,'IT');
+INSERT INTO department VALUES (20,'CE');
+INSERT INTO department VALUES (30,'CSE');
+INSERT INTO department VALUES (40,'Civil');
+INSERT INTO student VALUES (1,'Asha',10,82,'Kadi');
+INSERT INTO student VALUES (2,'Ravi',20,65,'Ahmedabad');
+INSERT INTO student VALUES (3,'Meera',10,91,'Kadi');
+INSERT INTO student VALUES (4,'Dev',30,48,'Mehsana');
+INSERT INTO student VALUES (5,'Isha',20,76,'Kadi');
+INSERT INTO student VALUES (6,'Neel',NULL,55,NULL);
+CREATE TABLE account(id NUMBER PRIMARY KEY, holder VARCHAR2(40) NOT NULL, balance NUMBER CHECK(balance>=0) NOT NULL);
+INSERT INTO account VALUES (1,'Asha',1000);
+INSERT INTO account VALUES (2,'Ravi',500);
+CREATE TABLE scholarship(student_id NUMBER PRIMARY KEY REFERENCES student(student_id));
+INSERT INTO scholarship VALUES (1);
+INSERT INTO scholarship VALUES (3);
+INSERT INTO scholarship VALUES (5);
+COMMIT;
