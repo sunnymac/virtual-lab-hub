@@ -4,7 +4,7 @@
 
 ## Discovery and preservation
 
-The owner view showed 88 repository names. Ten lab repositories and the hub matched the public directory. Two more lab packages came from saved ZIPs. All eleven GitHub projects were configured to publish from main at root. The backup/pre-monorepo-v2 branches were created and verified zero ahead and zero behind main. The hub development branch is feature/monorepo-v2. No changes to production or legacy sites at this checkpoint.
+The owner view showed 88 repository names. Ten lab repositories and the hub matched the public directory. Two more lab packages came from saved ZIPs. All eleven GitHub projects were configured to publish from main at root. The backup/pre-monorepo-v2 branches were created and verified zero ahead and zero behind main. The hub development branch is feature/monorepo-v2. Initial inventory preceded any production changes.
 
 | Source | Revision | Target | Primary | Additional |
 |---|---|---|---:|---:|
@@ -24,28 +24,26 @@ The owner view showed 88 repository names. Ten lab repositories and the hub matc
 
 Full source references, sizes, storage literals, hostnames and checksums are in [sources.json](sources.json). GitHub ZIP comments matched the recorded revisions. Original commit history stays in each repository. Direct Git transport failed in this workspace. No external history was imported. A simple scan found no matching private key headers, common GitHub token patterns or AWS access key IDs. This is a limited check. Preserve notices and review missing license grants before release.
 
-## Implementation and evidence
+## Implementation and verification
 
-The working tree contains 12 subject snapshots, 255 primary activities and 35 extras. Shared navigation, catalog, progress, teaching preference, search and display settings use the original navy and mint identity. Subject-specific HTML, JavaScript and media remain in their folders. The central styles extend to lesson panels and editors. See [maintenance guide](DEVELOPER_GUIDE.md) for storage, dependencies, analytics, rollback and extension steps.
+The feature branch combines 12 subjects, 255 primary activities and 35 additional exercises or projects. The shared script supplies platform navigation, search, saved activities, dashboard, progress-file exchange and teaching controls. The original lesson engines, file URLs and hash routers remain. The [developer guide](DEVELOPER_GUIDE.md) covers maintenance, data, testing, licensing dependencies, deployment and rollback. The owner approved MIT for original hub, Python and platform code. Preserve the individual notices and third-party runtime terms.
 
-| Check | Status | Observation |
+| Check | Status | Evidence |
 |---|---|---|
-| Public desktop baseline | Partially verified | Hub plus ten homepages opened. Screenshots retained in the discovery archive. |
-| Local HTML references and metadata | Passed | 135 HTML entry files, zero missing static files, title tags or icon links. Separate Angular demo source excluded. |
-| Search catalog | Passed | Twelve subject files parsed, 290 unique within-subject identifiers and existing local entry files. |
-| Syntax and inherited tests | Passed | JavaScript syntax, 97 Blockchain assertions, DSA simulator configurations and examples, DBMS and Workshop tests, Python simulation defaults and 50 Python sample traces. |
-| Staged legacy maps | Partially verified | 267 URL entries map to existing local files or directories. 128 redirect files generated outside the site. Browser fragments still require validation. |
-| Runtime, responsive and accessibility | Blocked | Local Chromium executable missing. Keyboard, contrast, direct hash navigation, mobile overflow, storage interaction and all individual simulations still require browser checks. |
-| Java browser JVM | Not tested | Original package omits its runtime. Runtime installation, license review and execution tests required. |
-| Analytics and performance | Not tested | No reliable totals, production timings or Lighthouse scores recorded. |
-| Deployment | Blocked | No verified release commit, published size or production acceptance. No redirects enabled and no archives made. |
+| Source import | Passed | [Import commit](https://github.com/sunnymac/virtual-lab-hub/commit/ccc437f3d1c7421a399df19786a2a4a8316d9554d7ce4a98b49e66caa8f82904). Source archive checksum verified and temporary archive removed from the branch tree. |
+| Static entry points | Passed | 135 HTML files had titles, favicons and resolvable static references. Standalone Angular project source excluded. Catalog regeneration and JavaScript syntax checks passed. |
+| Inherited tests | Passed | 97 Blockchain assertions, DSA configurations and benchmarks, DBMS and workshop simulator suites, Python simulation defaults and 50 sample programs and traces. |
+| Browser layouts | Passed | [First run](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50006033108) found 65 width failures in C++, DSA, IoT and Java. Grids now shrink and wide content scrolls within panels. [Retest](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50006703720) recorded 836 checks and zero issues. Representative views used 320, 360, 375, 390, 414, 768, 1024, 1280, 1440 and 1920 px. Additional activity views used 375 and 1280 px. |
+| Browser behavior | Partially verified | [Interaction run](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50006958349) covered search, mobile menu, native DSA steps, reset, teaching, navigation, bookmarks, completion, reload, export, reset confirmation, import, Blockchain quiz, Soft Computing trace, Python execution and SQL invocation. Browser evidence includes before-release screenshots. |
+| Java and size | Passed | [Runtime job](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50007435656/job/154148303326) compiled an edited program and returned 861. The runner measured 150,492,033 bytes including runtime and sources, excluding its 2.9 MB shallow .git directory. This is below the [1 GB Pages limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Full historical repository size was not measured. |
+| Accessibility | Partially verified | Fixed contrast, link underlines, scrollable code focus and a hidden decorative example. [Automated retest](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50008502860) found no matching axe WCAG violations on 28 representative Chromium pages. This does not establish conformance or manual assistive technology coverage. |
+| Performance | Partially verified | Median DOMContentLoaded was 20.2 ms for the same 28 local runner pages. No Lighthouse score or real-user speed claim. |
+| Legacy links | Partially verified | 267 mapped targets loaded in CI. 128 static redirect files can be generated outside the site. Check live source URLs after release. |
+| Production and analytics | Not tested at this checkpoint | See the [main deployment history](https://github.com/sunnymac/virtual-lab-hub/actions) for deployed revisions and live checks. No public totals or guaranteed historical continuity. |
 
-## Remaining gates
+## Release checklist
 
-- [x] Public and authenticated inventory, backup comparisons and development branch.
-- [x] Consolidated working source, core shared features, initial documentation and static QA.
-- [ ] Browser evidence, individual simulation inventory, algorithm and quiz checks, after screenshots, external dependency and licensing review.
-- [ ] Confirm Pages limits with the complete runtime, pass required checks and review changes.
-- [ ] Verify deployment and legacy destinations before updating redirects, notices or archival status.
-
-The original desktop screenshots and this checkpoint do not establish visual parity. Track further issues and their retest outcomes before releasing.
+- [x] Backups, development branch, integration, templates, developer documentation and automated checks.
+- [ ] Merge only after current checks pass. Verify the main deployment, final artifact size and live links.
+- [ ] Update old sites only after destination verification. Retain original repositories and avoid archiving where it could impair access.
+- [ ] Complete manual review of every individual simulation, scientific result, assistive technology flow and external service. Chromium coverage does not establish behavior on all physical devices or other engines.
