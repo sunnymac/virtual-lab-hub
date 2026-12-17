@@ -105,6 +105,7 @@ jobs:
                   p.wait_for_selector('#vh-top',timeout=5000)
                   if '#' in dest and not dest.endswith('index.html'):assert p.locator('#vh-save').count(),dest
               print('All mapped destinations loaded')
+              assert not [(path,v) for path,ms,vs in report for v in vs if v[0] in ('critical','serious')], 'Inspect access.json'
               b.close()
           PY
       - uses: actions/upload-artifact@v6
@@ -147,3 +148,47 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+  live:
+    needs: deploy
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check live HTML and route behavior on Pages
+        run: |
+          python3 -m venv /tmp/live
+          /tmp/live/bin/pip install playwright==1.56.0
+          /tmp/live/bin/python -m playwright install chromium
+          /tmp/live/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,pathlib,time
+          base='https://sunnymac.github.io/virtual-lab-hub/'
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          paths=['','dashboard/','search/','faculty/']
+          for l in labs:
+              d='labs/'+l['id']+'/'
+              paths.extend([d,d+l['items'][0]['path']])
+          paths=list(dict.fromkeys(paths+list(json.loads(pathlib.Path('config/legacy-routes.json').read_text()).values())))
+          errors=[]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page(viewport={'width':375,'height':810})
+              p.add_init_script('Object.defineProperty(navigator,"doNotTrack",{value:"1"})')
+              p.on('pageerror',lambda e:errors.append([p.url,str(e)[:120]]))
+              p.on('response',lambda r:errors.append([r.url,r.status]) if r.status>=400 and r.url.startswith(base) else None)
+              for i,path in enumerate(paths):
+                  resp=p.goto(base+path,wait_until='domcontentloaded')
+                  p.wait_for_selector('#vh-top',timeout=10000)
+                  if resp and not resp.ok:errors.append([path,resp.status])
+                  if not p.title() or not p.locator('link[rel=icon]').count():errors.append([path,'metadata'])
+                  if p.evaluate('document.documentElement.scrollWidth>innerWidth+1'):errors.append([path,'overflow'])
+                  if '#' in path and not p.locator('#vh-save').count():errors.append([path,'routing'])
+                  if i<28:print(path,p.title(),flush=True)
+              print(len(paths),'live paths',len(errors),'errors',errors[:20])
+              assert not errors
+              b.close()
+          PY
