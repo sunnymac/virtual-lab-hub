@@ -6,12 +6,12 @@ on:
 permissions: {}
 jobs:
   stage:
-    if: github.repository == 'sunnymac/virtual-lab-hub' && github.event.before == 'b5ef8cb6e163cd0c6d8b1e0781476f804181b0e891c06f0b667e3a0f1b4dc5f3'
+    if: github.repository == 'sunnymac/virtual-lab-hub' && github.event.before == 'd7cb6701ee9f59169c3edea760946248460b0fa42847360c8faf06115a0c827c'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6.0.3
       - name: Add only new directories to the development branch
         run: |
           set -eu
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6.0.3
         with:
           ref: feature/monorepo-v2
           persist-credentials: false
