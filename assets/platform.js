@@ -175,3 +175,15 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+// Give keyboard users access to scrollable examples after each subject render.
+(()=>{
+ function focusExamples(){
+  for(const el of document.querySelectorAll('main pre:not([tabindex])')){
+   if(el.scrollWidth>el.clientWidth||el.scrollHeight>el.clientHeight||el.closest('.hero-code'))el.tabIndex=0;
+  }
+ }
+ const scan=()=>requestAnimationFrame(focusExamples);
+ scan();
+ for(const event of ['load','hashchange','resize'])addEventListener(event,scan);
+})();
