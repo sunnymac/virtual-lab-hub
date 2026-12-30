@@ -1,0 +1,129 @@
+{
+  "id": "machine-learning",
+  "title": "Machine Learning",
+  "description": "Explore regression, classification, model evaluation, neural networks, ensembles, clustering, dimensionality reduction, applied machine learning, NLP, logic programming and search.",
+  "category": "Artificial Intelligence",
+  "mark": "ML",
+  "items": [
+    {
+      "id": "1",
+      "title": "Python data structures and numerical computing",
+      "description": "Use lists, dictionaries, DataFrames and numerical arrays to summarize a dataset.",
+      "path": "practical-1.html",
+      "keywords": "Python data structures and numerical computing A list is ordered; a dictionary maps keys to values. A DataFrame represents tabular observations. NumPy supports vector operations, and SciPy provides scientific statistics. Standardization subtracts the mean and divides by standard deviation; zero variance must be handled separately.",
+      "extra": false
+    },
+    {
+      "id": "2",
+      "title": "Linear and multiple regression",
+      "description": "Fit a regression model to numerical data and calculate predictions and residuals.",
+      "path": "practical-2.html",
+      "keywords": "Linear and multiple regression Least squares chooses the intercept and slope to minimize squared residuals. MSE measures average squared error; R² compares the residual error with a constant-mean baseline. Multiple regression extends the model to several features.",
+      "extra": false
+    },
+    {
+      "id": "3",
+      "title": "Logistic regression",
+      "description": "Train a binary classifier and examine how regularization and the decision threshold affect predictions.",
+      "path": "practical-3.html",
+      "keywords": "Logistic regression A logistic model maps a weighted sum to probability with the sigmoid. Gradient descent minimizes binary cross-entropy; L2 regularization penalizes large non-bias weights. A threshold converts probability to a class.",
+      "extra": false
+    },
+    {
+      "id": "4",
+      "title": "Support vector machine classifier",
+      "description": "Investigate hinge-loss classification, margin-active observations and nonlinear feature mapping.",
+      "path": "practical-4.html",
+      "keywords": "Support vector machine classifier A linear soft-margin SVM trades margin size against hinge-loss errors, controlled here by C. A radial basis feature expansion illustrates nonlinear decision regions; the browser RBF implementation is a primal approximation, while the Python example uses a true kernel SVC.",
+      "extra": false
+    },
+    {
+      "id": "5",
+      "title": "K-nearest neighbours classifier",
+      "description": "Classify a query using neighbour votes and alternative distance metrics.",
+      "path": "practical-5.html",
+      "keywords": "K-nearest neighbours classifier KNN stores observations and finds nearby examples at prediction time. Euclidean distance uses straight-line distance; Manhattan distance sums coordinate differences. Ties are resolved toward class zero in this demonstration.",
+      "extra": false
+    },
+    {
+      "id": "6",
+      "title": "K-fold cross-validation and ROC",
+      "description": "Evaluate out-of-fold predictions and explore classification metrics and ROC AUC.",
+      "path": "practical-6.html",
+      "keywords": "K-fold cross-validation and ROC K-fold validation trains on K−1 disjoint folds and predicts the remaining fold. Each row is predicted once by a model that did not train on it. The ROC curve compares true-positive and false-positive rates over thresholds; AUC summarizes ranking quality.",
+      "extra": false
+    },
+    {
+      "id": "7",
+      "title": "Backpropagation neural network",
+      "description": "Train a multilayer neural network on XOR and inspect the loss and learned weights.",
+      "path": "practical-7.html",
+      "keywords": "Backpropagation neural network A hidden layer allows a nonlinear model to represent XOR. Forward propagation computes activations; backpropagation uses the chain rule to update parameters. This demonstration uses sigmoid units and binary cross-entropy with stochastic gradient updates.",
+      "extra": false
+    },
+    {
+      "id": "8",
+      "title": "Ensemble classifiers",
+      "description": "Compare bagging, AdaBoost and stacking with a baseline on a small holdout set.",
+      "path": "practical-8.html",
+      "keywords": "Ensemble classifiers Bagging averages learners trained on bootstrap samples. AdaBoost increases the weight of incorrectly predicted observations. Stacking trains a meta-model on predictions from base models using data excluded from base training. The toy holdout is too small for reliable model selection.",
+      "extra": false
+    },
+    {
+      "id": "9",
+      "title": "Clustering algorithms",
+      "description": "Compare K-means and agglomerative hierarchical clustering on unlabeled observations.",
+      "path": "practical-9.html",
+      "keywords": "Clustering algorithms K-means alternates nearest-centroid assignment and centroid averaging to reduce within-cluster squared error. Agglomerative clustering begins with individual points and joins clusters using a linkage criterion. The cluster labels are arbitrary, not class predictions.",
+      "extra": false
+    },
+    {
+      "id": "10",
+      "title": "Dimensionality reduction: PCA and LDA",
+      "description": "Project two-dimensional observations onto a single feature using PCA and linear discriminant analysis.",
+      "path": "practical-10.html",
+      "keywords": "Dimensionality reduction: PCA and LDA PCA is unsupervised and maximizes projected variance. LDA uses class labels and seeks high between-class separation relative to within-class scatter. The simulation uses a two-dimensional covariance matrix and a regularized two-class scatter calculation.",
+      "extra": false
+    },
+    {
+      "id": "11",
+      "title": "Machine learning applications",
+      "description": "Explore recommendation, sentiment classification and the interpretation of vision-model outputs.",
+      "path": "practical-11.html",
+      "keywords": "Machine learning applications A recommender can rank items by cosine similarity. A multinomial Naïve Bayes classifier estimates the class from token frequencies. Object detection predicts labels and boxes; captioning generates text from image features. The vision exercises here use synthetic detector outputs and a caption template, not neural inference.",
+      "extra": false
+    },
+    {
+      "id": "12",
+      "title": "Natural language processing and text preprocessing",
+      "description": "Tokenize text, normalize words, remove stop words and calculate token frequencies.",
+      "path": "practical-12.html",
+      "keywords": "Natural language processing and text preprocessing Text preprocessing converts raw text into a consistent representation. Tokenization separates words; normalization and optional stop-word removal alter the vocabulary. Bag-of-words counts tokens but does not preserve their order.",
+      "extra": false
+    },
+    {
+      "id": "13",
+      "title": "PROLOG operators, input/output and lists",
+      "description": "Explore arithmetic evaluation, comparisons, unification and basic list operations in PROLOG.",
+      "path": "practical-13.html",
+      "keywords": "PROLOG operators, input/output and lists In PROLOG, is/2 evaluates arithmetic, =/2 unifies terms, and =:=/2 compares arithmetic values. Lists use [Head|Tail] decomposition. The browser demonstrates these specific operations, not a general PROLOG interpreter.",
+      "extra": false
+    },
+    {
+      "id": "14",
+      "title": "Family tree using PROLOG",
+      "description": "Represent family relationships as facts and derive parent, sibling, grandparent and ancestor relations.",
+      "path": "practical-14.html",
+      "keywords": "Family tree using PROLOG A PROLOG knowledge base consists of facts and rules. Rules infer relationships through shared variables and recursion. This browser demonstration computes the results of a fixed set of relationship rules over editable facts.",
+      "extra": false
+    },
+    {
+      "id": "15",
+      "title": "A* search algorithm",
+      "description": "Find an optimal path through a grid using A* search with a Manhattan-distance heuristic.",
+      "path": "practical-15.html",
+      "keywords": "A* search algorithm A* expands the lowest f = g + h node, where g is path cost and h estimates remaining cost. Manhattan distance is admissible and consistent for four-neighbour unit-cost grids. Obstacles cannot be traversed.",
+      "extra": false
+    }
+  ]
+}

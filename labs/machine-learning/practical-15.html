@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../assets/platform.css"><link rel="stylesheet" href="lab.css"><link rel="icon" href="../../assets/icons/machine-learning.svg"><script defer src="../../assets/catalog.js"></script><script defer src="../../assets/platform.js"></script><script defer data-vlh-analytics src="../../assets/analytics.js"></script><script defer src="engine.js"></script><script defer src="simulation.js"></script><title>A* search algorithm | Machine Learning | Virtual Lab Hub</title><link rel="canonical" href="https://sunnymac.github.io/virtual-lab-hub/labs/machine-learning/practical-15.html"><meta name="description" content="Find an optimal path through a grid using A* search with a Manhattan-distance heuristic."><meta property="og:title" content="A* search algorithm | Machine Learning | Virtual Lab Hub"><meta property="og:url" content="https://sunnymac.github.io/virtual-lab-hub/labs/machine-learning/practical-15.html"><meta property="og:image" content="https://sunnymac.github.io/virtual-lab-hub/social.png"></head><body class="ml-lab" data-practical="15"><main class="ml-main"><section class="ml-hero"><small>Machine Learning · Practical 15</small><h1>A* search algorithm</h1><p>Find an optimal path through a grid using A* search with a Manhattan-distance heuristic.</p></section><section class="ml-card card"><h2>Aim and concept</h2><p><strong>Aim:</strong> Find an optimal path through a grid using A* search with a Manhattan-distance heuristic.</p><p>A* expands the lowest f = g + h node, where g is path cost and h estimates remaining cost. Manhattan distance is admissible and consistent for four-neighbour unit-cost grids. Obstacles cannot be traversed.</p><h3>Procedure</h3><ol><li>Set start and goal coordinates from 0 to 5.</li><li>Enter blocked cells as row,column pairs, one per line. Leave blank for no obstacles.</li><li>Compare A* with uniform-cost search and inspect expanded nodes, path and total cost.</li></ol></section><section class="ml-card card"><h2>Interactive experiment</h2><p class="ml-note">Runs directly in your browser using a small educational model and local data. The Python example below is separate.</p><div class="ml-layout"><form id="ml-form"><div class="ml-controls"><label>Start row<input id="sr" type="number" required value="0" min="0" max="5" step="1"></label><label>Start column<input id="sc" type="number" required value="0" min="0" max="5" step="1"></label><label>Goal row<input id="gr" type="number" required value="5" min="0" max="5" step="1"></label><label>Goal column<input id="gc" type="number" required value="5" min="0" max="5" step="1"></label><label>Heuristic<select id="heuristic"><option value="manhattan">Manhattan (A*)</option><option value="zero">Zero (uniform-cost search)</option></select></label><label>Blocked cells (row,column)<textarea id="blocked" maxlength="2000" spellcheck="false">0,2
+1,2
+2,2
+3,2
+3,3
+3,4</textarea></label></div><div class="ml-actions"><button class="primary" type="submit">Run experiment</button><button id="ml-reset" type="button">Reset</button></div></form><div><h3>Visualization and results</h3><svg id="ml-chart" role="img" aria-label="Experiment chart. Numerical results are provided below." viewBox="0 0 580 370"></svg><div class="ml-legend" id="ml-legend"></div><output id="ml-result" aria-live="polite"></output></div></div></section><section class="ml-card card"><h2>Python implementation</h2><p class="ml-note">Editable example. Run locally with Python and the packages listed in the lab README; this editor does not execute Python in the browser. Browser and Python implementations can differ in initialization, solver or numerical details.</p><label for="ml-code">Example code</label><textarea id="ml-code" spellcheck="false" rows="13">from heapq import heappop, heappush
+
+def astar(start, goal, blocked, size=6):
+    def h(p):
+        return abs(p[0]-goal[0])+abs(p[1]-goal[1])
+    if start in blocked or goal in blocked:
+        raise ValueError(&quot;Endpoints must be open&quot;)
+    heap = [(h(start),0,start)]
+    best = {start:0}
+    prev = {}
+    while heap:
+        _,g,p = heappop(heap)
+        if g != best[p]:
+            continue
+        if p == goal:
+            path = [p]
+            while p in prev:
+                p = prev[p]
+                path.append(p)
+            return path[::-1],g
+        for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+            q = (p[0]+dr,p[1]+dc)
+            if (0&lt;=q[0]&lt;size and 0&lt;=q[1]&lt;size and q not in blocked
+                    and g+1 &lt; best.get(q,float(&#x27;inf&#x27;))):
+                best[q] = g+1
+                prev[q] = p
+                heappush(heap,(g+1+h(q),g+1,q))
+    return [],None
+
+print(astar((0,0),(5,5),{(0,2),(1,2),(2,2),(3,2),(3,3),(3,4)}))</textarea><div class="ml-actions"><button id="ml-copy" type="button">Copy code</button><a href="example-15.py" download>Download source</a><span id="ml-copy-status" role="status"></span></div></section><section class="ml-card card ml-quiz"><h2>Check your understanding</h2><label for="ml-quiz">What does f(n) represent in A*?</label><select id="ml-quiz"><option value="">Choose an answer</option><option value="correct">Cost so far plus estimated remaining cost</option><option value="a">Only remaining distance</option><option value="b">Only number of obstacles</option></select><div class="ml-actions"><button id="ml-check" type="button">Check answer</button></div><p id="ml-quiz-feedback" role="status" data-explanation="A* combines g(n) and h(n)."></p><h3>Practice task</h3><p>Construct a fully blocked row and verify that no path is found. Compare both heuristic modes on an open grid.</p></section><nav class="ml-nav" aria-label="Practical navigation"><a href="index.html">All practicals</a><a href="practical-14.html">← Previous practical</a></nav><noscript>Enable JavaScript to run the interactive experiment.</noscript></main></body></html>
