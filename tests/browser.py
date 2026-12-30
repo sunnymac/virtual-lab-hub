@@ -52,7 +52,7 @@ with sync_playwright() as pw:
      page.click('#vh-color',timeout=4000)
    print(l['id'],len(errors),'cumulative issues',flush=True)
   page.goto(base+'dashboard/')
-  assert page.locator('summary').first.inner_text().startswith('Bookmarks (12)')
+  assert page.locator('summary').first.inner_text().startswith('Bookmarks (13)')
  finally:
   (report/'checks.json').write_text(json.dumps(dict(results=results,errors=errors),indent=1))
   print(len(results),'checks',len(errors),'issues',errors[:24])
