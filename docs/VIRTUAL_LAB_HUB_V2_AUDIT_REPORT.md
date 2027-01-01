@@ -2,24 +2,26 @@
 
 17 December 2026 · [Sanjay Makwana](https://github.com/sunnymac)
 
+The original migration results below describe the 17 December release. See the [current ML pre-release review](#machine-learning-v2-local-review) for updated availability. The original repository names, commits, backup branches and site addresses remain documented in [sources.json](sources.json) and the [legacy route map](../config/legacy-routes.json).
+
 ## Discovery and preservation
 
 The owner view showed 88 repository names. Ten lab repositories and the hub matched the public directory. Two more lab packages came from saved ZIPs. All eleven GitHub projects were configured to publish from main at root. The backup/pre-monorepo-v2 branches were created and verified zero ahead and zero behind main. The hub development branch is feature/monorepo-v2. Initial inventory preceded any production changes.
 
 | Source | Revision | Target | Primary | Additional |
 |---|---|---|---:|---:|
-| [Cpp_Programming_Virtual_Lab](https://github.com/sunnymac/Cpp_Programming_Virtual_Lab) | [39a3d738f4c8](https://github.com/sunnymac/Cpp_Programming_Virtual_Lab/commit/39a3d738f4c80bfb3abbdc82f6da6b3273fbd1300843ce18c03e445ecdf041b9) | labs/cpp-programming/ | 32 | 5 |
-| [Cyber_Security_Virtual_Lab](https://github.com/sunnymac/Cyber_Security_Virtual_Lab) | [9eba67933907](https://github.com/sunnymac/Cyber_Security_Virtual_Lab/commit/9eba67933907dcf81a4c7ed97fa0c4b5ad23c9bdab6191e7b0d47244527ce2cd) | labs/cybersecurity/ | 10 | 0 |
-| [Fundamentals_of_Programming_Virtual_Lab](https://github.com/sunnymac/Fundamentals_of_Programming_Virtual_Lab) | [4612fe842462](https://github.com/sunnymac/Fundamentals_of_Programming_Virtual_Lab/commit/4612fe842462b8021a3a001503fd00f3e5aa679272a24fb35cddcd91b9c3e134) | labs/fundamentals-of-programming/ | 57 | 0 |
+| `Cpp_Programming_Virtual_Lab` | `39a3d738f4c8` | labs/cpp-programming/ | 32 | 5 |
+| `Cyber_Security_Virtual_Lab` | `9eba67933907` | labs/cybersecurity/ | 10 | 0 |
+| `Fundamentals_of_Programming_Virtual_Lab` | `4612fe842462` | labs/fundamentals-of-programming/ | 57 | 0 |
 | Java_Programming_Virtual_Lab_v1.1 | Saved ZIP | labs/java-programming/ | 32 | 4 |
-| [android-programming-virtual-lab](https://github.com/sunnymac/android-programming-virtual-lab) | [46ff78628304](https://github.com/sunnymac/android-programming-virtual-lab/commit/46ff7862830487f7ba0679f71ec2dac8a123efa58c06bd653d54571b83234251) | labs/android-programming/ | 23 | 0 |
-| [blockchain-technology-virtual-lab](https://github.com/sunnymac/blockchain-technology-virtual-lab) | [4b1f24f3c6ba](https://github.com/sunnymac/blockchain-technology-virtual-lab/commit/4b1f24f3c6ba192ad40a993b409cfbc69eba46e1f1365eca334f2e26c761a5e9) | labs/blockchain-technology/ | 25 | 20 |
-| [data-structures-and-algorithms-virtual-lab](https://github.com/sunnymac/data-structures-and-algorithms-virtual-lab) | [d288c04fcc2e](https://github.com/sunnymac/data-structures-and-algorithms-virtual-lab/commit/d288c04fcc2ebc0b138d04af726a4b8b5a65e4b46fbec14db8e2dafdfd125a28) | labs/data-structures-and-algorithms/ | 15 | 0 |
-| [database-management-systems-virtual-lab](https://github.com/sunnymac/database-management-systems-virtual-lab) | [028a205fb863](https://github.com/sunnymac/database-management-systems-virtual-lab/commit/028a205fb863ea0894105ef92f6ab68a1edcb673a705deefb02f2a5acbb41f58) | labs/database-management-systems/ | 15 | 0 |
+| `android-programming-virtual-lab` | `46ff78628304` | labs/android-programming/ | 23 | 0 |
+| `blockchain-technology-virtual-lab` | `4b1f24f3c6ba` | labs/blockchain-technology/ | 25 | 20 |
+| `data-structures-and-algorithms-virtual-lab` | `d288c04fcc2e` | labs/data-structures-and-algorithms/ | 15 | 0 |
+| `database-management-systems-virtual-lab` | `028a205fb863` | labs/database-management-systems/ | 15 | 0 |
 | departmental-workshop-virtual-lab-updated | Saved ZIP | labs/departmental-workshop/ | 8 | 0 |
-| [internet-of-things-virtual-lab](https://github.com/sunnymac/internet-of-things-virtual-lab) | [97944a9a9fca](https://github.com/sunnymac/internet-of-things-virtual-lab/commit/97944a9a9fcab637afebb0e234116ebc7af49209d71ef3154e3b8c828ab7ae69) | labs/internet-of-things/ | 10 | 6 |
-| [python-programming-virtual-lab](https://github.com/sunnymac/python-programming-virtual-lab) | [cda482923bba](https://github.com/sunnymac/python-programming-virtual-lab/commit/cda482923bba7e2e2541cede793367f11db329aa6f7f3b34198b2caa892a3d4e) | labs/python-programming/ | 20 | 0 |
-| [soft-computing-virtual-lab](https://github.com/sunnymac/soft-computing-virtual-lab) | [207b1fb292d3](https://github.com/sunnymac/soft-computing-virtual-lab/commit/207b1fb292d372e24e071e52d82775ad61d1defc38de8a9b8d635a5b471240ab) | labs/soft-computing/ | 8 | 0 |
+| `internet-of-things-virtual-lab` | `97944a9a9fca` | labs/internet-of-things/ | 10 | 6 |
+| `python-programming-virtual-lab` | `cda482923bba` | labs/python-programming/ | 20 | 0 |
+| `soft-computing-virtual-lab` | `207b1fb292d3` | labs/soft-computing/ | 8 | 0 |
 | [virtual-lab-hub](https://github.com/sunnymac/virtual-lab-hub) | [d91ab749596a](https://github.com/sunnymac/virtual-lab-hub/commit/d91ab749596a62ca194c3cef4abbbbb7946c8611a40185974003f140f0ca989e) | ./ | 0 | 0 |
 
 Full source references, sizes, storage literals, hostnames and checksums are in [sources.json](sources.json). GitHub ZIP comments matched the recorded revisions. Original commit history stays in each repository. Direct Git transport failed in this workspace. No external history was imported. A simple scan found no matching private key headers, common GitHub token patterns or AWS access key IDs. This is a limited check. Original code uses MIT. Retain third-party licensing notices.
@@ -44,20 +46,20 @@ The platform combines 12 subjects, 255 primary activities and 35 additional exer
 
 [Pull request 1](https://github.com/sunnymac/virtual-lab-hub/pull/1) merged into main. [Release 3468449](https://github.com/sunnymac/virtual-lab-hub/commit/346844921a69344acd9a28b3116ac8c432136771fd5db5d4e0e97eed04e48a22) published [Virtual Lab Hub](https://sunnymac.github.io/virtual-lab-hub/) through GitHub Actions. The [package](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50009512802/job/154158361129) measured 150,389,080 bytes before compression. The initial live check timed out waiting for navigation. The [repeat check](https://github.com/sunnymac/virtual-lab-hub/actions/runs/50009512802/job/154158359770) passed 275 production paths at 375 px with zero reported failures, including the 12 subject homepages, mapped destinations, metadata and navigation. The public Python example produced an average of 60.0, a maximum of 81 and four passes.
 
-The ten original subject repositories now display migration notices and remain unarchived for Pages continuity. The hub retains its address. See [sources](sources.json) for imported revisions and [route map](../config/legacy-routes.json) for complete paths. Each original GitHub project retains the branch backup/pre-monorepo-v2. Java and Workshop came from saved packages with no separate GitHub site identified.
+At migration, the ten original subject repositories displayed notices and remained unarchived for Pages continuity. The hub retains its address. See [sources](sources.json) for imported revisions and [route map](../config/legacy-routes.json) for complete paths. Each original GitHub project had the branch backup/pre-monorepo-v2. Java and Workshop came from saved packages with no separate GitHub site identified.
 
 | Original site | Backup | Current lab |
 |---|---|---|
-| [python-programming-virtual-lab](https://sunnymac.github.io/python-programming-virtual-lab/) | [Original source](https://github.com/sunnymac/python-programming-virtual-lab/tree/backup/pre-monorepo-v2) | [python-programming](https://sunnymac.github.io/virtual-lab-hub/labs/python-programming/) |
-| [Fundamentals_of_Programming_Virtual_Lab](https://sunnymac.github.io/Fundamentals_of_Programming_Virtual_Lab/) | [Original source](https://github.com/sunnymac/Fundamentals_of_Programming_Virtual_Lab/tree/backup/pre-monorepo-v2) | [fundamentals-of-programming](https://sunnymac.github.io/virtual-lab-hub/labs/fundamentals-of-programming/) |
-| [Cpp_Programming_Virtual_Lab](https://sunnymac.github.io/Cpp_Programming_Virtual_Lab/) | [Original source](https://github.com/sunnymac/Cpp_Programming_Virtual_Lab/tree/backup/pre-monorepo-v2) | [cpp-programming](https://sunnymac.github.io/virtual-lab-hub/labs/cpp-programming/) |
-| [data-structures-and-algorithms-virtual-lab](https://sunnymac.github.io/data-structures-and-algorithms-virtual-lab/) | [Original source](https://github.com/sunnymac/data-structures-and-algorithms-virtual-lab/tree/backup/pre-monorepo-v2) | [data-structures-and-algorithms](https://sunnymac.github.io/virtual-lab-hub/labs/data-structures-and-algorithms/) |
-| [database-management-systems-virtual-lab](https://sunnymac.github.io/database-management-systems-virtual-lab/) | [Original source](https://github.com/sunnymac/database-management-systems-virtual-lab/tree/backup/pre-monorepo-v2) | [database-management-systems](https://sunnymac.github.io/virtual-lab-hub/labs/database-management-systems/) |
-| [soft-computing-virtual-lab](https://sunnymac.github.io/soft-computing-virtual-lab/) | [Original source](https://github.com/sunnymac/soft-computing-virtual-lab/tree/backup/pre-monorepo-v2) | [soft-computing](https://sunnymac.github.io/virtual-lab-hub/labs/soft-computing/) |
-| [android-programming-virtual-lab](https://sunnymac.github.io/android-programming-virtual-lab/) | [Original source](https://github.com/sunnymac/android-programming-virtual-lab/tree/backup/pre-monorepo-v2) | [android-programming](https://sunnymac.github.io/virtual-lab-hub/labs/android-programming/) |
-| [internet-of-things-virtual-lab](https://sunnymac.github.io/internet-of-things-virtual-lab/) | [Original source](https://github.com/sunnymac/internet-of-things-virtual-lab/tree/backup/pre-monorepo-v2) | [internet-of-things](https://sunnymac.github.io/virtual-lab-hub/labs/internet-of-things/) |
-| [Cyber_Security_Virtual_Lab](https://sunnymac.github.io/Cyber_Security_Virtual_Lab/) | [Original source](https://github.com/sunnymac/Cyber_Security_Virtual_Lab/tree/backup/pre-monorepo-v2) | [cybersecurity](https://sunnymac.github.io/virtual-lab-hub/labs/cybersecurity/) |
-| [blockchain-technology-virtual-lab](https://sunnymac.github.io/blockchain-technology-virtual-lab/) | [Original source](https://github.com/sunnymac/blockchain-technology-virtual-lab/tree/backup/pre-monorepo-v2) | [blockchain-technology](https://sunnymac.github.io/virtual-lab-hub/labs/blockchain-technology/) |
+| `python-programming-virtual-lab` | `backup/pre-monorepo-v2` | [python-programming](https://sunnymac.github.io/virtual-lab-hub/labs/python-programming/) |
+| `Fundamentals_of_Programming_Virtual_Lab` | `backup/pre-monorepo-v2` | [fundamentals-of-programming](https://sunnymac.github.io/virtual-lab-hub/labs/fundamentals-of-programming/) |
+| `Cpp_Programming_Virtual_Lab` | `backup/pre-monorepo-v2` | [cpp-programming](https://sunnymac.github.io/virtual-lab-hub/labs/cpp-programming/) |
+| `data-structures-and-algorithms-virtual-lab` | `backup/pre-monorepo-v2` | [data-structures-and-algorithms](https://sunnymac.github.io/virtual-lab-hub/labs/data-structures-and-algorithms/) |
+| `database-management-systems-virtual-lab` | `backup/pre-monorepo-v2` | [database-management-systems](https://sunnymac.github.io/virtual-lab-hub/labs/database-management-systems/) |
+| `soft-computing-virtual-lab` | `backup/pre-monorepo-v2` | [soft-computing](https://sunnymac.github.io/virtual-lab-hub/labs/soft-computing/) |
+| `android-programming-virtual-lab` | `backup/pre-monorepo-v2` | [android-programming](https://sunnymac.github.io/virtual-lab-hub/labs/android-programming/) |
+| `internet-of-things-virtual-lab` | `backup/pre-monorepo-v2` | [internet-of-things](https://sunnymac.github.io/virtual-lab-hub/labs/internet-of-things/) |
+| `Cyber_Security_Virtual_Lab` | `backup/pre-monorepo-v2` | [cybersecurity](https://sunnymac.github.io/virtual-lab-hub/labs/cybersecurity/) |
+| `blockchain-technology-virtual-lab` | `backup/pre-monorepo-v2` | [blockchain-technology](https://sunnymac.github.io/virtual-lab-hub/labs/blockchain-technology/) |
 
 The old sites forward through their existing vlh-analytics.js entry point, plus assets/lesson.js for standalone Fundamentals lessons. The original first lesson alias still opens index.html#practical-1. JavaScript restrictions or content blockers can leave the original interface visible. Links preserve file names, query strings and fragments on forwarding. An old Python link with both a query and fragment was checked manually. For rollback revert these forwarding commits before reverting the hub and restoring the previous Pages source. Never overwrite shared history.
 
@@ -66,3 +68,11 @@ The old sites forward through their existing vlh-analytics.js entry point, plus 
 The navy and mint theme, shared header, footer, activity picker, responsive layout, favicons, dark mode and search are centralized. Subject toolbars and simulations remain subject-specific. A distinct simulation count is unavailable because several engines share configurations. Browser tests sample interactions and cannot establish that every answer, simulator, keyboard sequence or physical device works. Dashboard progress and Continue Learning use local browser storage. Native quiz scores stay separate from self-assessment. Faculty Mode is a display preference. Production analytics receipt and historical continuity remain unverified, so visitor totals are hidden.
 
 Use the [developer guide](DEVELOPER_GUIDE.md) for theme tokens, navigation, labs, practicals, simulations, search, Faculty Mode, documentation, test commands and rollback. Use [AI instructions](AI_DEVELOPMENT_GUIDE.md) when planning changes. Merge tested updates through a pull request. The main push workflow rebuilds the Java runtime and publishes the filtered site. Check the deployment and live jobs after every release.
+
+## Machine Learning V2 local review
+
+The current public hub and the ten replacement subject addresses in the migration table responded successfully. The ten standalone site roots and 30 historical repository, revision and backup links returned HTTP 404 to an unauthenticated client. Their previous verification is historical. The original addresses remain in the source manifest, imported material and route map for recovery. Most standalone support sections are hidden by the hub. Visible Python contribution, issue and repository links now use the unified repository. Restoring external redirects depends on the legacy hosts. No legacy repository or route was modified.
+
+See the [practical acceptance matrix](../MACHINE-LEARNING-TEST-REPORT.md). The previous static-source workflow, fixed detections and approximate kernel view have been replaced. The Android trailing-dot file was already absent. Local fixes cover text encoding, bookmark fixtures, Windows cleanup and the sidebar progress link. The former count summaries above are historical.
+
+Outstanding release checks include remote CI for these uncommitted changes and production verification. The browser Python runtime still depends on external availability and memory. Caption retrieval covers a small drawing domain only. The optional EfficientDet detector requires separate network downloads and supports COCO categories. Neural caption generation and full linguistic lemmatization are outside the delivered models. After an earlier download timeout, the final platform run invoked SQL successfully and a separate Chrome run returned 42 for an edited SQLite expression. The existing optional localhost API health probe returns 404 on a static server. The optional Buy Me a Coffee link returned 403 to the automated client and remains unconfirmed. No legacy site was changed.

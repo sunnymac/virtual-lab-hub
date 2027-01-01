@@ -9,7 +9,7 @@ class LimitedOutput(io.StringIO):
         if self.tell() + len(s) > 60000:
             raise RuntimeError('Output limit exceeded (60,000 characters).')
         return super().write(s)
-def run_lab(source, inputs, tracing):
+def run_lab(source, inputs, tracing, dataset='', plots=False):
     frames = []
     limit = 800
     count = 0
@@ -46,26 +46,59 @@ def run_lab(source, inputs, tracing):
             print(prompt, end='')
         try: return next(lines)
         except StopIteration: raise EOFError('No more input lines. Add values in Standard input.')
-    scope = {'__name__':'__main__'}
+    scope = {'__name__':'__main__', 'dataset_csv':dataset}
+    graphs = []
     error = ''
     try:
         builtins.input = lab_input
         with redirect_stdout(out), redirect_stderr(err):
             if tracing: sys.settrace(tracer)
             exec(compile(source, '<student>', 'exec'), scope)
+            if plots and 'matplotlib.pyplot' in sys.modules:
+                import matplotlib.pyplot as plt, base64
+                for num in plt.get_fignums()[:3]:
+                    buf = io.BytesIO()
+                    plt.figure(num).savefig(buf, format='png', dpi=85)
+                    if buf.tell() > 1500000:
+                        raise ValueError('Reduce figure size to fit 1.5 MB.')
+                    graphs.append(base64.b64encode(buf.getvalue()).decode())
     except BaseException:
         error = traceback.format_exc(limit=6)
     finally:
+        if plots and 'matplotlib.pyplot' in sys.modules:
+            sys.modules['matplotlib.pyplot'].close('all')
         sys.settrace(None)
         builtins.input = old_input
-    return json.dumps({'output':out.getvalue(), 'stderr':err.getvalue(), 'error':error,'frames':frames,'truncated':count>limit})
+    return json.dumps({'output':out.getvalue(), 'stderr':err.getvalue(), 'error':error,'graphs':graphs,'frames':frames,'truncated':count>limit})
 `;
+
 self.onmessage = async ({data}) => {
   try {
-    if (!engine) {self.postMessage({type:'status',text:'Loading Python runtime from CDN…'});importScripts(CDN+'pyodide.js');engine=await loadPyodide({indexURL:CDN});engine.runPython(bootstrap);}
+    const status = text => self.postMessage({type:'status', text});
+    if (!engine) {
+      status('Loading Pyodide 0.27.6 from jsDelivr…');
+      importScripts(CDN+'pyodide.js');
+      const options = {indexURL:CDN};
+      if (data.science) {
+        options.jsglobals = Object.create(null);
+        options.env = {MPLBACKEND:'Agg'};
+      }
+      engine=await loadPyodide(options);
+      engine.runPython(bootstrap);
+    }
+    if (data.science) {
+      // Only resolve imports from the pinned distribution.
+      status('Checking package imports…');
+      await engine.loadPackagesFromImports(data.code,{messageCallback:status});
+    }
     self.postMessage({type:'running'});
-    engine.globals.set('lab_source',data.code);engine.globals.set('lab_input_text',data.stdin);engine.globals.set('lab_tracing',data.trace);
-    const result=engine.runPython('run_lab(lab_source, lab_input_text, lab_tracing)');
+    const g=engine.globals;
+    g.set('lab_source',data.code);
+    g.set('lab_input_text',data.stdin);
+    g.set('lab_tracing',!!data.trace);
+    g.set('lab_dataset',data.csv||'');
+    g.set('lab_plots',!!data.science);
+    const result=engine.runPython('run_lab(lab_source, lab_input_text, lab_tracing, lab_dataset, lab_plots)');
     self.postMessage({type:'result',...JSON.parse(result)});
   } catch(e) { self.postMessage({type:'failure',error:String(e)}); }
 };

@@ -31,3 +31,28 @@ For rollback restore any changed legacy serving files first, using reviewed reve
 Use GitHub Actions as the Pages source for the unified site. The original branch-root configuration is the fallback for the original snapshot only. The workflow in .github/workflows/stage-vlh.yml supersedes standalone deployment instructions in imported READMEs. It uses three read-only checks on Ubuntu 24.04, then creates a static Pages artifact. The package includes the Java runtime, corresponding source and notices. Only a push on main can deploy it. The deployment job has Pages and OIDC permissions only. Its live verification checks the published subject links, metadata, browser exceptions and mobile widths. Use the run summary to retrieve the browser-evidence and accessibility artifacts within seven days.
 
 For rollback to the pre-migration platform, revert the release via a reviewed pull request, verify its comparison with backup/pre-monorepo-v2, then restore the original main / (root) Pages source. If an earlier 2.0 release is needed, revert just the failing change and let the workflow retest. Do not restore the one-time import job. Root labs.js, labs.json, script.js and vlh-analytics.js are original compatibility files and are excluded from the Pages artifact. Edit config/laboratories.json and each subject's lab.json instead.
+
+## A repeatable lab review
+
+1. Inspect the nearest existing subject and the shared shell before creating a new slug. Run the scaffold once for new subjects only. Keep explanations alongside the practical. Use the platform toolbar and tokens and omit institution names and course codes. Derive directory totals from enabled metadata and item flags.
+2. Design an observable experiment. Write down one known answer, one boundary, an invalid case and a parameter change that should alter the output. Keep numerical functions independent of drawing code. Use labelled fields, a visible reset, keyboard controls, a textual result and a table for plotted data. Include a worked procedure, independent tasks, a quiz with explanations and an oral check.
+3. Prefer shared interpreter infrastructure. The Python worker in `labs/python-programming/assets/worker.js` supports the original trace API plus opt-in package discovery, CSV text and PNG capture for ML. See `labs/machine-learning/studio.mjs` for a sandboxed transport, termination and editing controls. Reuse the runner before adding another runtime. Verify the edited program, package versions, bad syntax, stop and subsequent recovery in a real browser. Keep uploaded data local and render user text safely.
+4. Preserve IDs, progress and bookmarks. Use portable filenames and explicit UTF-8 text I/O. Run the build twice, review generated files, and validate from a fresh working directory. Derive test counts from the catalogue or the exact records created in the test. Do not include test evidence, installed packages or caches in the site tree.
+5. With Python 3.11+ and Node 22.13+, run the following from the repository root. Use `python3` where that is the interpreter name. Keep Playwright and axe outside the project. Test the parent-directory preview at `/virtual-lab-hub/`.
+
+```sh
+python scripts/build.py
+python tests/validate.py
+python -m pip install playwright==1.56.0
+python -m playwright install chromium firefox
+python tests/browser.py
+python tests/ml_browser.py
+python tests/ml_browser.py --firefox
+python tests/ml_browser.py --python
+```
+
+The last command uses the real CDN and may take several minutes. Add `--chrome` to target an installed Google Chrome. Run `python tests/ml_browser.py --chrome --vision --only 11` to verify the optional detector download, inference, cutoff and upload. Use `--only 1 7 15` for focused checks and `--axe PATH_TO_AXE_MIN_JS` with axe-core 4.10.3 for serious/critical WCAG checks. Set `VLH_EVIDENCE` to send the platform screenshots to a separate directory. The ML tests use the same project prefix, viewport range and Playwright dependency as the hub. The offline ML suite runs in the verify job. Recheck network runtimes separately before release.
+
+The validator checks path case against directory entries even on Windows. Keep Bash scripts on LF as specified in `.gitattributes`. For an uncommitted release candidate, compare a before-and-after copy of generated outputs so that intentional changes remain visible in the working tree. CI still requires a clean diff after generation.
+
+Keep the audit current. Check published size with runtime licenses and sources included. Local test success is distinct from remote CI and live Pages verification. Keep final Git and publication decisions with the maintainer.
