@@ -1,0 +1,2 @@
+# Keep shell scripts executable in Bash on Windows and Linux.
+*.sh text eol=lf

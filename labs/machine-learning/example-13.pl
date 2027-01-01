@@ -1,15 +1,10 @@
-% Run with SWI-Prolog: swipl -s example-13.pl
-% Then enter: demo.
-demo :-
-    write('Enter first integer (end with a period): '), read(A),
-    write('Enter second integer (end with a period): '), read(B),
-    integer(A), integer(B),
-    S is A+B, D is A-B, P is A*B,
-    format('Sum: ~w, difference: ~w, product: ~w~n', [S,D,P]),
-    (B =:= 0 -> writeln('Division/modulo undefined') ;
-        Q is A/B, R is A mod B, format('Quotient: ~w, modulo: ~w~n', [Q,R])),
-    write('Enter an integer list (e.g. [1,2,3].): '), read(L),
-    is_list(L), maplist(integer,L),
-    (L = [H|T] -> format('Head: ~w, tail: ~w~n',[H,T]); writeln('Empty list')),
-    length(L,N), reverse(L,Rev), sum_list(L,Total),
-    format('Length: ~w, reverse: ~w, sum: ~w~n',[N,Rev,Total]).
+:- use_module(library(lists)).
+price(book, 8).
+price(pen, 3).
+total([], 0).
+total([H|T], S) :- total(T, R), S is H + R.
+bill(Item, N, Cost) :- price(Item, P), N > 0, Cost is N * P.
+demo :- read(N), bill(book, N, Cost), write(Cost), nl.
+% Try member(X,[2,4,6]). or append(A,B,[1,2]).
+% Try [H|T] = [a,b,c]. or X is 8 mod 3, X =:= 2.
+% For demo. supply 3. in Standard input.

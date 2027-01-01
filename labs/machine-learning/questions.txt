@@ -1,0 +1,164 @@
+Which Python value maps a feature name to its readings?|{"x": [2, 4]}|["x", 2, 4]|("x", 2, 4)|A dictionary indexes the list by the key x. The other containers use positions.
+What is the shape of np.array([[1,2,3],[4,5,6]])?|(2, 3)|(3, 2)|(6,)|The outer list supplies two rows, each with three entries.
+What does df.isna().sum() return by default?|Missing counts per column|Total complete rows|Missing counts per row|The sum reduces the row axis of the Boolean missing-value table.
+Training values are 2, missing and 6. What replaces the blank with mean imputation?|4|2.67|6|Average only the two observed training values.
+What is the z-score of 14 when the mean is 10 and SD is 2?|2|4|7|Subtract 10 before dividing by 2.
+Which operation can leak test information?|Fitting a scaler on every row|Applying a training scaler to test rows|Splitting before learning means|The full-table mean includes the held-out distribution.
+Why remove exact duplicate observations before a random row split?|Copies could appear on both sides|It forces equal class sizes|It eliminates every missing value|A memorized duplicate can inflate apparent test performance.
+Which encoding avoids assigning order to red, blue and green?|Three indicator columns|Integers 1, 2 and 3 as a continuous feature|The alphabetical rank of each colour|Each indicator records membership without numerical distances between labels.
+Why can a constant column break manual standardization?|Its SD is zero|Its mean is always zero|Its vector has no entries|All deviations vanish. Use a divisor of one or drop that feature.
+Which view reveals a long right tail in one feature?|Histogram with feature bins|Scatter of row ID versus category|Table of missing counts|A few high-value bins beyond the main mass indicate positive skew.
+
+For y = 1 + 2x, what is the prediction at x = 6?|13|14|12|The intercept adds one to the product 2 × 6.
+The observed value is 8 and the fitted value is 10. What is the residual y − ŷ?|−2|2|4|A negative residual indicates overprediction.
+Residuals are −1 and 3. What is the MSE?|5|2|4|The squared errors 1 and 9 have mean 5.
+What is the MAE of errors −1 and 3?|2|1|5|The absolute errors are 1 and 3. Signs cannot cancel.
+Which metric has the original target units and penalizes large errors quadratically before taking a root?|RMSE|MSE|R²|The square root restores the original units.
+When is the usual R² denominator zero?|All observed targets coincide|Predictions equal observations with varying targets|All residuals have positive signs|The total squared deviation about the mean vanishes for a constant target.
+For ŷ = 1 + 2x + 3z, what is ŷ at (2, 4)?|17|15|13|Add 1, 4 and 12.
+What happens if the second predictor is exactly twice the first?|Separate slopes are not identifiable|The intercept must be zero|Both slopes must equal two|Many coefficient pairs produce the same fitted values.
+Gradient descent oscillates with growing loss. What should you try first?|Reduce the learning rate|Increase the step size|Add more iterations at the same rate|Large steps can overshoot the minimum repeatedly.
+An extra feature reduces train error but raises test error repeatedly. What does this suggest?|Overfitting|A better generalizing model|A perfect fit on both sets|The added flexibility fits training variation that fails to transfer.
+
+What probability does sigmoid assign to a zero logit?|0.5|0|1|The denominator is 1 + exp(0) = 2.
+The score is 0.62 and the cutoff is 0.7. Which class is predicted?|0|1|The class with more training rows|Class 1 requires probability at least equal to the cutoff.
+Lowering a cutoff on fixed scores cannot decrease which count?|True positives|True negatives|False negatives|All previous positive decisions remain positive.
+A true negative case is predicted positive. Which cell increases?|FP|FN|TP|A false alarm occurs on an actual negative.
+With 6 TP and 2 FP, what is precision?|0.75|0.6|0.25|Six of eight positive predictions are correct.
+With 6 TP and 4 FN, what is recall?|0.6|0.4|0.67|Recall counts recovered positives among the ten actual positives.
+Precision is 1 and recall is 0.5. What is F1, rounded?|0.67|0.75|0.5|The harmonic mean is 2 × 1 × 0.5 / 1.5.
+Which parameters does this lab penalize with L2?|Feature weights|Bias alone|Classification threshold|The loss adds a multiple of the squared slopes, excluding the intercept.
+For a true positive label, which probability incurs the greatest log loss?|0.01|0.5|0.99|The loss is −ln(p) and grows sharply near zero.
+How does raising the decision cutoff affect an already fitted sigmoid?|Changes class decisions only|Rotates its learned weights|Increases all output probabilities|Thresholding occurs after probability estimation.
+
+Which training samples define the fitted kernel expansion?|Those with nonzero dual coefficients|Every correctly classified row equally|Only misclassified rows|Support vectors contribute terms weighted by their dual coefficients.
+What does increasing C emphasize?|Penalizing margin violations|Making every margin wider|Reducing the number of input columns|A larger penalty makes slack more expensive.
+Which dataset cannot be perfectly separated by a straight line?|Concentric labelled rings|Two classes separated by x = 0|Two distinct single points|A straight line cannot enclose the central class.
+What is the RBF kernel of a point with itself?|1|0|Gamma|The squared distance is zero, so the exponential equals one.
+At fixed nonzero distance, what happens to RBF similarity as gamma increases?|It decreases|It increases|It stays constant|The exponent −gamma × distance² becomes more negative.
+Which parameter changes the power of the polynomial kernel?|Degree|C|Number of support vectors|The dot-product expression is raised to this exponent.
+Which signed score lies on the central decision boundary?|0|1|−1|The sign changes at zero. The unit contours mark the margins.
+For signed label −1 and decision value −2, what is hinge loss?|0|1|3|The signed margin is 2, so max(0,1−2) is zero.
+Why scale inputs before using RBF distances?|Large-unit features may dominate squared distance|Scaling removes all overlap|Scaling makes gamma irrelevant|An axis measured in thousands can outweigh variations of a few units.
+A tiny isolated island appears around one noisy point. Which change may smooth it?|Lower RBF gamma|Increase gamma further|Set a higher polynomial degree in the RBF model|A broader kernel spreads influence over a larger neighbourhood.
+
+What is the Euclidean distance from (0,0) to (3,4)?|5|7|25|Take the square root of 9 + 16.
+What is the Manhattan distance from (1,2) to (4,6)?|7|5|12|Absolute coordinate differences add to 3 + 4.
+Three nearest labels are 1, 0 and 1. What is the uniform class-1 share?|2/3|1/3|1/2|Each neighbour contributes one vote.
+For K = 1, which observation decides the prediction when distances are distinct?|The nearest point|The global majority|The class centroid|Only the first row in the sorted distance list votes.
+One class-0 neighbour is 0.1 away. Two class-1 neighbours are 1 away each. Who wins inverse-distance voting?|Class 0|Class 1|Tie|Weights are 10 for class 0 versus 2 for class 1.
+How does this lab handle exact matches under distance weighting?|Only zero-distance neighbours vote|Zero distances are discarded|All rows get equal weight|This avoids division by zero while prioritizing identical observations.
+K equals the training size under uniform voting. What determines the class?|Overall label counts|Distance to the closest point|The query coordinates alone|Every row enters every vote.
+Why can changing units alter the nearest neighbours?|Distances depend on axis scale|Labels are automatically remapped|K changes with the units|Large numerical differences can dominate the distance sum.
+Which validation design avoids using the query as its own neighbour?|Hold the query out of training|Measure one-neighbour accuracy on training rows|Duplicate each query in training|A self-match can create unrealistically high training accuracy.
+What happens with equal class votes in this implementation?|Class 0 wins|Class 1 wins|The closest row always decides|The positive share must strictly exceed one half.
+
+In 5-fold validation on 100 rows, how many train each model with equal folds?|80|20|100|One fold of 20 is reserved for scoring.
+Which splitter aims to retain label proportions?|Stratified K-fold|Ordinary unshuffled K-fold|Leave-one-out|Stratification allocates examples within each class across folds.
+How many models does leave-one-out fit for 12 rows?|12|11|6|Each observation becomes the only test row once.
+Where should a scaler be fit during cross-validation?|Inside each training fold|Once on the entire table|On each test fold|Even a mean estimated from validation features carries information across the split.
+What does a fixed shuffle seed reproduce with unchanged inputs?|Fold membership|Optimal fold count|Future test performance|The pseudo-random row order is repeatable.
+What is the horizontal ROC coordinate?|FP / (FP + TN)|TP / (TP + FN)|FP / (TP + FP)|The false-positive rate measures alarms among negatives.
+All positives score above every negative. What is AUC?|1|0.5|0|Every positive-negative pair is correctly ordered.
+All predictions have the same score and both labels occur. What is AUC?|0.5|1|Undefined|Each tied pair receives half credit.
+Which quantity stays fixed when only the displayed cutoff changes?|ROC AUC|Predicted positive count in every case|Recall in every case|AUC summarizes ranking over all thresholds.
+Fold accuracies are 0.5 and 1. What is their population SD?|0.25|0.75|0.5|Both scores are one quarter from their mean of 0.75.
+
+Why does XOR require a nonlinear representation for a single linear readout?|The positive corners are opposite|There are only two input features|The outputs are binary|One line cannot isolate both positive corners from both negatives.
+A neuron has input [1,2], weights [2,3] and bias −1. What enters its activation?|7|8|9|The weighted sum is 2 + 6 − 1.
+What is tanh(0)?|0|0.5|1|The odd hyperbolic tangent crosses the origin.
+What is the derivative of sigmoid in terms of its output s?|s(1−s)|1−s²|s²|The logistic derivative is largest at the midpoint.
+For sigmoid output and binary cross-entropy, what is the derivative with respect to the logit?|p − y|y − p|p(1−p) alone|The loss and activation derivatives simplify to the probability error.
+Weight 0.6, gradient 0.5 and rate 0.2 give what new weight?|0.5|0.7|0.4|Gradient descent subtracts 0.2 × 0.5.
+What can go wrong with identical initialization of hidden units and their outgoing weights?|Units remain symmetric|Every gradient immediately becomes infinite|The input size changes|Identical units receive identical updates and learn redundant features.
+Which value is propagated back to a hidden layer?|Downstream error weighted by connecting weights|Raw target copied to every unit|The seed for the next epoch|The chain rule multiplies downstream derivatives by local derivatives.
+What is one epoch in this full-batch trainer?|One update using every training row|One update per hidden unit|One forward pass on only the first row|The model averages gradients across the batch before updating.
+Why might a saturated sigmoid learn slowly?|Its derivative is near zero|Its output is unbounded|Its bias disappears|Near either extreme s(1−s) becomes small.
+
+What defines a bootstrap sample?|Draws with replacement|A sorted copy without replacement|Only misclassified rows|Sampling with replacement allows repeated and omitted rows.
+How does a random forest here differ from basic bagging?|It samples candidate features at each split|It removes all bootstrap sampling|It replaces trees with logistic regression|Random feature selection reduces similarity among trees.
+For predictions [1,0,1,1], what is the positive vote share?|0.75|0.25|1|Three of four trees favour class 1.
+Why can averaging diverse learners reduce variance?|Individual errors can offset each other|It gives every tree identical data|It always removes bias|Perfectly correlated mistakes offer little gain from averaging.
+Which observations receive more relative weight after an AdaBoost error?|Misclassified rows|Only correctly classified rows|The final test rows|Later learners put more effort into resolving prior errors.
+At weighted error 0.5, what is the binary AdaBoost coefficient?|0|0.5|1|Half the log of equal odds is zero.
+Why use out-of-fold predictions for stacking?|The meta-model sees predictions on unseen rows|It makes the base predictions identical|It allows training on the test labels|In-sample predictions may reward base models for memorization.
+What is a useful comparison for an ensemble of trees?|One tree on the same split|Another model on easier test rows|Training error of a different dataset|Holding the split fixed makes error differences interpretable.
+Which setting limits branch complexity directly?|Maximum depth|Random seed|Estimator count|Depth bounds the number of successive splits along a path.
+Two positive learners have weights 0.2 each and a negative learner has weight 0.6. What wins?|Class 0|Class 1|Tie|Weighted negative support exceeds the positive total of 0.4.
+
+Points (0,0) and (2,4) form one cluster. Where does its centroid move?|(1,2)|(2,4)|(1,4)|Take the arithmetic mean separately on each axis.
+What does K-means inertia sum?|Squared distances to assigned centres|All pairwise distances|Distances between centroids|Each row contributes its own within-cluster squared error.
+When can a standard Lloyd update stop?|Assignments are unchanged after recomputation|The first two centres differ|Every cluster has the same size|Stable assignments give the same means on another update.
+Why compare several seeds?|Initial centres may lead to different local minima|Seeds change the distance formula|Each seed adds an extra cluster|K-means optimizes iteratively from its starting positions.
+What does an elbow suggest?|Further clusters give diminishing inertia gains|All labels are correct|The largest inertia is optimal|Look for a bend where the reduction begins to flatten.
+When is the usual silhouette score undefined?|All points share one cluster|Two well-separated multirow clusters|Three clusters of equal size|There is no other cluster for comparison.
+What distance does single linkage use between groups?|Minimum pairwise distance|Maximum pairwise distance|Mean of all pairwise distances|The closest cross-group pair determines the merge.
+Which linkage uses the farthest cross-group pair?|Complete|Average|Single|Complete linkage controls the worst pairwise separation.
+Why is Manhattan disabled or rejected for Ward in this lab?|Ward uses squared Euclidean variance|Manhattan cannot measure two dimensions|Ward uses only categorical attributes|The increase in squared error is defined through Euclidean centroids.
+Starting with 12 singletons, how many merges leave three clusters?|9|3|10|Each binary merge reduces the count by one.
+
+Which objective defines the first principal component?|Maximum projected variance|Maximum classification accuracy|Minimum projected variance|PCA orders orthogonal directions by retained variance.
+A covariance matrix has eigenvalues 9 and 1. How much variance does PC1 explain?|90%|10%|81%|Divide the larger eigenvalue by their sum.
+What does centring subtract from each feature?|Its sample mean|Its sample variance|Its largest value|Centred columns have zero mean.
+Why standardize before PCA when units differ greatly?|A high-scale column can dominate variance|It makes the labels balanced|It removes every correlation|Scaling to unit variance adjusts the relative influence of units.
+Which method uses class labels to estimate a direction?|LDA|PCA|Mean centring|LDA compares class means relative to scatter inside classes.
+How many nontrivial LDA components can two classes provide at most?|1|2|3|The class mean differences span at most C − 1 directions.
+What should a useful Fisher direction make large?|Between scatter divided by within scatter|Within scatter divided by between scatter|Total number of rows|Separated compact classes produce a large Fisher ratio.
+For centred [3,4] and unit axis [1,0], what is the projected scalar?|3|4|5|The dot product retains only the first coordinate.
+Reconstruct the projection 3 along [1,0] with zero mean.|[3,0]|[3,3]|[0,3]|Multiply the coordinate by the retained unit axis.
+If the sign of PC1 reverses, what happens to its explained variance?|It stays the same|It becomes negative|It becomes zero|Negating coordinates leaves squared deviations unchanged.
+
+What is cosine similarity for [1,0] and [0,1]?|0|1|−1|Orthogonal vectors have zero dot product.
+What happens to cosine rankings if all positive profile weights double?|They are unchanged|Every similarity doubles|The order reverses|Dot product and profile norm scale equally.
+Why reject an all-zero preference vector?|Its norm makes the denominator zero|It has negative similarity to all items|It ranks only unseen items|Cosine requires two nonzero vectors.
+What does add-one smoothing prevent?|An unseen word within a class zeroing the likelihood|All classification errors|Repeated words increasing evidence|A pseudo-count assigns positive support to vocabulary terms.
+What if the review contains only unknown words under equal priors?|The posterior remains tied|The prediction is necessarily negative|The first token decides|Ignoring unseen terms leaves only the priors.
+Why might “not good” receive a positive prediction?|Independent word counts can lose negation|The classifier reads punctuation as class labels|Cosine similarity reverses polarity|A positive token can dominate when the negation is absent from training.
+A region covers 80 of 100 bounding-box pixels. What is its occupancy?|0.8|1.25|0.2|Divide foreground pixel count by box area.
+Two touching dark shapes form one detection. What failed?|Component separation|Genre weighting|Word smoothing|Adjacent foreground pixels can connect separate objects into one region.
+What does increasing the minimum detection score do on fixed proposals?|Can remove weaker detections|Retrains the shape classifier|Creates new regions|The cutoff filters candidates after their scores are computed.
+Why can a retrieved caption describe the wrong layout?|The retrieval features contain counts only|All matches are generated word by word|The caption dictionary stores every possible layout|Different positions can share the same count vector.
+
+How many adjacent bigrams are in “red green blue”?|2|3|1|The windows are red green and green blue.
+What changes after lowercasing “Cat cat CAT”?|Vocabulary falls from three to one|Token count falls to one|Word order reverses|All three occurrences now share a spelling.
+How do unigram counts compare for “dogs chase cats” and “cats chase dogs”?|They are identical|The first vocabulary is larger|Only one has the token chase|Single-word counts discard order.
+Which feature preserves the local order of two adjacent words?|Bigram|Unigram count|Document length|An ordered pair separates red car from car red.
+Why can stop-word removal harm sentiment analysis?|It may discard a negator|It always increases vocabulary|It preserves every function word|Removing “not” can reverse a phrase’s meaning.
+Which output illustrates dictionary lemmatization?|mice → mouse|mice → mic|mice → mi|Irregular plurals require knowledge beyond simple suffix stripping.
+Why might stripping “ing” from running give runn?|A suffix stemmer need not return a word|TF-IDF duplicates consonants|Sentence splitting adds a letter|This rule removes the suffix without repairing the doubled consonant.
+A term occurs twice in one of four sentences. What is document frequency?|1|2|4|Count sentences containing the term once each.
+With smoothed IDF = 1 + ln((1+N)/(1+df)), what is IDF if df = N?|1|0|N|The ratio is one and its natural logarithm is zero.
+What is the unnormalized TF-IDF for count 3 and IDF 1.5?|4.5|2|0.5|The term weight is the product of count and inverse document frequency.
+
+What does X is 2 + 3 bind to X?|5|The term 2 + 3|An unbound variable|is evaluates its right operand before binding the number.
+What does X = 2 + 3 bind to X?|The compound term 2 + 3|5|An empty list|Unification preserves the structure of the expression.
+Which goal compares evaluated numeric values?|2 + 3 =:= 5|2 + 3 = 5|2 + 3 == 5|Arithmetic equality evaluates both expressions.
+What does R is 8 mod 3 produce?|2|3|2.67|Integer division leaves remainder two.
+What error arises from Z is X + 1 when X is unbound?|Instantiation error|Syntax error|Zero divisor error|Arithmetic needs a numeric value before evaluation.
+In the list [a,b,c], what remains after removing its head?|[b,c]|b|[a,b]|The tail is a list of the remaining elements.
+How many solutions does member(X,[a,b,a]) enumerate?|3|2|1|Each list position can yield a solution, including the repeated a.
+How many prefix-suffix splits does append(A,B,[1,2]) have?|3|2|4|The prefix may contain zero, one or two elements.
+Which base clause correctly terminates a recursive list sum?|total([],0).|total([],1).|total([0],1).|The empty list contributes the additive identity.
+What input supplies the number three to read/1 here?|3.|'3'.|[3].|A period ends the numeric term. Quotes create an atom and brackets a list.
+
+Given parent(alex,ben), which query obtains the child?|parent(alex,X).|parent(X,alex).|child(alex,X).|The second argument of parent is the child.
+What is the inverse relation of parent(P,C)?|child(C,P)|child(P,C)|sibling(C,P)|The same edge is read in the opposite direction.
+Why test X and Y for inequality in sibling after finding a shared parent?|Exclude self-siblings|Exclude all half-siblings|Force birth order|A person can otherwise match the same parent fact twice.
+Which two facts prove grandparent(a,c)?|parent(a,b) and parent(b,c)|parent(a,b) and parent(c,b)|parent(b,a) and parent(b,c)|The middle person must be a child on the first edge and a parent on the second.
+What is the base case of ancestor in this program?|A direct parent edge|A sibling edge|A common child|Recursion ends when a direct parent relationship suffices.
+Who is finn’s direct parent in the starter facts?|dev|ben|alex|The fact parent(dev,finn) supplies the one-edge proof.
+Which starter query returns cara as a sibling?|sibling(ben,X).|sibling(ella,X).|child(ben,X).|Ben and Cara share Alex as a parent.
+What does requesting the next solution do?|Backtracks to another proof|Adds a new fact|Erases the most recent clause|The interpreter revisits choice points with alternative matches.
+Why might cyclic parent facts cause trouble?|Recursion can revisit the same goal|Cycles are rejected by the parser|All variable bindings become numbers|Without a visited set or tabling, the proof search may repeat indefinitely.
+Which technique collects distinct ancestors in sorted order?|setof(A,ancestor(A,finn),As).|findall(A,ancestor(A,finn),As).|ancestor(As,finn).|setof sorts and removes duplicate answers.
+
+If g is 7 and h is 4, what is f?|11|3|28|A* adds the known cost to the remaining estimate.
+On an empty four-way grid from (0,0) to (3,4), which estimate is tighter?|Manhattan, 7|Euclidean, 5|Zero, 0|The exact remaining cost is seven. The largest admissible bound is tightest.
+Which heuristic gives Dijkstra’s ordering by path cost?|Zero|Manhattan|Euclidean|With h equal to zero, priority is the cost already paid.
+Which property defines an admissible heuristic?|It never exceeds true remaining cost|It is always strictly positive|It always equals cost already paid|A lower bound avoids overestimating a potentially better route.
+What is the role of the open set?|Discovered candidates awaiting expansion|Only blocked cells|Only the final path|The search picks its next expansion from the frontier.
+Which cell is expanded next among distinct f values?|The lowest f|The highest g regardless of f|The smallest h regardless of g|Priority uses the combined estimate.
+A route enters one cost-5 cell and three ordinary cells. What is g?|8|4|9|The start costs zero and entering ordinary cells adds three.
+What signals an unreachable goal?|The frontier empties before reaching it|The first obstacle is encountered|The heuristic stops decreasing|No reachable unexpanded candidates remain.
+When a cheaper route to an open node is found, what should change?|Its best g and predecessor|Its grid coordinates|The goal position|Relaxation records the improved path for later reconstruction.
+Why is Manhattan safe here even with weighted cells?|Each permitted move costs at least one|Weighted cells are always skipped|Diagonal moves cost one|The minimum number of four-way moves remains a lower bound on cost.

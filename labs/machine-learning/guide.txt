@@ -1,0 +1,224 @@
+Build a feature matrix from columns|Distinguish learned preprocessing from row selection
+Python lists, dictionary keys and arithmetic means
+A list retains order and a dictionary associates names with columns. NumPy indexes a matrix by row and column. Pandas adds labels. After deduplication, split rows, impute with the training mean and compute z = (x − μtrain) / σtrain.
+Inspect the blank practice cell and duplicate record.|Transform and compare both tables. Change the seed.|Run Python and inspect the matrix dimensions and histogram.
+The training SD changes with the split. A held-out value can fall outside a training min-max range.
+Keep the target out of the feature matrix. Avoid estimating means before splitting.
+Upload a two-feature table with an outlier. Compare min-max and z-score ranges.
+Edit the Python seed. Explain why the test z-scores changed using the printed means.
+The test set should experience only transformations learned on training rows.
+Why use a matrix?|Rows represent examples and columns represent named features for vectorized operations.
+What does one-hot encoding retain?|Whether a category occurs, without assigning an artificial rank.
+When does mean imputation fail?|A completely missing training column has no observed mean.
+Why inspect a histogram?|It shows frequency, skew and unusual values before modelling.
+How can duplicates bias evaluation?|A test record may already have an identical training copy.
+
+Fit slopes from observations|Compare in-sample fit with held-out errors
+Coordinates, means and linear equations
+For ŷ = b + w₁x + w₂z, least squares minimizes MSE = Σ(y − ŷ)²/n. Gradient descent subtracts η times the loss gradient. MAE averages absolute residuals, RMSE is √MSE and R² = 1 − SSE/SST.
+Choose Straight line and fit a simple model.|Switch to Manual and change slope and intercept.|Try House prices in Multiple mode and compare test residuals.
+The multiple line is a slice at the chosen second feature. A patterned residual plot can suggest a missing predictor.
+A growing loss suggests a large learning rate. Exactly collinear predictors make separate coefficients ambiguous.
+Add noise and compare test errors for one and two predictors across three seeds. Look for extra training fit without test improvement.
+Edit the Python target formula and recover both coefficients. Predict a new row by hand.
+Judge generalization using unseen examples and interpret each slope at fixed other inputs.
+What is the intercept?|The fitted value when all features are zero.
+Why can R² be negative?|Squared error can exceed that of predicting the evaluation mean.
+Which error is robust to large residuals relative to MSE?|MAE grows linearly with error magnitude.
+Why standardize for gradient descent?|Comparable feature magnitudes reduce differences in gradient scale.
+How can a model underfit?|A straight line cannot represent a sharply curved trend.
+
+Estimate class probabilities|Measure the cost of changing a decision threshold
+Straight lines, logarithms and binary labels
+The sigmoid maps s = b + w·x to p = 1/(1 + exp(−s)). Minimize mean binary cross-entropy plus λ‖w‖²/2. Predict 1 if p ≥ t. Precision = TP/(TP + FP), recall = TP/(TP + FN), F1 = 2PR/(P + R).
+Train on Overlap.|Read the query probability and change the cutoff to 0.2, then 0.8.|Compare false alarms, misses and the loss curve.
+The cutoff moves the boundary without changing fitted probabilities. Training metrics may be optimistic.
+A label must be 0 or 1. Large raw feature values can destabilize fixed-rate optimization.
+Find the highest cutoff in increments of 0.05 with at most one missed positive.
+Change C in Python and compare coefficient magnitudes. Explain why smaller C implies stronger regularization.
+Choose a cutoff based on the consequences of each error type.
+What is a logit?|The log odds ln(p/(1−p)).
+Why exclude bias from the penalty?|This leaves the baseline log odds free to adjust.
+What does the loss measure?|How much probability the model assigns to the observed labels.
+Can accuracy hide poor recall?|Yes. Predicting the majority can miss every rare positive.
+Why is the boundary straight?|For a fixed cutoff the weighted sum is constant.
+
+Train a kernel SVM|Relate support vectors to margin contours
+Inner products, distances and binary labels
+The solver updates two dual coefficients at a time subject to 0 ≤ α ≤ C. Predict by the sign of b + ΣαᵢyᵢK(xᵢ,x) with labels ±1. RBF uses exp(−γ‖x−z‖²). Polynomial uses (γx·z + 1)ᵈ.
+Choose Rings and fit Linear.|Compare RBF at gamma 0.1 and 2.|Inspect the circled training rows and scores near the centre.
+A curved boundary can isolate an inner ring. Dashed contours show scores ±1 when they fall inside the plot.
+An unchanged plot may mean all scores share one sign. Inspect scores, rescale inputs and check solver limits.
+Change one inner label. Compare margin violations at C = 0.1 and C = 10.
+Change the poly kernel parameters in Python and count support vectors at degrees two and three.
+Kernel and penalty jointly determine decision geometry.
+Which points contribute to prediction?|Rows with nonzero dual coefficients.
+Why use a kernel?|It evaluates feature-space inner products without constructing all features.
+What does a negative score indicate?|The model chooses class 0 under the signed convention.
+Is the margin a probability?|No. The raw score measures a signed decision value.
+What is slack?|Allowance for a point inside the margin or on the wrong side.
+
+Compute neighbour distances|Compare local vote rules
+Cartesian coordinates and fractions
+Sort by Euclidean √ΣΔ² or Manhattan Σ|Δ| distance. Sum neighbour weights by class and normalize. Uniform uses 1 and distance weighting uses 1/d except for exact matches.
+Choose K = 3.|Move the query to (0,0) and compare the distance table with a hand calculation.|Switch to distance weighting and inspect totals.
+A nearby point may outweigh several distant ones. Equal distances retain row order.
+Avoid K larger than the table and inspect feature units. Self-matches inflate training accuracy.
+Find a query whose predicted class changes when K increases from 1 to 5.
+Change the Python metric to manhattan and compare neighbour indices with Euclidean distance.
+The metric, scaling and neighbourhood jointly define similarity.
+Is there a fitted slope?|No. The classifier stores training examples.
+Why can K = 1 be noisy?|A single mislabeled point can control a local region.
+When does inverse distance need special handling?|At zero distance. Only exact matches vote here.
+Why choose odd K?|It avoids equal binary votes with uniform weights.
+How would you evaluate fairly?|Use held-out rows and choose K using training folds.
+
+Construct validation folds|Interpret pooled ROC and threshold metrics
+Binary predictions, confusion matrices and averages
+Train only on the complement of each test fold. For every distinct held-out score, plot TPR = TP/(TP + FN) against FPR = FP/(FP + TN). Sum trapezoid areas for AUC.
+Run stratified four-fold evaluation.|Check a test ID against the training IDs for its fold.|Move the cutoff and switch to leave-one-out.
+The operating point moves while ranking stays fixed. Fold SD measures variation across these splits.
+Use at least K examples per class for stratification. Never select the final model on a repeatedly inspected test set.
+Compare mean accuracy and SD for three seeds with ordinary and stratified folds.
+Reverse the Python probability column to class 0 and explain the resulting class-1 AUC.
+Out-of-fold scores evaluate predictions on unseen rows under the selected split.
+Why stratify?|To limit changes in label proportions across folds.
+Why is one-row accuracy extreme?|A single prediction is either correct or wrong.
+What does a diagonal ROC suggest?|Ranking near chance across thresholds.
+Can AUC choose a cutoff?|No. The application supplies error costs.
+Why pool predictions?|A single fold may lack positives or negatives for an ROC.
+
+Trace activations and error gradients|Train XOR with a configurable network
+Matrix multiplication, sigmoid and derivatives
+A layer computes a = φ(Wa_prev + b). Binary cross-entropy gives output error p − y. Multiply by outgoing weights and local derivatives moving backwards, average each gradient and subtract η∇L.
+Inspect first-row activations at epoch zero.|Step once, inspect a different row and open the weight table.|Train, pause and compare later loss with the initial value.
+Gradient signs indicate update directions. A small training loss on four examples cannot establish generalization.
+Saturated units can slow learning. Changing architecture or seed restarts the weights.
+Train one and four hidden units on XOR. Compare final predictions and boundaries.
+Change the NumPy rate and plot recorded errors for two runs. Explain different convergence speeds.
+Hidden nonlinearities and the chain rule let simple units learn a nonlinear mapping.
+Why keep biases?|They shift activation thresholds.
+What is a forward pass?|Compute each layer from the preceding activations.
+How are hidden gradients obtained?|Weight downstream errors and multiply by the activation derivative.
+Why record a seed?|To isolate parameter changes from initial randomness.
+What can a flat loss indicate?|A tiny step size, saturation or insufficient capacity.
+
+Fit and compare ensemble methods|Prevent leakage in a stacked model
+Decision trees, classification and train-test splits
+CART minimizes weighted child impurity. Bagging averages bootstrap trees. Forests sample features at splits. AdaBoost uses α = η ln((1−e)/e)/2 and reweights mistakes. Stacking fits logistic regression on out-of-fold scores.
+Fit Bagging and identify repeated sample IDs.|Compare Random forest and AdaBoost with depth one.|Inspect Stacking meta-training folds.
+Individual predictions can disagree. The final aggregate may improve or worsen a small holdout score.
+Do not train a meta-model on the final test set. Use at least four rows per class here.
+Compare one and twenty forest estimators across four seeds. Record spread and fit time.
+Change max_depth for RandomForestClassifier in Python. Compare it with bagging on the identical split.
+Ensemble quality depends on complementary errors and honest evaluation.
+How is diversity introduced?|Resample rows or candidate features.
+Why can boosting stop early?|A perfect learner needs no further correction.
+What is a stump?|A decision tree with a single split.
+What does the stacker learn?|How to combine held-out base predictions.
+Why compare against one tree?|To measure the benefit of additional learners.
+
+Track assignments and centroid movement|Interpret a dendrogram cut
+Distances, means and sets
+Assign rows to their closest centre and replace each centre by its group mean. Inertia = Σ‖x − centre‖². Hierarchical clustering merges the nearest groups using minimum, maximum, average or Ward variance cost.
+Step through K-means on Three clouds.|Change K and inspect the elbow and silhouette.|Select Hierarchical and compare two cut levels.
+A large jump in merge height can identify distinct groups. Cluster IDs can permute after initialization.
+Use Euclidean distance for Ward. A singleton has silhouette zero here. Empty K-means clusters retain their previous centre.
+Move a point between two clouds. Compare single and complete linkage.
+Run three random seeds and record how many steps reach stable assignments.
+Cluster quality depends on the geometry and scale of the observations.
+What does K-means++ change?|It favours initial points far from existing centres.
+Why does a mean update help?|The mean minimizes squared Euclidean error for fixed members.
+What is chaining?|Single linkage joins distant groups through short intermediate links.
+How is silhouette computed?|Use (b−a)/max(a,b) for within distance a and nearest other mean distance b.
+Why can a lower inertia mislead?|Adding more centres generally reduces error even without meaningful structure.
+
+Compute a projection and reconstruction|Contrast variance with class separation
+Vectors, dot products and covariance
+PCA diagonalizes the sample covariance XᵀX/(n−1) of centred rows. The first eigenvector maximizes variance. Binary LDA uses the normalized direction (Sw + 0.01I)⁻¹(μ₁−μ₀). Project by a dot product.
+Read the PCA directions and scree bars.|Compare rebuilt coordinates with the original rows.|Change scaling and switch to LDA.
+PCA can retain high variance while mixing classes. LDA has one discriminant for two labels.
+Do not compare raw eigenvector signs. Coincident class means give no usable mean-difference direction.
+Multiply one input column by ten and compare both PCA scaling choices.
+Swap two class labels. Compare the direction change for PCA and LDA using the same rows.
+Choose projections according to the information you need to retain.
+Why centre?|To measure variation about the mean.
+When is reconstruction exact?|When all centred observations lie in the retained subspace.
+What does covariance sign indicate?|Whether two features tend to increase together or oppositely.
+Why regularize within scatter?|To permit stable inversion near singularity.
+Does LDA require labels at projection time?|No. Once fitted, the direction acts on features alone.
+
+Rank and classify using features|Interpret region detection and caption retrieval
+Vector norms, word counts and pixel coordinates
+Cosine = (a·b)/(‖a‖‖b‖). Naive Bayes adds smoothed word log probabilities to class log priors. For drawings, segment connected ink, measure fill and compare with mean class fills. Retrieve the closest caption by Euclidean count distance.
+Rate three genres and inspect the top dot product.|Train Sentiment on changed class text.|Select Object detection, switch drawings and adjust the cutoff. Compare with Image captioning.|In Object detection, select EfficientDet Lite0 and Run to test the clock. Raise the cutoff and inspect retained boxes.
+A score is a shape fit, not a probability. The six-caption lookup may return a poor approximation when the count vector is unfamiliar.
+Use separated shapes on white. Touching regions merge. For photographs choose EfficientDet. Its training vocabulary limits the objects it can identify. Captions remain limited to drawings.
+Add a new review term to one class. Compare the same review before and after training.
+Upload a drawing with two dark squares. Record the measured boxes and explain any caption mismatch.
+Representations determine what each application can distinguish.
+What is cold start?|An absence of preference data for a user or item.
+Why normalize genre vectors?|To compare orientations independently of overall rating magnitude.
+What is conditional independence here?|Word occurrences are modelled independently given the sentiment class.
+Where do the boxes come from?|The drawing detector uses coordinate extrema of connected foreground pixels. EfficientDet predicts boxes from learned features.
+Why can caption retrieval fail?|The feature counts omit layout and the caption bank is finite.
+
+Build term matrices from sentences|Distinguish stems from dictionary lemmas
+Strings, loops and frequencies
+Split sentences, tokenize, normalize and slide a window of N tokens. For each sentence s and term w, weight = count(s,w) × [1 + ln((1 + sentences)/(1 + df(w)))]. A stem trims a suffix. A lemma represents a dictionary form.
+Compare tokens and original text.|Toggle stop words and switch from unigrams to bigrams.|Compare raw counts and TF-IDF.
+A term in every sentence gets weight equal to its count. Rare terms receive larger multipliers.
+The English suffix rules and small lemma list have limited coverage. Punctuation-based segmentation can split abbreviations.
+Enter two sentences with the same words in opposite orders. Compare both matrix modes at N = 1 and 2.
+Add irregular plurals including mice. Compare stems, lemmas and unrecognized forms.
+Preprocessing changes the vocabulary and the information available to a model.
+What is a token?|One unit returned by the tokenizer.
+Why normalize case?|To combine spelling variants when case carries no meaning.
+What is a document here?|One sentence in the entered text.
+Why smooth IDF?|To keep the logarithm finite and avoid zero weights for common terms.
+When do bigrams disappear?|A sentence has fewer than two retained tokens.
+
+Evaluate arithmetic goals|Enumerate list and rule solutions
+Variables, recursion and list notation
+Facts end with a period. A rule Head :- Body succeeds when its body succeeds. Unification matches terms. X is A+B evaluates arithmetic and A =:= B compares values. A list [H|T] separates head and tail.
+Consult the starter program and run bill(Item,3,Cost).|Choose Next Solution and compare the bound item.|Select demo. and run with 3. in Standard input. Try all append splits.
+write/1 emits text while a successful query reports bindings. Browser input is supplied as complete terms before execution.
+Use uppercase variables, lowercase atoms and terminating periods. Bind arithmetic inputs before evaluation.
+Add a notebook price. Enumerate bills above a chosen cost with a comparison goal.
+Write a recursive list length predicate. Check an empty list and a three-element list.
+Rule order and backtracking determine the sequence of solutions.
+Why does 2+3 = 5 fail?|The compound term differs structurally from the integer.
+What does the anonymous variable do?|Each underscore ignores one independent binding.
+How does member work?|It can match the head or recurse into the tail.
+What does read consume?|A complete PROLOG term from the supplied input stream.
+How does append support splitting?|Backtracking explores prefixes of increasing length.
+
+Model a directed family graph|Trace recursive proofs and alternatives
+Facts, rules, unification and query syntax
+parent(P,C) is a directed edge. grandparent(G,C) follows two edges via P. ancestor(A,C) succeeds for a direct edge or through a parent step followed by another ancestor goal.
+Consult and read the parent graph.|Run ancestor(X,finn). and request all solutions.|Add parent(finn,gia). and consult again.
+The tree is built from parent/2 answers. Other rules change inferred bindings and need not change edges.
+Keep the graph acyclic. Test inequality only after both people are bound. Multiple shared parents may produce duplicate proofs.
+Add a second branch to Cara. Verify sibling and cousin results for the new child.
+Write a greatgrandparent rule and find every three-edge chain in the original tree.
+A compact knowledge base can infer many relationships through composition.
+Why use fictional names?|They illustrate relations without collecting personal records.
+How do you express a child?|Reverse the arguments in the parent goal.
+What does a variable query return?|Bindings that make the goal provable.
+What distinguishes recursion from a two-edge rule?|A recursive call supports variable path length.
+Why can a goal have multiple proofs?|Different branches or clauses can satisfy it.
+
+Trace frontier updates|Compare optimal routes under different heuristics
+Coordinates, weighted edges and priority queues
+A* chooses minimum f = g + h. Relax a neighbour when a cheaper path is found. Manhattan sums absolute offsets, Euclidean uses straight-line distance and zero gives Dijkstra. Entering a heavy cell costs five.
+Step from the start and inspect G, H and F.|Add a heavy cell and move the goal. Start and pause the search.|Finish, record cost and compare with Zero.
+Admissible estimates preserve optimal cost on this grid. Ties favour larger g, so expansion counts may differ.
+Keep endpoints open. Manhattan can overestimate if cheap diagonal moves are added.
+Build a barrier without a gap. Record the last expansion and then reopen one cell.
+Construct a short heavy route and a longer cheap one. Compare costs and expanded counts across all heuristics.
+A useful lower bound can reduce work while preserving an optimal result.
+What does g track?|The best discovered cost from the start.
+Why store predecessors?|To recover the route after reaching the goal.
+What is consistency?|The estimate at a node is at most the edge cost plus its neighbour’s estimate.
+Why skip stale queue entries?|A cheaper path to the same node was found.
+When can the path cost be zero?|When start and goal coincide in the search algorithm.

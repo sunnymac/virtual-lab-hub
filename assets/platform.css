@@ -96,7 +96,7 @@ html.vh-reduce *,html.vh-reduce{scroll-behavior:auto!important;transition:none!i
 }
 
 /* Inline links and status text must be distinguishable without colour alone. */
-.vh-lab :is(footer,.crumb,p,li) a:not(.btn,.button),.vh-lab a[rel~=noopener],.vh-lab a[href*="wokwi.com"]{text-decoration:underline!important;text-underline-offset:.18em}
+.vh-lab .sidebar-bottom>a[href$="#progress"],.vh-lab :is(footer,.crumb,p,li) a:not(.btn,.button),.vh-lab a[rel~=noopener],.vh-lab a[href*="wokwi.com"]{text-decoration:underline!important;text-underline-offset:.18em}
 .vh-lab .available .module-status{background:#dcf8f1!important;color:#07544d!important}
 .vh-lab .hero-code pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .vh-lab pre:focus-visible{outline:3px solid #d08b16;outline-offset:2px}

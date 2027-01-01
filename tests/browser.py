@@ -1,7 +1,7 @@
 """Run in a clean checkout. The parent directory serves the GitHub Pages project path."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import http.server,threading,functools,json,time,sys
+import http.server,threading,functools,json,time,sys,os
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 root=Path.cwd()
@@ -9,8 +9,11 @@ handler=functools.partial(Quiet,directory=str(root.parent))
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base='http://127.0.0.1:%d/%s/'%(server.server_port,root.name)
-labs=json.loads(Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
-report=Path('evidence');report.mkdir(exist_ok=True)
+labs=json.loads(Path('assets/catalog.js').read_text(encoding='utf-8').split('=',1)[1].strip().rstrip(';'))
+report=Path(os.environ.get('VLH_EVIDENCE','evidence'));report.mkdir(exist_ok=True)
+sources=json.loads(Path('docs/sources.json').read_text(encoding='utf-8'))
+retired={source['commit'].split('/commit/')[0] for source in sources
+         if source.get('commit') and source['destination'].startswith('labs/')}
 errors=[];results=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch()
@@ -37,12 +40,18 @@ with sync_playwright() as pw:
   page.locator('#vh-results a').first.wait_for(timeout=3500)
   for name in ['search','dashboard','faculty']:check(name+'/',name,True)
   page.click('#vh-switch');page.click('#vh-switch')
+  seeded=set()
   for l in labs:
    d='labs/'+l['id']+'/'
    check(d,l['id'],True)
+   # Imported standalone footers can reference retired repositories.
+   for href in page.locator('a[href^="https://github.com/sunnymac/"]:visible').evaluate_all('links => links.map(a => a.href)'):
+    if any(href == repo or href.startswith(repo+'/') for repo in retired):
+     errors.append([d,'obsolete subject repository link',href])
    for i,x in enumerate(l['items']):
     check(d+x['path'],l['id']+'-lesson',i==0,True)
     if i==0 and page.locator('#vh-save').count():
+     seeded.add(l['id']+':'+x['id'])
      page.click('#vh-save',timeout=4000);page.click('#vh-done',timeout=4000)
      page.click('#vh-color',timeout=4000)
      page.screenshot(path=report/(l['id']+'-dark.jpg'),quality=75)
@@ -52,9 +61,11 @@ with sync_playwright() as pw:
      page.click('#vh-color',timeout=4000)
    print(l['id'],len(errors),'cumulative issues',flush=True)
   page.goto(base+'dashboard/')
-  assert page.locator('summary').first.inner_text().startswith('Bookmarks (13)')
+  assert len(seeded)==sum(bool(l['items']) for l in labs)
+  assert page.locator('summary').first.inner_text()==f'Bookmarks ({len(seeded)})'
+  assert set(page.evaluate("JSON.parse(localStorage.getItem('vlh:v2:progress')).saved"))==seeded
  finally:
-  (report/'checks.json').write_text(json.dumps(dict(results=results,errors=errors),indent=1))
+  (report/'checks.json').write_text(json.dumps(dict(results=results,errors=errors),indent=1),encoding='utf-8')
   print(len(results),'checks',len(errors),'issues',errors[:24])
   b.close()
 server.shutdown()
@@ -84,7 +95,7 @@ with sync_playwright() as pw:
  p.locator('#vh-content a').filter(has_text='Previous').click();p.wait_for_url('**/#p/1')
  go('dashboard/')
  with p.expect_download() as dl:p.click('#vh-export')
- data=dl.value.path();assert json.loads(data.read_text())['version']==2
+ data=dl.value.path();assert json.loads(data.read_text(encoding='utf-8'))['version']==2
  p.once('dialog',lambda d:d.dismiss());p.click('#vh-reset');assert p.get_by_text('Bookmarks (1)',exact=True).count()
  p.once('dialog',lambda d:d.accept());p.click('#vh-reset');assert not p.locator('summary').count()
  p.once('dialog',lambda d:d.accept());p.set_input_files('#vh-import',data)
