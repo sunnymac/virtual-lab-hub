@@ -27,6 +27,9 @@ with sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append((p.url, str(e))))
     p.on('response', lambda r: errors.append((r.url, r.status)) if r.url.startswith(root) and r.status >= 400 else None)
     p.on('requestfailed', lambda r: errors.append((r.url,r.failure)) if r.url.startswith(root) else None)
+    sample_requests = []
+    p.on('request', lambda r: sample_requests.append(r.url.split('/')[-1])
+         if r.url.startswith(base+subject+'samples/') else None)
     p.on('console', lambda m: errors.append((p.url, m.text[:180])) if m.type=='error' else None)
     p.add_init_script("window.addEventListener('unhandledrejection',e=>console.error(String(e.reason)))")
     p.goto(base)
@@ -51,7 +54,15 @@ with sync_playwright() as pw:
     assert p.locator('#cards a').count()==1
     p.goto(root+subject)
     assert p.locator('#cards a').count()==15
+
+    def wait_for_starter(name):
+        source = (Path(subject)/'samples'/name).read_text(encoding='utf-8')
+        p.wait_for_function("""([name,source]) =>
+            document.querySelector('#filename').value === name &&
+            document.querySelector('#source').value === source""", arg=[name,source])
+
     for i in range(1,16):
+        sample_requests.clear()
         p.goto(base+subject+f'practical-{i}.html')
         assert p.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size===document.querySelectorAll('[id]').length"),i
         p.wait_for_selector('#experiment')
@@ -122,11 +133,12 @@ with sync_playwright() as pw:
             p.click('#view-workspace')
             p.wait_for_function("document.querySelector('#source').value.length>25")
             assert not p.evaluate("performance.getEntriesByType('resource').some(x=>x.name.includes('/runtime/'))")
-            old=p.input_value('#source')
+            initial_source=p.input_value('#source')
+            initial_name=p.input_value('#filename')
             p.fill('#source','edit')
             p.once('dialog',lambda d:d.accept())
             p.click('#starter')
-            assert p.input_value('#source')==old
+            assert p.input_value('#source')==initial_source
         for dark in (False,True):
             if dark:p.evaluate("document.querySelector('#vh-color').click()")
             for width in (320,360,375,390,414,768,1024,1280,1440,1920):
@@ -191,12 +203,15 @@ with sync_playwright() as pw:
             selector='#exercise' if i<7 else '#policy'
             count=p.locator(selector+' option').count()
             assert count==[0,1,4,4,4,5,5,2,2,3,3,2,2,2,2][i]
+            starters=[initial_name]
+            if i<=6:
+                examples=p.evaluate("async n=>(await import('./shell.mjs')).examples[n]",i)
+                starters=[name+('.c' if i==6 else '.sh') for name in examples]
+                assert len(starters)==count and initial_name==starters[0]
             for j in range(count):
                 p.select_option(selector,index=j)
                 assert p.inner_text('#frame') and not p.is_disabled('#code'),(i,j,p.inner_text('#position'))
-                if i<=6:
-                    p.wait_for_function("old=>document.querySelector('#filename').value!==old",arg=old)
-                    old=p.input_value('#filename')
+                if i<=6:wait_for_starter(starters[j])
                 if p.is_enabled('#step'):p.click('#step')
             p.click('#reset')
             before=p.inner_text('#result')+p.inner_text('#frame')
@@ -228,6 +243,9 @@ with sync_playwright() as pw:
             elif i==11:p.fill('#frames','4')
             else:p.fill('#head','3')
             assert before!=p.inner_text('#result')+p.inner_text('#frame'),i
+            # The simulation updates before the editor. Verify reset before navigating away.
+            wait_for_starter(initial_name)
+            assert sample_requests==starters,(i,sample_requests,starters)
         print('PASS page',i,flush=True)
 
     def ready():

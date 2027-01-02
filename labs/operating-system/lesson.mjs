@@ -60,6 +60,21 @@ function lesson(){
     if(n===1)commands(s=>{view('workspace');studio.insert(s)})
     let task,current,index=0,timer,version=0,loaded=''
     const a=$('inputs')
+    // Share pending reads and reuse the original starter on reset, never the student's edits.
+    const starters=new Map()
+    function starterSource(file){
+      if(!starters.has(file)){
+        const source=fetch('samples/'+file).then(r=>{
+          if(!r.ok)throw Error('Starter could not load.')
+          return r.text()
+        }).then(text=>text.replaceAll('\r\n','\n')).catch(error=>{
+          starters.delete(file)
+          throw error
+        })
+        starters.set(file,source)
+      }
+      return starters.get(file)
+    }
     pause=()=>{clearInterval(timer);timer=null;$('pause').disabled=true;$('play').textContent=index>0&&index<current?.steps.length-1?'Resume':'Start'}
     function draw(){
       const last=current.steps.length-1
@@ -98,12 +113,10 @@ function lesson(){
         }
         $('play').disabled=false;$('code').disabled=false;draw()
         if(current.file!==loaded){
-          const r=await fetch('samples/'+current.file)
-          if(!r.ok)throw Error('Starter could not load.')
-          const source=await r.text()
+          const source=await starterSource(current.file)
           if(id!==version)return
           loaded=current.file
-          studio.example(loaded,source.replaceAll('\r\n','\n'),current.args||'',current.input||'')
+          studio.example(loaded,source,current.args||'',current.input||'')
         }else studio.inputs(current.args||'',current.input||'')
       }catch(e){
         if(id!==version)return
