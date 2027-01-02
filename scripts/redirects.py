@@ -4,6 +4,10 @@ import json,html
 from urllib.parse import urlsplit
 out=Path('../redirect-review')
 mapping=json.loads(Path('config/legacy-routes.json').read_text(encoding='utf-8'))
+# A directory and its explicit index URL use the same redirect document.
+# Preserve the exact destination in the map for each form of the bookmark.
+explicit_indexes={urlsplit(old).path.lstrip('/') for old,new in mapping.items()
+                  if urlsplit(old).path.endswith('/index.html') and new.split('#')[0].endswith('/index.html')}
 seen={}
 for old,new in mapping.items():
  u=urlsplit(old); file=u.path.lstrip('/')
@@ -13,5 +17,6 @@ for old,new in mapping.items():
  assert Path(new.split('#')[0]).exists()
  seen[file]=dest
  p=out/file;p.parent.mkdir(exist_ok=True,parents=True)
- p.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activity moved | Virtual Lab Hub</title><link rel="canonical" href="{html.escape(dest)}"></head><body><a id="target" href="{html.escape(dest)}">Continue to the new lab</a><script>const a=document.getElementById("target");a.search=location.search;a.hash=location.hash;location.replace(a.href)</script></body></html>''',encoding='utf-8')
+ index="if(location.pathname.endsWith('/index.html'))a.pathname+='index.html';" if file in explicit_indexes else ''
+ p.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activity moved | Virtual Lab Hub</title><link rel="canonical" href="{html.escape(dest)}"></head><body><a id="target" href="{html.escape(dest)}">Continue to the new lab</a><script>const a=document.getElementById("target");{index}a.search=location.search;a.hash=location.hash;location.replace(a.href)</script></body></html>''',encoding='utf-8')
 print(len(mapping),'mapped URLs',len(seen),'redirect files')

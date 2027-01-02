@@ -56,3 +56,17 @@ The last command uses the real CDN and may take several minutes. Add `--chrome` 
 The validator checks path case against directory entries even on Windows. Keep Bash scripts on LF as specified in `.gitattributes`. For an uncommitted release candidate, compare a before-and-after copy of generated outputs so that intentional changes remain visible in the working tree. CI still requires a clean diff after generation.
 
 Keep the audit current. Check published size with runtime licenses and sources included. Local test success is distinct from remote CI and live Pages verification. Keep final Git and publication decisions with the maintainer.
+
+## Operating System and reusable Linux workspace
+
+For a clean checkout run `python scripts/build.py`, `python scripts/os_runtime.py`, then `python scripts/preview.py`. Open [the project prefix](http://127.0.0.1:8000/virtual-lab-hub/). The preview also accepts root URLs. It exposes the public tree on loopback only. Large generated guest assets and local build caches are ignored. A production artifact must use `python scripts/os_runtime.py --sources` before copying labs. The Pages job does this automatically. The normal metadata build stays offline.
+
+Keep algorithm functions in `engines.mjs` independent of the DOM and terminal. The matching C programs read a mode and whitespace-delimited data. Test both implementations with independently worked inputs. Update `lab.json`, the practical HTML headings, `content.mjs`, and the relevant entries in `shell.mjs` or `algorithms.mjs` together. Rebuild the catalog. See [the runtime guide](../labs/operating-system/README.md) for sources and recovery.
+
+Future labs can mount the existing workspace once per document with a module import from `../operating-system/workspace.mjs`. Include the scoped lab styles, isolate the supplied IDs, call `workspace(host)` and give the returned controller an example with `example(filename, source, pipeSeparatedArguments, stdin)`. Update `inputs(argumentsText, stdin)` to change data without replacing code. Call `paint()` on reveal. The worker resolves its assets relative to its module URL. Resolve the terminal stylesheet against import.meta.url too. Avoid new copies of the guest, host mounts or relay connections. Benchmark startup and test the content and filesystem boundaries for each new use.
+
+From the root run `python tests/validate.py`, `python tests/browser.py`, `python tests/os_linux.py` and `python tests/os_browser.py` with the workflow’s Python Playwright and Chromium versions. Node tests are included in validation. Never substitute a precomputed terminal transcript when the runtime is unavailable.
+
+For a second browser run `python tests/os_browser.py --firefox` after installing the Playwright Firefox build. To check Java on the same preview, copy the complete verified runtime directory from a clean build into an absent `labs/java-programming/runtime/` directory, including its source archive and notices. This generated directory is ignored by Git. Keep the Java installer in the clean build step.
+
+Test redirect edits in an isolated checkout. Serve the review tree and the public tree on separate loopback ports and use the workflow’s full bookmark assertions with local origins. Check directory and explicit `index.html` addresses separately because both load the same redirect file. Never publish the review tree with the hub.
