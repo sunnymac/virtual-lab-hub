@@ -1,0 +1,129 @@
+{
+  "id": "operating-system",
+  "title": "Operating System",
+  "category": "Systems",
+  "mark": "OS",
+  "description": "Run Linux commands and C programs, trace CPU, memory and disk decisions, and explore containers.",
+  "items": [
+    {
+      "id": "1",
+      "title": "UNIX/Linux commands and filters",
+      "description": "Explore a directory, change permissions and connect commands to filter text.",
+      "keywords": "ls pwd cd mkdir rmdir cp mv rm cat chmod ps who date find grep sort head tail wc shell terminal permissions",
+      "path": "practical-1.html",
+      "extra": false
+    },
+    {
+      "id": "2",
+      "title": "Basic and numerical shell programs",
+      "description": "Build a menu calculator, multiply a factorial, test primes and sum a sequence.",
+      "keywords": "case read integer arithmetic loop factorial prime calculator",
+      "path": "practical-2.html",
+      "extra": false
+    },
+    {
+      "id": "3",
+      "title": "Strings and command-line arguments",
+      "description": "Extract digits, compute statistics, check a palindrome and sort arguments.",
+      "keywords": "positional parameters minimum maximum average digit sum numeric sort",
+      "path": "practical-3.html",
+      "extra": false
+    },
+    {
+      "id": "4",
+      "title": "File comparison and manipulation",
+      "description": "Compare text, convert case, rename extensions and combine files safely.",
+      "keywords": "cmp diff tr mv cat uppercase concatenate",
+      "path": "practical-4.html",
+      "extra": false
+    },
+    {
+      "id": "5",
+      "title": "Text, directory and system operations",
+      "description": "Select lines, remove matches and measure files in a directory.",
+      "keywords": "head tail grep wc count largest size delete",
+      "path": "practical-5.html",
+      "extra": false
+    },
+    {
+      "id": "6",
+      "title": "Process creation and execution",
+      "description": "Create children, inspect IDs, replace a program and wait for its exit.",
+      "keywords": "system calls C fork getpid getppid execlp waitpid zombie synchronization",
+      "path": "practical-6.html",
+      "extra": false
+    },
+    {
+      "id": "7",
+      "title": "CPU scheduling · FCFS and SJF",
+      "description": "Compare arrival order with shortest job first and calculate the cost of waiting.",
+      "keywords": "first come first served non preemptive gantt turnaround response time",
+      "path": "practical-7.html",
+      "extra": false
+    },
+    {
+      "id": "8",
+      "title": "CPU scheduling · SRTF",
+      "description": "Interrupt a long job when a shorter one arrives. Trace each remaining burst.",
+      "keywords": "shortest remaining time first preemption gantt context switch",
+      "path": "practical-8.html",
+      "extra": false
+    },
+    {
+      "id": "9",
+      "title": "Round Robin and priority scheduling",
+      "description": "Change the time slice and priorities to compare response and fairness.",
+      "keywords": "CPU RR quantum preemptive starvation queue",
+      "path": "practical-9.html",
+      "extra": false
+    },
+    {
+      "id": "10",
+      "title": "Memory allocation",
+      "description": "Place requests using first fit, best fit and worst fit. Locate unusable gaps.",
+      "keywords": "partition splitting external fragmentation blocks",
+      "path": "practical-10.html",
+      "extra": false
+    },
+    {
+      "id": "11",
+      "title": "Paging and page replacement",
+      "description": "Trace FIFO and LRU, translate an address and reproduce Belady’s anomaly.",
+      "keywords": "frames hits faults least recently used virtual memory",
+      "path": "practical-11.html",
+      "extra": false
+    },
+    {
+      "id": "12",
+      "title": "Disk scheduling · FCFS and SSTF",
+      "description": "Compare queue order with the nearest pending disk request.",
+      "keywords": "shortest seek time first I/O head movement",
+      "path": "practical-12.html",
+      "extra": false
+    },
+    {
+      "id": "13",
+      "title": "Disk scheduling · SCAN and C-SCAN",
+      "description": "Follow a sweep to the disk edge and measure the cost of returning.",
+      "keywords": "elevator circular scan I/O boundary movement",
+      "path": "practical-13.html",
+      "extra": false
+    },
+    {
+      "id": "14",
+      "title": "Disk scheduling · LOOK and C-LOOK",
+      "description": "Turn at the final request and compare six seek policies on one queue.",
+      "keywords": "circular look I/O SCAN FCFS SSTF cylinders",
+      "path": "practical-14.html",
+      "extra": false
+    },
+    {
+      "id": "15",
+      "title": "OS-level virtualization with Docker",
+      "description": "Compare kernels and layers, then create, start, inspect and remove a container in a simulation.",
+      "keywords": "virtual machines Dockerfile lifecycle images namespaces cgroups volumes Linux WSL2",
+      "path": "practical-15.html",
+      "extra": false
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 # Keep shell scripts executable in Bash on Windows and Linux.
 *.sh text eol=lf
+labs/operating-system/guest/init text eol=lf
+labs/operating-system/guest/bridge text eol=lf
+labs/operating-system/runtime/*.mjs -text
+labs/operating-system/runtime/xterm.css -text

@@ -1,0 +1,48 @@
+{
+  "npm": {
+    "@xterm/addon-fit": {
+      "version": "0.10.0",
+      "resolved": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.10.0.tgz",
+      "integrity": "sha512-UFYkDm4HUahf2lnEyHvio51TNGiLK66mqP2JoATy7hRZeXaGMRDr00JiSF7m63vR5WKATF605yEggJKsw0JpMQ==",
+      "license": "MIT"
+    },
+    "@xterm/xterm": {
+      "version": "5.5.0",
+      "resolved": "https://registry.npmjs.org/@xterm/xterm/-/xterm-5.5.0.tgz",
+      "integrity": "sha512-hqJHYaQb5OptNunnyAnkHyM8aCjZ1MEIDTQu1iIbbTD/xops91NB5yq1ZK/dC2JDbVWtF23zUtl9JE2NqwT87A==",
+      "license": "MIT"
+    },
+    "v86": {
+      "version": "0.5.553",
+      "resolved": "https://registry.npmjs.org/v86/-/v86-0.5.553.tgz",
+      "integrity": "sha512-Hs23htRH7TNutGL18d17D5wH0pbO9avuKqd98cGy+PNBRfDJJ6SxWXuSjaiMCut0zQ0v59i5f6FjpQp7TyP5Ww==",
+      "license": "BSD-2-Clause"
+    }
+  },
+  "aports": {
+    "main/linux-lts": "ca9578169bfbf813f59dcc1f836e0c338971b439",
+    "main/busybox": "2e97d754a30d558f15524b8e422303c8a96832df",
+    "main/musl": "99a107dd68221028f8fc4b3590f61ad045026cd7",
+    "community/tcc": "0f89d47b17bbafb8f5f9060fb08d1b5d05b6a715"
+  },
+  "apk_sha256": {
+    "musl-1.2.5-r14.apk": "2dcabc9e14b32581609adc6d5bd328b5bdf80f380fc270d50bbce08917caf3e2",
+    "musl-dev-1.2.5-r14.apk": "a16613b63cac09e08f33cbf10c4e238901554a415801997cb0385a22a7c10955",
+    "tcc-0.9.27_git20250106-r0.apk": "73cb74793b14b0d072cdb454404dcf3b5d5c628a667d86436bc3e126916bde08",
+    "tcc-dev-0.9.27_git20250106-r0.apk": "9ea292777bfc3a73776582fc1cfcb67d2faa7b0ac546b3d3361d8527adf92009",
+    "tcc-libs-0.9.27_git20250106-r0.apk": "598b935bb42eff80b075464e1ff18fb36edd2a114c880a0b7ab68aa6f57662db",
+    "tcc-libs-static-0.9.27_git20250106-r0.apk": "cb8457572c628185184ae5ab94bde387f22289c1fbed510d7c0f6d3f3d3bee43"
+  },
+  "bundle_sha256": {
+    "runtime/addon-fit.mjs": "2b934816772820b326ca1cc4f59887eba9fd66d128caf91ef218ce3e7a9152c7",
+    "runtime/libv86.mjs": "705621c6960a2380cb7f86d3cf18be661bc7f377b961b203acf61a246aeda922",
+    "runtime/v86.wasm": "879a5039fde2798fc8c0709d77579e1fc73344ed42a95586098c99d2fd99a6dd",
+    "runtime/xterm.mjs": "d3f44e9a4d47b4a707131ab4d0b07993a9b628cba53150bf0cce59ae74d9a6e2",
+    "guest/busybox-1.37.0.tar.bz2": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+    "guest/compiler.tar.gz": "71dc45cfbda4a161afbf7c36556d40fce6e43b4219b29aa73f1cc030732e8564",
+    "guest/musl-1.2.5.tar.gz": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
+    "guest/recipes.tar.gz": "f179d41839b9c2f86a863bfa448803eb11b8a93e7a0d620c572400320fc6279a",
+    "guest/seabios.tar.gz": "fcb12b790971dd9918b1c631b34677f996bd283f0f8ee5c57aa98ab90645f5c0",
+    "guest/tcc-f6385c05308f715bdd2c06336801193a21d69b50.tar.gz": "fa807a4987e8867435fda584b89f6fa39e8f1ba1c029de97a486365f62f90463"
+  }
+}

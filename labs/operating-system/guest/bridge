@@ -1,0 +1,15 @@
+#!/bin/sh
+# A request is a single, ASCII command line from the workspace. No host shell.
+# Encode output so student text cannot introduce row or message delimiters.
+cd /work || exit 1
+# Both serial ports start independently. Wait until the interactive shell
+# has registered its PID so the first directory listing includes its cwd.
+while [ ! -s /tmp/shell-pid ]; do sleep 0.1; done
+echo READY
+while IFS= read -r request; do
+    sh -c "$request" >/tmp/reply 2>&1
+    status=$?
+    printf '%s ' "$status"
+    head -c 32768 /tmp/reply | base64 -w 0
+    echo
+done

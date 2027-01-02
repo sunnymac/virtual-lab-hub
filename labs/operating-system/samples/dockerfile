@@ -1,0 +1,4 @@
+FROM busybox:1.37.0
+WORKDIR /lesson
+COPY message.txt .
+CMD ["sh", "-c", "cat message.txt && sleep 600"]

@@ -21,6 +21,11 @@ jobs:
           /tmp/vlh-test/bin/python -m playwright install chromium
       - run: /tmp/vlh-test/bin/python tests/browser.py
       - run: /tmp/vlh-test/bin/python tests/ml_browser.py
+      - name: Boot the isolated Linux guest and verify OS exercises
+        run: |
+          python3 scripts/os_runtime.py
+          /tmp/vlh-test/bin/python tests/os_linux.py
+          /tmp/vlh-test/bin/python tests/os_browser.py
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -82,7 +87,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           import json,statistics,pathlib
           base='http://127.0.0.1:8877/virtual-lab-hub/'
-          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text(encoding='utf-8').split('=',1)[1].strip().rstrip(';'))
           pages=['','dashboard/','search/','faculty/']
           for l in labs:
               d='labs/'+l['id']+'/'
@@ -99,8 +104,8 @@ jobs:
                   findings=p.evaluate('''async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.impact,v.id,v.nodes.map(n=>n.target)])''')
                   report.append([path,m,findings]);print(path,[(e[1],len(e[2])) for e in findings],flush=True)
               print('Median DOMContentLoaded ms',statistics.median(i[1] for i in report))
-              pathlib.Path('access.json').write_text(json.dumps(report,indent=2))
-              for old,dest in json.loads(pathlib.Path('config/legacy-routes.json').read_text()).items():
+              pathlib.Path('access.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+              for old,dest in json.loads(pathlib.Path('config/legacy-routes.json').read_text(encoding='utf-8')).items():
                   response=p.goto(base+dest,wait_until='domcontentloaded')
                   assert not response or response.ok, dest
                   p.wait_for_selector('#vh-top',timeout=5000)
@@ -128,6 +133,7 @@ jobs:
         run: |
           python3 scripts/build.py
           bash labs/java-programming/scripts/install-browser-runtime.sh
+          python3 scripts/os_runtime.py --sources
           mkdir _site
           cp -a index.html style.css logo.svg social.svg social.png 404.html assets labs dashboard search faculty LICENSE THIRD_PARTY_NOTICES.md _site/
           touch _site/.nojekyll
@@ -168,12 +174,12 @@ jobs:
           from playwright.sync_api import sync_playwright
           import json,pathlib,time
           base='https://sunnymac.github.io/virtual-lab-hub/'
-          labs=json.loads(pathlib.Path('assets/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
+          labs=json.loads(pathlib.Path('assets/catalog.js').read_text(encoding='utf-8').split('=',1)[1].strip().rstrip(';'))
           paths=['','dashboard/','search/','faculty/']
           for l in labs:
               d='labs/'+l['id']+'/'
               paths.extend([d,d+l['items'][0]['path']])
-          paths=list(dict.fromkeys(paths+list(json.loads(pathlib.Path('config/legacy-routes.json').read_text()).values())))
+          paths=list(dict.fromkeys(paths+list(json.loads(pathlib.Path('config/legacy-routes.json').read_text(encoding='utf-8')).values())))
           errors=[]
           with sync_playwright() as pw:
               b=pw.chromium.launch()
@@ -212,7 +218,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           import json,pathlib,time
           base='https://sunnymac.github.io/virtual-lab-hub/'
-          routes=json.loads(pathlib.Path('config/legacy-routes.json').read_text())
+          routes=json.loads(pathlib.Path('config/legacy-routes.json').read_text(encoding='utf-8'))
           results=[]
           with sync_playwright() as pw:
               b=pw.chromium.launch()
@@ -236,7 +242,7 @@ jobs:
                           results.append([src,p.url,False,str(exc)[:120]])
                   if sum(not r[2] for r in results)>=10:break
               b.close()
-          pathlib.Path('bookmarks.json').write_text(json.dumps(results,indent=2))
+          pathlib.Path('bookmarks.json').write_text(json.dumps(results,indent=2),encoding='utf-8')
           errors=[r for r in results if not r[2]]
           print(len(results),'checked',len(errors),'errors',errors[:5])
           assert len(results)==len(routes) and not errors

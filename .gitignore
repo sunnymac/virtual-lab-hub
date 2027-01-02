@@ -1,0 +1,6 @@
+/.os-work/
+/evidence/
+__pycache__/
+/labs/java-programming/runtime/
+/labs/operating-system/runtime/guest-*
+/labs/operating-system/runtime/sources/

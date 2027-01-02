@@ -46,7 +46,7 @@ for lab in catalog:
   assert exact_file(directory/(item['path'].split('#')[0] or 'index.html')),item
 print(len(catalog),'enabled labs,',sum(len(x['items']) for x in catalog),'catalogue entries')
 for f in [*P('.').rglob('*.js'),*P('.').rglob('*.mjs')]:
- if 'node_modules' not in f.parts:sp.run(['node','--check',str(f)],check=True)
+ if not {'node_modules','.os-work'}.intersection(f.parts):sp.run(['node','--check',str(f)],check=True)
 for f in sorted(P('labs').glob('*/tests/*.js')):
  sp.run(['node','tests/'+f.name],cwd=f.parents[1],check=True)
 sp.run([sys.executable,'labs/python-programming/tests/verify.py'],check=True)

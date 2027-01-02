@@ -1,0 +1,27 @@
+#!/bin/sh
+export PATH=/usr/bin:/bin:/sbin:/usr/sbin
+mount -t devtmpfs dev /dev
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t tmpfs -o size=8m,mode=1777 tmp /work
+mount -t tmpfs -o size=4m,mode=1777 tmp /tmp
+cd /work || exit 1
+export HOME=/work TERM=xterm PS1='lab:\w$ '
+mkdir samples
+printf 'mint\nsky\nmint tea\nsand\n' > notes.txt
+printf 'mint\nsea\nmint tea\nsand\n' > 'second file.txt'
+cp notes.txt samples/a.txt
+printf 'leaf\n' > samples/.green
+printf 'tea\n' > 'samples/small file'
+chown -R 1000:1000 /work
+chmod 600 /dev/ttyS1
+stty -echo -onlcr </dev/ttyS1
+# The second UART carries only requests into this guest and bounded replies.
+# Drop privileges before reading student files or running commands.
+su student -s /bin/sh -c /bridge </dev/ttyS1 >/dev/ttyS1 2>&1 &
+chown 1000:1000 /dev/ttyS0
+echo "Linux ready. Work in /work. Use Up for history and Ctrl+C to interrupt."
+while true; do
+    setsid sh -c 'exec su student -s /bin/sh -c "echo \$\$ > /tmp/shell-pid; exec sh -i" </dev/ttyS0 >/dev/ttyS0 2>&1'
+    sleep 1
+done

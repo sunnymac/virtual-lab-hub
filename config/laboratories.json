@@ -50,5 +50,9 @@
   {
     "id": "machine-learning",
     "enabled": true
+  },
+  {
+    "id": "operating-system",
+    "enabled": true
   }
 ]
